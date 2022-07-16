@@ -9,7 +9,7 @@
  */
 
 if(!defined('ABSPATH')){
-	exit; // Exit if accessed directly
+	exit; //Exit if accessed directly
 }
 if(!class_exists('PMW_AjaxHelper')):
   class PMW_AjaxHelper extends PMW_AdminHelper{
@@ -94,6 +94,14 @@ if(!class_exists('PMW_AjaxHelper')):
           "pixel_id" => isset($_POST["snapchat_pixel_id"])?sanitize_text_field($_POST["snapchat_pixel_id"]):"",
           "is_enable" => isset($_POST["snapchat_pixel_is_enable"])?sanitize_text_field($_POST["snapchat_pixel_is_enable"]):false
         ),
+        "bing_pixel" => array(
+          "pixel_id" => isset($_POST["bing_pixel_id"])?sanitize_text_field($_POST["bing_pixel_id"]):"",
+          "is_enable" => isset($_POST["bing_pixel_is_enable"])?sanitize_text_field($_POST["bing_pixel_is_enable"]):false
+        ),
+        "twitter_pixel" => array(
+          "pixel_id" => isset($_POST["twitter_pixel_id"])?sanitize_text_field($_POST["twitter_pixel_id"]):"",
+          "is_enable" => isset($_POST["twitter_pixel_is_enable"])?sanitize_text_field($_POST["twitter_pixel_is_enable"]):false
+        ),
         "privecy_policy" => array(
           "is_theme_plugin_list" => isset($_POST["is_theme_plugin_list"])?sanitize_text_field($_POST["is_theme_plugin_list"]):0,
           "privecy_policy" => 1
@@ -108,12 +116,15 @@ if(!class_exists('PMW_AjaxHelper')):
       if($this->admin_safe_ajax_call($ajax_nonce, 'pmw_ajax_nonce')){
         $pixels_option = $this->get_post_pmw_pixels_option_sanitize();
         $validate = $this->validate_pixels($pixels_option);
+        $validate_plan = $this->validate_pixels_plan($pixels_option);
         if(isset($validate["error"]) && $validate["error"] == true){
           echo wp_send_json( $validate );
           exit;
+        }else if(isset($validate_plan["error"]) && $validate_plan["error"] == true){
+          echo wp_send_json( $validate_plan );
+          exit;
         }else{
           $store_data = array();
-          //print_r($pixels_option);
           $pixels_option = $this->filter_pixels_option($pixels_option);       
           $pixels_option = apply_filters("pmw_pixels_option_before_save", $pixels_option);
           $this->save_pmw_pixels_option($pixels_option);
@@ -192,6 +203,10 @@ if(!class_exists('PMW_AjaxHelper')):
         $return = array("error" => true, "message" => __("Check your Pinterest pixel ID.", "pixel-manager-for-woocommerce"));
       }else if(isset($pixels_option["snapchat_pixel"]["pixel_id"]) && $pixels_option["snapchat_pixel"]["pixel_id"] && !$this->is_snapchat_pixel_id($pixels_option["snapchat_pixel"]["pixel_id"])){
         $return = array("error" => true, "message" => __("Check your Snapchat pixel ID.", "pixel-manager-for-woocommerce"));
+      }else if(isset($pixels_option["bing_pixel"]["pixel_id"]) && $pixels_option["bing_pixel"]["pixel_id"] && !$this->is_bing_pixel_id($pixels_option["bing_pixel"]["pixel_id"])){
+        $return = array("error" => true, "message" => __("Check your Bing pixel ID.", "pixel-manager-for-woocommerce"));
+      }else if(isset($pixels_option["twitter_pixel"]["pixel_id"]) && $pixels_option["twitter_pixel"]["pixel_id"] && !$this->is_twitter_pixel_id($pixels_option["twitter_pixel"]["pixel_id"])){
+        $return = array("error" => true, "message" => __("Check your Twitter pixel ID.", "pixel-manager-for-woocommerce"));
       }
       return $return;
     }
@@ -231,6 +246,18 @@ if(!class_exists('PMW_AjaxHelper')):
       }
       if(!isset($pixels_option["snapchat_pixel"]["is_enable"]) || $pixels_option["snapchat_pixel"]["is_enable"] == null){
         $pixels_option["snapchat_pixel"]["is_enable"] = false;
+      }
+      if(!isset($pixels_option["bing_pixel"]["pixel_id"]) && $pixels_option["bing_pixel"]["pixel_id"] ==""){
+        $pixels_option["bing_pixel"]["is_enable"] = false;
+      }
+      if(!isset($pixels_option["bing_pixel"]["is_enable"]) || $pixels_option["bing_pixel"]["is_enable"] == null){
+        $pixels_option["bing_pixel"]["is_enable"] = false;
+      }
+      if(!isset($pixels_option["twitter_pixel"]["pixel_id"]) && $pixels_option["twitter_pixel"]["pixel_id"] ==""){
+        $pixels_option["twitter_pixel"]["is_enable"] = false;
+      }
+      if(!isset($pixels_option["twitter_pixel"]["is_enable"]) || $pixels_option["twitter_pixel"]["is_enable"] == null){
+        $pixels_option["twitter_pixel"]["is_enable"] = false;
       }
       return $pixels_option;
     }

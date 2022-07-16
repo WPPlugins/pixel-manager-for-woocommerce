@@ -35,7 +35,7 @@ if(!class_exists('PMW_PixelsRateUS')){
           <div class="pmw_form-group">
             <label class="pmw_row-title"><?php echo esc_attr__('Do you like to use the Pixel Manager plugin?', 'pixel-manager-for-woocommerce'); ?></label>
             <p><?php echo esc_html__('Your opinion helps us. Would you please take a moment to rate this pixel manager plugin?', 'pixel-manager-for-woocommerce'); ?></p>
-            <a href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('Rate Us', 'pixel-manager-for-woocommerce'); ?></a>
+            <a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('Rate Us', 'pixel-manager-for-woocommerce'); ?> <img src="<?php echo PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"; ?>" alt="rate-us" /></a>
           </div>
         </div>
       </div>

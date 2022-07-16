@@ -31,7 +31,9 @@ if(!class_exists('PMW_Pixel')):
 			require_once( 'class-pixel-manager.php');	
 			require_once( 'facebook/public/class-facebook-pixel-public.php');
 			require_once( 'pinterest/public/class-pinterest-pixel-public.php');
-      require_once( 'snapchat/public/class-snapchat-pixel-public.php');			
+      require_once( 'snapchat/public/class-snapchat-pixel-public.php');
+      require_once( 'bing/public/class-bing-pixel-public.php');
+      require_once( 'twitter/public/class-twitter-pixel-public.php');
 		}
 
 		public function inject_pixels(){
@@ -62,7 +64,13 @@ if(!class_exists('PMW_Pixel')):
         }
         if($this->is_snapchat_enable()){
           new PMW_SnapchatPixelManager($this->options);
-        }    
+        } 
+        if($this->is_pixel_enable("bing_pixel")){
+          new PMW_BingPixelManager($this->options);
+        }
+        if($this->is_pixel_enable("twitter_pixel")){
+          new PMW_TwitterPixelManager($this->options);
+        }   
       }
     }
 	}

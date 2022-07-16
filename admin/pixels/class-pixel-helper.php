@@ -61,6 +61,16 @@ if(!class_exists('PMW_PixelHelper')):
 			return false;
 		}
 
+		public function is_pixel_enable($key){
+			if(isset($this->options[$key]) && isset($this->options[$key]['pixel_id'])){
+				$pixel = $this->options[$key];
+				if(isset($pixel['pixel_id']) && isset($pixel['is_enable']) && $pixel['pixel_id'] && $pixel['is_enable']){
+					return true;
+				}
+			}
+			return false;
+		}
+
 		/*check other plugin active */
 		public function is_yith_wc_brands_active() {
       return is_plugin_active('yith-woocommerce-brands-add-on-premium/init.php');

@@ -14,8 +14,8 @@
  * @wordpress-plugin
  * Plugin Name:       Pixel Manager for WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/pixel-manager-for-woocommerce/
- * Description:       Pixel Manager for Woocommerce plugin tracks all important eCommerce events with Meta Pixel (Facebook Pixel), Snapchat Pixel and Pinterest Pixel. It helps to understand the customer behavior and create audience lists for the run the Ads campaign.
- * Version:           1.0.0
+ * Description:       Pixel Manager for Woocommerce plugin tracks all important eCommerce events with Bing Ads, Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel and Twitter Pixel. It helps to understand the customer behavior and create audience lists for the run the Ads campaign.
+ * Version:           1.1.0
  * Author:            GrowCommerce
  * Author URI:        https://growcommerce.io/
  * License:           GPL-2.0+
@@ -23,7 +23,7 @@
  * Text Domain:       pixel-manager-for-woocommerce
  * Domain Path:       /languages
  * WC requires at least: 3.4.0
- * WC tested up to: 6.5.1
+ * WC tested up to: 6.7.0
  */
 
 // If this file is called directly, abort.
@@ -36,7 +36,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.0.0' );
+define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.1.0' );
 define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_PREFIX', 'pixel-manager-for-woocommerce' );
 if( ! defined( 'PIXEL_MANAGER_FOR_WOOCOMMERCE' ) ){
   define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE', basename(__DIR__) );

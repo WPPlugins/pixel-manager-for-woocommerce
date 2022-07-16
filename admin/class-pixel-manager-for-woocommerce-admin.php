@@ -56,6 +56,9 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 	    if (!class_exists('PMW_Footer')) {
 	      require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/partials/common/class-pmw-footer.php');
 	    }
+	    if (!class_exists('PMW_AdminMigrateHelper')) {
+	      require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/helper/class-pmw-admin-migrate-helper.php');
+	    }
 		}
 
 		public function pmw_page_scripts(){

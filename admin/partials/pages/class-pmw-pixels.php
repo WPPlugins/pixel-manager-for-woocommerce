@@ -32,6 +32,7 @@ if(!class_exists('PMW_Pixels')){
       $current_user = wp_get_current_user();
       $pixels_option = $this->get_pmw_pixels_option();
       $email_id = isset($pixels_option['user']['email_id'])?$pixels_option['user']['email_id']:$current_user->user_email;
+      //Pixels
       $facebook_pixel_id = isset($pixels_option['facebook_pixel']['pixel_id'])?$pixels_option['facebook_pixel']['pixel_id']:"";
       $facebook_pixel_is_enable = isset($pixels_option['facebook_pixel']['is_enable'])?$pixels_option['facebook_pixel']['is_enable']:"";
 
@@ -40,6 +41,13 @@ if(!class_exists('PMW_Pixels')){
 
       $snapchat_pixel_id = isset($pixels_option['snapchat_pixel']['pixel_id'])?$pixels_option['snapchat_pixel']['pixel_id']:"";
       $snapchat_pixel_is_enable = isset($pixels_option['snapchat_pixel']['is_enable'])?$pixels_option['snapchat_pixel']['is_enable']:"";
+
+      $bing_pixel_id = isset($pixels_option['bing_pixel']['pixel_id'])?$pixels_option['bing_pixel']['pixel_id']:"";
+      $bing_pixel_is_enable = isset($pixels_option['bing_pixel']['is_enable'])?$pixels_option['bing_pixel']['is_enable']:"";
+
+      $twitter_pixel_id = isset($pixels_option['twitter_pixel']['pixel_id'])?$pixels_option['twitter_pixel']['pixel_id']:"";
+      $twitter_pixel_is_enable = isset($pixels_option['twitter_pixel']['is_enable'])?$pixels_option['twitter_pixel']['is_enable']:"";
+
       $privecy_policy = isset($pixels_option['privecy_policy']['privecy_policy'])?$pixels_option['privecy_policy']['privecy_policy']:"";
       $is_theme_plugin_list = isset($pixels_option['privecy_policy']['is_theme_plugin_list'])?$pixels_option['privecy_policy']['is_theme_plugin_list']:"0";
       $fields = [
@@ -50,7 +58,7 @@ if(!class_exists('PMW_Pixels')){
             "name" => "email_id",
             "id" => "email_id",
             "value" => $email_id,
-            "placeholder" => __("Enter your email", "pixel-manager-for-woocommerce"),
+            "placeholder" => __("Enter Your Email", "pixel-manager-for-woocommerce"),
             "class" => "email_id",
             "tooltip" =>[
               "title" => __("Enter your email.", "pixel-manager-for-woocommerce")
@@ -65,7 +73,7 @@ if(!class_exists('PMW_Pixels')){
             "name" => "facebook_pixel_id",
             "id" => "facebook_pixel_id",
             "value" => $facebook_pixel_id,
-            "placeholder" => __("2885195855125459", "pixel-manager-for-woocommerce"),
+            "placeholder" => __("Facebook Pixel ID", "pixel-manager-for-woocommerce"),
             "class" => "facebook_pixel_id"
           ],[
             "type" => "switch_with_text",
@@ -75,7 +83,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $facebook_pixel_is_enable,
             "class" => "facebook_pixel_is_enable",
             "tooltip" =>[
-              "title" => __("Create and install a Facebook pixel.", "pixel-manager-for-woocommerce"),
+              "title" => __("How do I create a Facebook pixel id.", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://www.facebook.com/business/help/952192354843755?id=1205376682832142"
             ]
@@ -89,7 +97,7 @@ if(!class_exists('PMW_Pixels')){
             "name" => "pinterest_pixel_id",
             "id" => "pinterest_pixel_id",
             "value" => $pinterest_pixel_id,
-            "placeholder" => __("2613257208392", "pixel-manager-for-woocommerce"),
+            "placeholder" => __("Pinterest Pixel ID", "pixel-manager-for-woocommerce"),
             "class" => "pinterest_pixel_id"
           ],[
             "type" => "switch_with_text",
@@ -99,7 +107,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $pinterest_pixel_is_enable,
             "class" => "pinterest_pixel_is_enable",
             "tooltip" =>[
-              "title" => __("Pinterest Pixel Base Code.", "pixel-manager-for-woocommerce"),
+              "title" => __("How do I create a Pinterest pixel id.", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://developers.pinterest.com/docs/tag/conversion/#basecode"
             ]
@@ -113,7 +121,7 @@ if(!class_exists('PMW_Pixels')){
             "name" => "snapchat_pixel_id",
             "id" => "snapchat_pixel_id",
             "value" => $snapchat_pixel_id,
-            "placeholder" => __("12e1ec0a-91aa-4267-b1a3-182c355710e7", "pixel-manager-for-woocommerce"),
+            "placeholder" => __("Snapchat Pixel ID", "pixel-manager-for-woocommerce"),
             "class" => "snapchat_pixel_id"
           ],[
             "type" => "switch_with_text",
@@ -123,9 +131,57 @@ if(!class_exists('PMW_Pixels')){
             "value" => $snapchat_pixel_is_enable,
             "class" => "snapchat_pixel_is_enable",
             "tooltip" =>[
-              "title" => __("Snapchat Pixel Base Code.", "pixel-manager-for-woocommerce"),
+              "title" => __("How do I create a Snapchat pixel id.", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://businesshelp.snapchat.com/s/article/pixel-website-install?language=en_US"
+            ]
+          ]
+        ],
+        "bing_pixel" => [    
+          [
+            "type" => "text_with_switch",
+            "label" => __("Bing Ads pixel ID", "pixel-manager-for-woocommerce"),
+            "note"  => __("Ex. Microsoft Ads - The Bing Ads pixel ID (UET tag ID): 136018753", "pixel-manager-for-woocommerce"),
+            "name" => "bing_pixel_id",
+            "id" => "bing_pixel_id",
+            "value" => $bing_pixel_id,
+            "placeholder" => __("Bing Ads Pixel ID (UET tag ID)", "pixel-manager-for-woocommerce"),
+            "class" => "bing_pixel_id"
+          ],[
+            "type" => "switch_with_text",
+            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
+            "name" => "bing_pixel_is_enable",
+            "id" => "bing_pixel_is_enable",
+            "value" => $bing_pixel_is_enable,
+            "class" => "bing_pixel_is_enable",
+            "tooltip" =>[
+              "title" => __("How do I create a Bing Ads pixel id (UET tag id)?", "pixel-manager-for-woocommerce"),
+              "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
+              "link" => "https://help.ads.microsoft.com/#apex/ads/en/56682/-1"
+            ]
+          ]
+        ],
+        "twitter_pixel" => [    
+          [
+            "type" => "text_with_switch",
+            "label" => __("Twitter pixel ID", "pixel-manager-for-woocommerce"),
+            "note"  => __("Ex.The Twitter pixel ID: o9e1c", "pixel-manager-for-woocommerce"),
+            "name" => "twitter_pixel_id",
+            "id" => "twitter_pixel_id",
+            "value" => $twitter_pixel_id,
+            "placeholder" => __("Twitter Pixel ID", "pixel-manager-for-woocommerce"),
+            "class" => "twitter_pixel_id"
+          ],[
+            "type" => "switch_with_text",
+            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
+            "name" => "twitter_pixel_is_enable",
+            "id" => "twitter_pixel_is_enable",
+            "value" => $twitter_pixel_is_enable,
+            "class" => "twitter_pixel_is_enable",
+            "tooltip" =>[
+              "title" => __("How do I create a Twitter pixel id.", "pixel-manager-for-woocommerce"),
+              "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
+              "link" => "https://business.twitter.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites.html"
             ]
           ]
         ],

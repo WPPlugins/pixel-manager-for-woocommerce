@@ -69,9 +69,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WZQBS4X');</script>
+})(window,document,'script','dataLayer','GTM-5KCF65W');</script>
 <!-- End Google Tag Manager --><?php if (!did_action( 'wp_body_open' ) ) {?><!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZQBS4X"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KCF65W"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 			<?php 

@@ -23,6 +23,7 @@ if(!class_exists('PMW_AdminHelper')):
     public function init(){
       add_filter('sanitize_option_pmw_pixels_option', array($this, 'sanitize_option_pmw_general'), 10, 2);
       add_filter('sanitize_option_pmw_api_store', array($this, 'sanitize_option_pmw_general'), 10, 2);
+      add_filter('sanitize_option_pmw_migration', array($this, 'sanitize_option_pmw_general'), 10, 2);      
     }
     /**
      * sanitize options fields
@@ -89,6 +90,22 @@ if(!class_exists('PMW_AdminHelper')):
       return $this->validate_with_regex( $re, $string );
     }
 
+    protected function is_bing_pixel_id( $string ){
+      if( empty($string) ){
+        return true;
+      }
+      $re = '/^\d{7,9}$/m';
+      return $this->validate_with_regex( $re, $string );
+    }
+
+    protected function is_twitter_pixel_id( $string ){
+      if( empty($string) ){
+        return true;
+      }
+      $re = '/^[a-z0-9]{5,7}$/m';
+      return $this->validate_with_regex( $re, $string );
+    }
+
     protected function validate_with_regex( string $re, $string ){
       preg_match_all( $re, $string, $matches, PREG_SET_ORDER, 0 );      
       if( isset( $matches[0] ) ){
@@ -110,6 +127,48 @@ if(!class_exists('PMW_AdminHelper')):
         "domain" => esc_url_raw(get_site_url()),
         "update_date" => date("Y-m-d")
       );
+    }
+    /*public function get_pixels(){
+      return array(
+        "facebook_pixel" => array(
+          "id" =>"facebook_pixel"
+        ),"pinterest_pixel" => array(
+          "id" =>"pinterest_pixel" 
+        ),"snapchat_pixel" => array(
+          "id" =>"snapchat_pixel" 
+        ),"bing_pixel" => array(
+          "id" =>"bing_pixel"
+        ),"twitter_pixel" => array(
+          "id" =>"bing_pixel"
+        )
+      );
+    }*/
+
+    public function validate_pixels_plan($pixels_option){
+      $active_pixels = 0;
+      if(!empty($pixels_option)){
+        unset($pixels_option["user"]);
+        unset($pixels_option["privecy_policy"]);
+        $api_store = (object)$this->get_pmw_api_store();
+        $max_pixels_free = (isset($api_store->pixels_allow->max_free_pixels) && $api_store->pixels_allow->max_free_pixels >= 3 )?$api_store->pixels_allow->max_free_pixels:3;
+        $plan_id = isset($api_store->plan_id)?$api_store->plan_id:1;
+        if($plan_id == 1){
+          foreach($pixels_option as $key => $val){
+            if(isset($api_store->pixels_allow->pixels->$key) && isset($val["is_enable"]) && $val["is_enable"] != null){
+              if(isset($val["is_enable"]) && !$api_store->pixels_allow->pixels->$key->is_free){
+                return array("error" => true, "message" => __("Free plan  ".str_replace("_"," ", $key)." not allow.", "pixel-manager-for-woocommerce"));
+                break;
+              }else{
+                $active_pixels++;
+                if($active_pixels > $max_pixels_free){
+                  return array("error" => true, "message" => __("Free plan max ".$max_pixels_free." pixels allow.", "pixel-manager-for-woocommerce"));
+                  break;
+                }  
+              }          
+            }
+          }
+        }
+      }
     }
     
   }

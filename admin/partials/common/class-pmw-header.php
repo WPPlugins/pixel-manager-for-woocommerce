@@ -32,7 +32,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 			?>
 			<div class="top_bar">
         <div class="pmw_container">
-          <p><?php echo esc_attr__('Thank you for using pixel manager...!!', 'pixel-manager-for-woocommerce'); ?></p>
+          <p><?php echo esc_attr__('Thank you for using Pixel Manager...!!, Allow enabling any 3 pixels in the FREE plan.', 'pixel-manager-for-woocommerce'); ?></p>
         </div>
       </div>
 			<?php

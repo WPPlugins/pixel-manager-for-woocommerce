@@ -16,5 +16,10 @@ class PMW_PixelManagerJS {
         add_to_cart_btn[i].addEventListener("click", () => Datahelper.AddToCartClick(event));
       }
     }
+    //Remove Cart
+    jQuery(document).on("click",".remove", function(event){
+      Datahelper.RemoveToCartClick(event)
+    });
+    
   }
 }
