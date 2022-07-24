@@ -14,29 +14,29 @@ if (!defined('ABSPATH')) {
 }
 
 if(!class_exists('PMW_PixelManager')):
-	class PMW_PixelManager extends PMW_Pixel {
+  class PMW_PixelManager extends PMW_Pixel {
     protected $options;
     protected $PixelItemFunction;
     public $PixelManagerDataLayer = array();
     protected $version;
-		public function __construct( $options ){
+    public function __construct( $options ){
       $this->version = PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION;
       $this->options = $options;
       
       $this->req_int();
       $this->PixelItemFunction = new PMW_PixelItemFunction();
-			add_action( 'wp_head', array( $this, 'init_in_wp_head') , 120);
-			if ( did_action( 'wp_body_open' ) ) {				
-			  add_action( 'wp_body_open', array($this,'init_in_wp_body') );
-			}
-      add_action( 'woocommerce_after_shop_loop_item',[ $this, 'PMW_injectproduct_id_tag' ], 10, 1 );
-      add_filter( 'woocommerce_blocks_product_grid_item_html', [ $this, 'PMW_injectproduct_id_tag' ], 10,  3  );
+      add_action( 'wp_head', array( $this, 'init_in_wp_head') , 120);
+      if ( did_action( 'wp_body_open' ) ) {       
+        add_action( 'wp_body_open', array($this,'init_in_wp_body') );
+      }
+      add_action( 'woocommerce_after_shop_loop_item',[ $this, 'PMW_injectproduct_id_tag' ], 10 );
+      add_filter( 'woocommerce_blocks_product_grid_item_html', [ $this, 'PMW_injectproduct_id_tag_for_blocks' ], 10,  3  );
 
       add_action("wp_footer", array($this, "PMW_create_products_data_object"));
       add_action( 'wp_enqueue_scripts', array($this,'enqueue_scripts'));
         
-		}
-		public function req_int(){
+    }
+    public function req_int(){
       if (!class_exists('PMW_PixelItemFunction')) {
         require_once('class-pixel-item-function.php');
       }
@@ -45,26 +45,26 @@ if(!class_exists('PMW_PixelManager')):
       wp_enqueue_script("pmw-pixel-manager.js", esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL . '/admin/pixels/js/pixel-manager.js'), array('jquery'), $this->version, false);
     }
 
-		public function init_in_wp_head(){      
-  			$this->inject_gtm_data_layer();
+    public function init_in_wp_head(){      
+        $this->inject_gtm_data_layer();
         $this->inject_option_data_layer();
-  			$this->PMW_woocommerce_inject_data_layer_product();
+        $this->PMW_woocommerce_inject_data_layer_product();
         $this->PMW_PixelManagerPageType();      
       /*$this->PMW_home_page();
       $this->PMW_cart_page();
       $this->PMW_checkout_page();*/
-		}
+    }
 
-		public function init_in_wp_body(){
-		?><!-- Google Tag Manager (noscript) -->
+    public function init_in_wp_body(){
+    ?><!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZQBS4X"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-		<?php		
-		}
+    <?php   
+    }
 
-		public function inject_gtm_data_layer(){
-			?><!-- Google Tag Manager -->
+    public function inject_gtm_data_layer(){
+      ?><!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -74,9 +74,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KCF65W"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-			<?php 
-			}
-		}
+      <?php 
+      }
+    }
 
     public function inject_option_data_layer(){
       ?>
@@ -90,12 +90,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      * list products
      **/
     public function PMW_injectproduct_id_tag(){
-       if(!is_array($this->PixelManagerDataLayer) ){
+      if(!is_array($this->PixelManagerDataLayer) ){
           $this->PixelManagerDataLayer = array();
-        }
-        global $product;
-        $data = $this->PixelItemFunction->get_product_details_for_datalayer($product);
-        $this->PixelManagerDataLayer['product_list'][get_the_id()] = $data;
+      }
+      global $product;
+      $data = $this->PixelItemFunction->get_product_details_for_datalayer($product);
+      $this->PixelManagerDataLayer['product_list'][get_the_id()] = $data;
+    }
+
+    public function PMW_injectproduct_id_tag_for_blocks($html, $data, $product){
+      if(!is_array($this->PixelManagerDataLayer) ){
+        $this->PixelManagerDataLayer = array();
+      }
+      $data = $this->PixelItemFunction->get_product_details_for_datalayer($product);
+      $this->PixelManagerDataLayer['product_list'][get_the_id()] = $data;
     }
     /**
      * print PixelManagerDataLayer
@@ -111,8 +119,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <?php
     }
 
-		public function PMW_woocommerce_inject_data_layer_product(){
-			if ( is_product() ) {
+    public function PMW_woocommerce_inject_data_layer_product(){
+      if ( is_product() ) {
         //global $product;
         $product = wc_get_product( get_the_id() );
         $this->PixelManagerDataLayer["PageType"] = "ProductDetailView";
@@ -203,7 +211,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $order_data );
         }
       }
-		}
+    }
 
     public function get_product_data_layer_script($product, $set_position = true, $meta_tag = false){
       if (!is_object($product)) {
@@ -256,5 +264,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if(is_checkout()){     
       }
     }*/
-	}
+  }
 endif;
