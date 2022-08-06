@@ -173,8 +173,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           $data['quantity'] = (int)$values['quantity'];
           $this->PixelManagerDataLayer['checkout']['cart_product_list'][$product_id] = $data;
         }
+
         $cart_data = array(
-          "cart_total"  => (float)WC()->cart->get_cart_contents_total(),
+          "sub_total"   => (float)WC()->cart->get_cart_contents_total(),
+          "cart_total"  => (float)$this->get_order_total("cart", WC()->cart),
+          "tax"         => (float)WC()->cart->get_taxes_total(),
+          "shipping"    => (float)WC()->cart->get_shipping_total(),
+          "discount"    => (float)WC()->cart->get_discount_total(),
           "currency"    => $this->PixelItemFunction->get_woo_currency()
         );
         $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $cart_data );
@@ -198,14 +203,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               $this->PixelManagerDataLayer['checkout']['cart_product_list'][$product_id] = $data;
             }
           }
+          $coupon = $order->get_coupon_codes();
+          $coupon = (is_array($coupon) && !empty($coupon))?$coupon[0]:"";
           $order_data = array(
             "id"              => $order->get_order_number(),
-            "total"           => $order->get_total(),
-            "total_discount"  => $order->get_total_discount(),
+            //"total"         => $order->get_total(),
+            "total"           => (float)$this->get_order_total("order_received", $order),
+            "discount"        => $order->get_total_discount(),
             "tax"             => (string) $order->get_total_tax(),
             "shipping"        => (string) $order->get_total_shipping(),
-            "coupon"          => $order->get_used_coupons(),
-            "currency"        => $this->PixelItemFunction->get_woo_currency(),
+            "coupon"          => $coupon,
+            "currency"        => $order->get_currency(),
             "payment_method"  => $order->get_payment_method()
           );
           $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $order_data );

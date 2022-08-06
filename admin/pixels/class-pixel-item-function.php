@@ -93,19 +93,19 @@ if(!class_exists('PMW_PixelItemFunction')):
 		 * Product brand
 		 **/
 		public function get_brand_name($product_id){
-				$brand_taxonomy = 'pa_brand';
+			$brand_taxonomy = 'pa_brand';
 
-				if ($this->PixelHelper->is_yith_wc_brands_active()) {
-						$brand_taxonomy = 'yith_product_brand';
-				} else if ($this->PixelHelper->is_woocommerce_brands_active()) {
-						$brand_taxonomy = 'product_brand';
-				}
+			if ($this->PixelHelper->is_yith_wc_brands_active()) {
+					$brand_taxonomy = 'yith_product_brand';
+			} else if ($this->PixelHelper->is_woocommerce_brands_active()) {
+					$brand_taxonomy = 'product_brand';
+			}
 
-				$brand_taxonomy = apply_filters('pixel_manager_for_woocommerce_custom_brand_taxonomy', $brand_taxonomy);
+			$brand_taxonomy = apply_filters('pixel_manager_for_woocommerce_custom_brand_taxonomy', $brand_taxonomy);
 
-				return $this->get_brand_by_taxonomy($product_id, $brand_taxonomy) ?:
-						$this->get_brand_by_taxonomy($product_id, 'pa_' . $brand_taxonomy) ?:
-								'';
+			return $this->get_brand_by_taxonomy($product_id, $brand_taxonomy) ?:
+					$this->get_brand_by_taxonomy($product_id, 'pa_' . $brand_taxonomy) ?:
+							'';
 		}
 		/**
 		 * Product brand

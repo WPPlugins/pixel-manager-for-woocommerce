@@ -18,6 +18,7 @@ if(!class_exists('PMW_AjaxHelper')):
       $this->includes();
       $this->PMW_API = new PMW_AdminAPIHelper();
       add_action('wp_ajax_pmw_pixels_save', array($this,'pmw_pixels_save') );
+      add_action('wp_ajax_pmw_pixels_integration_save', array($this,'pmw_pixels_integration_save') );
       add_action('wp_ajax_pmw_pixels_support_save', array($this,'pmw_pixels_support_save') );
       add_action('wp_ajax_pmw_check_privecy_policy', array($this,'pmw_check_privecy_policy') );
     }
@@ -131,6 +132,11 @@ if(!class_exists('PMW_AjaxHelper')):
           $store_data = array();
           $pixels_option = $this->filter_pixels_option($pixels_option);       
           $pixels_option = apply_filters("pmw_pixels_option_before_save", $pixels_option);
+          $old_pixels_option = $this->get_pmw_pixels_option();
+          $integration = isset($old_pixels_option['integration'])?$old_pixels_option['integration']:"";
+          if(!empty($integration)){
+            $pixels_option["integration"] = $integration;
+          }
           $this->save_pmw_pixels_option($pixels_option);
           $api_rs = $this->PMW_API->save_product_store($pixels_option, 1);
           if (!empty($api_rs) && isset($api_rs->error) && $api_rs->error == '' && isset($api_rs->data) ) {
@@ -165,6 +171,35 @@ if(!class_exists('PMW_AjaxHelper')):
             exit;
           }
         }
+      }else{
+        echo wp_send_json( array("error" => true, 'message' => __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
+        exit;
+      }
+    }
+    /**
+     * Save Pixel integration data sanitize
+     **/
+    public function get_post_pmw_pixels_integration_option_sanitize(){
+      return array(           
+        "exclude_tax_ordertotal" => isset($_POST["exclude_tax_ordertotal"])?sanitize_text_field($_POST["exclude_tax_ordertotal"]):false,
+        "exclude_shipping_ordertotal" => isset($_POST["exclude_shipping_ordertotal"])?sanitize_text_field($_POST["exclude_shipping_ordertotal"]):false        
+      );
+    }
+    /**
+     * Save Pixel integration data
+     **/
+    public function pmw_pixels_integration_save(){
+      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field($_POST["pmw_ajax_nonce"]):"";
+      if($this->admin_safe_ajax_call($ajax_nonce, 'pmw_ajax_nonce')){
+        $integration_option = $this->get_post_pmw_pixels_integration_option_sanitize();
+        $pixels_option = $this->get_pmw_pixels_option();
+        if(!is_array($pixels_option)){
+          $pixels_option = array();
+        }
+        $pixels_option["integration"] = $integration_option;
+        $this->save_pmw_pixels_option($pixels_option);
+        echo wp_send_json( array("error" => false, 'message' => __("Your settings are saved.", "pixel-manager-for-woocommerce")) );
+        exit;        
       }else{
         echo wp_send_json( array("error" => true, 'message' => __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
         exit;
@@ -235,37 +270,38 @@ if(!class_exists('PMW_AjaxHelper')):
      **/
     public function filter_pixels_option(array $pixels_option){
       $return = array();
-      if(!isset($pixels_option["facebook_pixel"]["pixel_id"]) && $pixels_option["facebook_pixel"]["pixel_id"] ==""){
+      
+      if(!isset($pixels_option["facebook_pixel"]["pixel_id"]) || $pixels_option["facebook_pixel"]["pixel_id"] ==""){
         $pixels_option["facebook_pixel"]["is_enable"] = false;
       }
       if(!isset($pixels_option["facebook_pixel"]["is_enable"]) || $pixels_option["facebook_pixel"]["is_enable"] == null){
         $pixels_option["facebook_pixel"]["is_enable"] = false;
       }
-      if(!isset($pixels_option["pinterest_pixel"]["pixel_id"]) && $pixels_option["pinterest_pixel"]["pixel_id"] == ""){
+      if(!isset($pixels_option["pinterest_pixel"]["pixel_id"]) || $pixels_option["pinterest_pixel"]["pixel_id"] == ""){
         $pixels_option["pinterest_pixel"]["is_enable"] = false;
       }
       if(!isset($pixels_option["pinterest_pixel"]["is_enable"]) || $pixels_option["pinterest_pixel"]["is_enable"] == null){
         $pixels_option["pinterest_pixel"]["is_enable"] = false;
       }
-      if(!isset($pixels_option["snapchat_pixel"]["pixel_id"]) && $pixels_option["snapchat_pixel"]["pixel_id"] ==""){
+      if(!isset($pixels_option["snapchat_pixel"]["pixel_id"]) || $pixels_option["snapchat_pixel"]["pixel_id"] ==""){
         $pixels_option["snapchat_pixel"]["is_enable"] = false;
       }
       if(!isset($pixels_option["snapchat_pixel"]["is_enable"]) || $pixels_option["snapchat_pixel"]["is_enable"] == null){
         $pixels_option["snapchat_pixel"]["is_enable"] = false;
       }
-      if(!isset($pixels_option["bing_pixel"]["pixel_id"]) && $pixels_option["bing_pixel"]["pixel_id"] ==""){
+      if(!isset($pixels_option["bing_pixel"]["pixel_id"]) || $pixels_option["bing_pixel"]["pixel_id"] ==""){
         $pixels_option["bing_pixel"]["is_enable"] = false;
       }
       if(!isset($pixels_option["bing_pixel"]["is_enable"]) || $pixels_option["bing_pixel"]["is_enable"] == null){
         $pixels_option["bing_pixel"]["is_enable"] = false;
       }
-      if(!isset($pixels_option["twitter_pixel"]["pixel_id"]) && $pixels_option["twitter_pixel"]["pixel_id"] ==""){
+      if(!isset($pixels_option["twitter_pixel"]["pixel_id"]) || $pixels_option["twitter_pixel"]["pixel_id"] ==""){
         $pixels_option["twitter_pixel"]["is_enable"] = false;
       }
       if(!isset($pixels_option["twitter_pixel"]["is_enable"]) || $pixels_option["twitter_pixel"]["is_enable"] == null){
         $pixels_option["twitter_pixel"]["is_enable"] = false;
       }
-      if(!isset($pixels_option["tiktok_pixel"]["pixel_id"]) && $pixels_option["tiktok_pixel"]["pixel_id"] ==""){
+      if(!isset($pixels_option["tiktok_pixel"]["pixel_id"]) || $pixels_option["tiktok_pixel"]["pixel_id"] ==""){
         $pixels_option["tiktok_pixel"]["is_enable"] = false;
       }
       if(!isset($pixels_option["tiktok_pixel"]["is_enable"]) || $pixels_option["tiktok_pixel"]["is_enable"] == null){

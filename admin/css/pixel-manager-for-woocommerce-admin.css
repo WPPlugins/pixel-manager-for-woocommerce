@@ -222,6 +222,11 @@ img {
     width: 20px;
     height: 21px;
 }
+.pmw_side_menu_list .pmw_icon-setting {
+    background-size: 32px 32px;
+    width: 32px;
+    height: 32px;
+}
 .pmw_icon-rateus {
     background-image: url("data:image/svg+xml,%3Csvg width='21' height='21' viewBox='0 0 21 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M19.6867 8.84176C19.4057 8.50441 19.0541 8.23285 18.6567 8.04623C18.2593 7.85962 17.8258 7.76251 17.3867 7.76176H12.8267L13.3867 6.33176C13.6197 5.70565 13.6972 5.03237 13.6128 4.36968C13.5283 3.707 13.2844 3.07469 12.9019 2.52699C12.5194 1.9793 12.0097 1.53256 11.4167 1.22511C10.8236 0.917653 10.1648 0.758659 9.49672 0.761763C9.30436 0.762165 9.11619 0.818039 8.95479 0.922686C8.79338 1.02733 8.66559 1.17631 8.58672 1.35176L5.73672 7.76176H3.38672C2.59107 7.76176 1.82801 8.07783 1.2654 8.64044C0.702789 9.20305 0.386719 9.96611 0.386719 10.7618V17.7618C0.386719 18.5574 0.702789 19.3205 1.2654 19.8831C1.82801 20.4457 2.59107 20.7618 3.38672 20.7618H16.1167C16.8185 20.7615 17.498 20.5153 18.037 20.0658C18.576 19.6163 18.9404 18.9921 19.0667 18.3018L20.3367 11.3018C20.4153 10.8691 20.3978 10.4245 20.2854 9.99944C20.1731 9.57433 19.9687 9.17912 19.6867 8.84176ZM5.38672 18.7618H3.38672C3.1215 18.7618 2.86715 18.6564 2.67961 18.4689C2.49208 18.2813 2.38672 18.027 2.38672 17.7618V10.7618C2.38672 10.4965 2.49208 10.2422 2.67961 10.0547C2.86715 9.86712 3.1215 9.76176 3.38672 9.76176H5.38672V18.7618ZM18.3867 10.9418L17.1167 17.9418C17.0741 18.1747 16.9502 18.385 16.7671 18.5352C16.584 18.6853 16.3535 18.7656 16.1167 18.7618H7.38672V8.97176L10.1067 2.85176C10.3867 2.93339 10.6467 3.07217 10.8704 3.25935C11.094 3.44652 11.2764 3.67803 11.4061 3.93926C11.5358 4.20048 11.6099 4.48575 11.6238 4.77706C11.6376 5.06837 11.591 5.3594 11.4867 5.63176L10.9567 7.06176C10.8438 7.36402 10.8057 7.68911 10.8456 8.00929C10.8855 8.32948 11.0023 8.63525 11.1861 8.9005C11.3698 9.16576 11.6149 9.38263 11.9006 9.5326C12.1863 9.68258 12.5041 9.7612 12.8267 9.76176H17.3867C17.5336 9.76153 17.6788 9.79366 17.8119 9.85588C17.945 9.9181 18.0627 10.0089 18.1567 10.1218C18.2531 10.2331 18.3236 10.3643 18.3634 10.5061C18.4031 10.6478 18.4111 10.7966 18.3867 10.9418Z' fill='%23FA2D4E'/%3E%3C/svg%3E%0A");
     background-size: 21px 21px;
@@ -255,7 +260,7 @@ img {
 .pmw_form-wrapper {
     padding-top: 28px;
     padding-left: 45px;
-    max-width: 900px;
+    max-width: 700px;
 }
 .form-input-inline {display: flex;align-items: flex-start;flex-wrap: wrap}
 .flex-full {flex: 1;}
@@ -466,6 +471,7 @@ img {
     font-weight: 300;
     padding-left: 10px;
 }
+.pmw_switch-with-title .pmw_row-title{margin: 14px 0 0 0;}
 .pmw_custom-control-label::before {
     position: absolute;
     top: 0;
@@ -765,6 +771,25 @@ cursor: pointer;
 .toaster-box {background: #000;box-shadow: 0px 4px 4px rgb(0 0 0 / 25%);border-radius: 10px;padding: 24px;max-width: 432px;}
 .toaster-box h4 {font-size: 18px;color:#fff;line-height: 27px;margin-bottom: 6px;}
 .toaster-box p {line-height: 27px;margin-bottom: 0;color: #fff}
+
+#sec-pmw-pixels, #sec-pmw-pixels-integration {
+  position: fixed;
+  transform: translateY(90px);
+  transition: transform .4s ease-out;
+  opacity: 0;
+  visibility: hidden;
+  
+}
+#sec-pmw-pixels.active, #sec-pmw-pixels-integration.active {
+    position: relative;
+    transform: translateY(0); 
+   opacity: 1;
+  visibility: visible;}
+.pmw_side_menu {position: relative;}
+.pmw_side_menu ul{position: absolute; left: -85px;} 
+.pmw_side_menu_list li{cursor: pointer; padding: 7px 5px 7px 5px;  border-radius: 5px;}
+.pmw_side_menu_list li.active{ background-color: #fff; }
+.pmw_side_menu_list li img{vertical-align: middle;}
 @media(min-width:576px) {
     .modal-dialog {max-width: 580px;margin: 25px auto;}
     .modal-dialog-centered {min-height: calc(100% - (25px * 2));}
@@ -848,3 +873,4 @@ cursor: pointer;
 .pmw_page textarea {min-height: 100px;}
 .pmw-rate-us img { width: 100px; vertical-align: bottom;}
 .pmw_rate_us_header{position: absolute; right: 5px; top: 18px;}
+.notice, .notice-error{display: none;}

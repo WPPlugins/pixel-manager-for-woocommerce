@@ -50,10 +50,7 @@ var pmw_helper = {
       			pmw_helper.show_privacy_popup();
       		}else{
       			/*change action value*/
-			      var action_els=document.getElementsByName("action");
-						for (var i=0;i<action_els.length;i++) {
-							action_els[i].value = "pmw_pixels_save";
-						}
+      			document.getElementById("pixels_save_action").value = "pmw_pixels_save";
 						/*end */
 			      var data = jQuery("#pmw-pixels").serializeArray();
 			      pmw_helper.pmw_ajax_call(data);			      
@@ -63,13 +60,13 @@ var pmw_helper = {
       	if( f_data.action == "pmw_pixels_save" || f_data.action == "pmw_check_privecy_policy"){ //remove disabled save button
       		document.getElementById("pixels_save").disabled = false;
       		/*change action value*/
-			      var action_els=document.getElementsByName("action");
-						for (var i=0;i<action_els.length;i++) {
-							action_els[i].value = "pmw_check_privecy_policy";
-						}
-						/*end */
+			      document.getElementById("pixels_save_action").value = "pmw_check_privecy_policy";
+					/*end */
       	}
-      	if (response.error === false && response.hasOwnProperty('message') && response.message != "" ) {          
+      	if( f_data.action == "pmw_pixels_integration_save"){
+      		document.getElementById("pixels_save_integration").disabled = false;
+      	}
+      	if (response.error === false && response.hasOwnProperty('message') && response.message != "" ) {         
 	        this_var.add_message("success", "Thank you!",  response.message);
 	      }else if(response.hasOwnProperty('message') && response.message != ""){
 	      	this_var.add_message("error", "Error", response.message);
@@ -139,6 +136,13 @@ var pmw_helper = {
       jQuery(this).toggleClass("active");
       jQuery(this).next('.pmw_slide-down-area').slideToggle();
     });
+    /* pixels page => pmw_pixels_integration_save */
+		jQuery("#pmw-pixels-integration").on("submit", function( event ){
+			event.preventDefault();
+			document.getElementById("pixels_save_integration").disabled = true;
+      var data = jQuery("#pmw-pixels-integration").serializeArray();
+      pmw_helper.pmw_ajax_call(data);
+		});
     /* support page */
 		jQuery("#pmw-pixels-support").on("submit", function( event ){
 			event.preventDefault();

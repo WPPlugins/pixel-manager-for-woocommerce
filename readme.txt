@@ -5,12 +5,12 @@ Plugin URI:
 Author: GrowCommerce
 Author URI: https://growcommerce.io/
 Donate link:
-Tags: woocommerce, ecommerce events, facebook pixel, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, dynamic retargeting, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel
+Tags: woocommerce, ecommerce events, facebook, facebook pixel, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, dynamic retargeting, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel
 Requires at least: 3.5.0
 Tested up to: 6.0.1
 Requires PHP: 5.2.4
-Stable tag: 1.2.0
-Version: 1.2.0
+Stable tag: 1.2.1
+Version: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,12 +18,11 @@ Pixel Manager for WooCommerce plugin tracks all important eCommerce events with 
 
 == Description ==
 
-Pixel Manager for WooCommerce plugin tracks eCommerce events with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Manager plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
+Pixel Manager for WooCommerce plugin tracks eCommerce events with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Manager for WooCommerce plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
 
-The store owner gets a smooth experience with eCommerce events tracking because the plugin track all events by using the Google Tag Manager. 
+The WooCommerce store owner gets a smooth experience with eCommerce events tracking because the plugin track all events by using the Google Tag Manager. 
 
-This Pixel Manager plugin tracks eCommerce events like Page View, View Item, View Item List, Add To Cart (product listing and product detail page), Remove from cart, Checkout (begin checkout), Order Conversion (Purchase, Thank you page), Customer Search and Other custom events with respect to allowing specific pixel support.
-
+This Pixel Manager for WooCommerce plugin tracks eCommerce events like Page View, View Item, View Item List, Add To Cart (product listing and product detail page), Remove from cart, Checkout (begin checkout), Order Conversion (Purchase, Thank you page), Customer Search and Other custom events with respect to allowing specific pixel support.
 
 <strong>Pixel Manager allows integration:</strong>
 
@@ -33,7 +32,7 @@ This Pixel Manager plugin tracks eCommerce events like Page View, View Item, Vie
 * Pinterest Ads Pixel tracking
 * Snapchat Ads Pixel tracking
 * Twitter Ads Pixel tracking
-*	TikTok Ads Pixel tracking
+* TikTok Ads Pixel tracking
 
 <strong>Free Features (allow any 3 pixels in FREE Plan, only free plan available for now)</strong>
 
@@ -41,14 +40,13 @@ This Pixel Manager plugin tracks eCommerce events like Page View, View Item, Vie
 * Remarketing and Dynamic remarketing tracking for Microsoft Ads Pixel (Bing Ads Pixel)
 * Facebook Ads Pixel tracking
 * Pinterest Ads Pixel tracking
-* Snapchat Pixel tracking
+* Snapchat Pixel Ads tracking
 * Twitter Ads Pixel tracking
-*	TikTok Ads Pixel tracking
-
+* TikTok Ads Pixel tracking
 
 ###Installation
 
-The Pixel Manager for WooCommerce plugin is easy to integrate with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The store customer just needs to add Pixel ID On the plugin pixel setting page. Customers also get help on how to get the pixel ID on hover the exclamation mark. Customers also enable and disable specific pixels.
+The Pixel Manager for WooCommerce plugin is easy to integrate with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The store customer just needs to add Pixel ID on the plugin pixel setting page. Customers also get help on how to get the pixel ID on hover the exclamation mark. Customers also enable and disable specific pixels.
 
 ###Documentation 
 Documentation of the plugin, [Open the documentation](https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf)
@@ -60,24 +58,45 @@ https://growcommerce.io/privacy-terms/
 == Frequently Asked Questions ==
 
 = What Pixels support the plugin? =
-The Pixel Manager plugin support Microsoft Ads Pixel (Bing Ads Pixel), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel and Twitter Pixel.
+The Pixel Manager plugin support Microsoft Ads Pixel (Bing Ads Pixel), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel.
 
 = Pixel Manager plugin which are eCommerce events track? =
 
 The plugin all important eCommerce events tack with respect to the Pixel. Events like Page View, View Item, View Item List, Add To Cart (product listing and product detail page), Remove from cart, Checkout (begin checkout), Order Conversion (Purchase, Thank you page), Customer Search and Other custom events with respect to allowing specific pixel support.
 
 = What Pixels are supported in the FREE plan? =
-Only a free plan is available for now. Allow any 3 pixels in FREE Plan. The business owner can enable any three pixels from Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel and Twitter Pixel.
+Only a free plan is available for now. Allow any 3 pixels in FREE Plan. The business owner can enable any three pixels from Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel.
 
 = What is Bing Ads? =
 Bing Ads also known as Microsoft Advertising (formerly Bing Ads, Microsoft adCenter and MSN adCenter) is a service that provides pay per click advertising on the Bing, Yahoo!, and DuckDuckGo search engines.
 
+= How do I create a Facebook pixel id? =
+For create Facebook pixel id, see the article- https://www.facebook.com/business/help/952192354843755?id=1205376682832142
+
+= How do I create a Pinterest pixel id? =
+To create Pinterest pixel id, see the article - https://developers.pinterest.com/docs/tag/conversion/#basecode
+
+= How do I create a Snapchat pixel id? =
+To create Snapchat pixel id, see the article - https://businesshelp.snapchat.com/s/article/pixel-website-install?language=en_US
+
+= How do I create a Bing Ads pixel id (UET tag id)? =
+To create Bing Ads pixel id (UET tag id), see article - https://help.ads.microsoft.com/#apex/ads/en/56682/-1
+
+= How do I create a Twitter pixel id? =
+To create Twitter pixel id, see the article - https://business.twitter.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites.html
+
+= How do I create a TikTok pixel id? =
+To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article?aid=10021
+
 == Screenshots ==
 
-1. User onboard and Pixel settings
-
+1. The Pixel Manager for WooCommerce plugin user onboard and pixel settings screen.
+2. Tracking settings
 
 == Changelog ==
+= 1.2.1 - 06/08/2022 =
+* The Pixel Manager for WooCommerce plugin, Add settings option to Exclude Tax and Shipping From Order Revenue. the settings option under the pixels page.
+
 = 1.2.0 - 25/07/2022 =
 * The Pixel Manager for WooCommerce plugin is now tracking eCommerce events for TikTok Ads Pixel.
 

@@ -29,8 +29,20 @@ if(!class_exists('PMW_Pixels')){
      * Page HTML
      **/
     protected function page_html(){
+      /**
+       * Tabs
+       **/
+      ?>
+      <div class="pmw_side_menu">
+        <ul class="pmw_side_menu_list">
+          <li class="active" data-id="sec-pmw-pixels"><i class="pmw_icon pmw_icon-setting"></i></li>
+          <li data-id="sec-pmw-pixels-integration"><img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/integration.png"); ?>" alt="integration"></li>
+        </ul>
+      </div>
+      <?php
       $current_user = wp_get_current_user();
       $pixels_option = $this->get_pmw_pixels_option();
+      //echo "<pre>"; print_r($pixels_option); echo "</pre>";
       $email_id = isset($pixels_option['user']['email_id'])?$pixels_option['user']['email_id']:$current_user->user_email;
       //Pixels
       $facebook_pixel_id = isset($pixels_option['facebook_pixel']['pixel_id'])?$pixels_option['facebook_pixel']['pixel_id']:"";
@@ -86,7 +98,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $facebook_pixel_is_enable,
             "class" => "facebook_pixel_is_enable",
             "tooltip" =>[
-              "title" => __("How do I create a Facebook pixel id.", "pixel-manager-for-woocommerce"),
+              "title" => __("How do I create a Facebook pixel id?", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://www.facebook.com/business/help/952192354843755?id=1205376682832142"
             ]
@@ -110,7 +122,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $pinterest_pixel_is_enable,
             "class" => "pinterest_pixel_is_enable",
             "tooltip" =>[
-              "title" => __("How do I create a Pinterest pixel id.", "pixel-manager-for-woocommerce"),
+              "title" => __("How do I create a Pinterest pixel id?", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://developers.pinterest.com/docs/tag/conversion/#basecode"
             ]
@@ -134,7 +146,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $snapchat_pixel_is_enable,
             "class" => "snapchat_pixel_is_enable",
             "tooltip" =>[
-              "title" => __("How do I create a Snapchat pixel id.", "pixel-manager-for-woocommerce"),
+              "title" => __("How do I create a Snapchat pixel id?", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://businesshelp.snapchat.com/s/article/pixel-website-install?language=en_US"
             ]
@@ -182,7 +194,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $twitter_pixel_is_enable,
             "class" => "twitter_pixel_is_enable",
             "tooltip" =>[
-              "title" => __("How do I create a Twitter pixel id.", "pixel-manager-for-woocommerce"),
+              "title" => __("How do I create a Twitter pixel id?", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://business.twitter.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites.html"
             ]
@@ -206,7 +218,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $tiktok_pixel_is_enable,
             "class" => "tiktok_pixel_is_enable",
             "tooltip" =>[
-              "title" => __("How do I create a Tiktok pixel id.", "pixel-manager-for-woocommerce"),
+              "title" => __("How do I create a Tiktok pixel id?", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://ads.tiktok.com/help/article?aid=10021"
             ]
@@ -225,6 +237,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $is_theme_plugin_list
           ],[
             "type" => "hidden",
+            "id" => "pixels_save_action",
             "name" => "action",
             "value" => "pmw_check_privecy_policy"
           ]
@@ -239,7 +252,57 @@ if(!class_exists('PMW_Pixels')){
         ]
       ];
       $form = array("name" => "pmw-pixels", "id" => "pmw-pixels", "method" => "post", "class" => "pmw-pixels-from");
-      $this->add_form_fields($fields, $form);      
+      $this->add_form_fields($fields, $form);
+      /**
+       * Advance settings
+       **/
+      $exclude_tax_ordertotal = isset($pixels_option['integration']['exclude_tax_ordertotal'])?$pixels_option['integration']['exclude_tax_ordertotal']:"";
+      $exclude_shipping_ordertotal = isset($pixels_option['integration']['exclude_shipping_ordertotal'])?$pixels_option['integration']['exclude_shipping_ordertotal']:"";
+      $fields = [
+        "exclude_tax_ordertotal" => [    
+          [
+            "type" => "switch",
+            "label" => __("Exclude tax from order revenue", "pixel-manager-for-woocommerce"),
+            "name" => "exclude_tax_ordertotal",
+            "id" => "exclude_tax_ordertotal",
+            "value" => $exclude_tax_ordertotal,
+            "class" => "exclude_tax_ordertotal",
+            "tooltip" =>[
+              "title" => __("Enable this to exclude tax from the order total variable.", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ],
+        "exclude_shipping_ordertotal" => [    
+          [
+            "type" => "switch",
+            "label" => __("Exclude shipping from order revenue", "pixel-manager-for-woocommerce"),
+            "name" => "exclude_shipping_ordertotal",
+            "id" => "exclude_shipping_ordertotal",
+            "value" => $exclude_shipping_ordertotal,
+            "class" => "exclude_shipping_ordertotal",
+            "tooltip" =>[
+              "title" => __("Enable this to exclude shipping from the order total variable.", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ],
+        "hidden" => [
+          [
+            "type" => "hidden",
+            "name" => "action",
+            "value" => "pmw_pixels_integration_save"
+          ]
+        ],
+        "button" => [
+          [
+            "type" => "button",
+            "name" => "pixels_save_integration",
+            "id" => "pixels_save_integration",
+            "class" => "pixels_save"
+          ]
+        ]
+      ];
+      $form = array("name" => "pmw-pixels-advance-setting", "id" => "pmw-pixels-integration", "method" => "post", "class" => "pmw-pixels-from");
+      $this->add_form_fields($fields, $form); 
       ?>
       <div id="pmw_privacy_popup" class="modal fade">
         <div class="modal-dialog modal-dialog-centered">
@@ -320,6 +383,22 @@ if(!class_exists('PMW_Pixels')){
      * Page JS
      **/
     protected function page_js(){
+      ?>
+      <script type="text/javascript">
+        (function($){ 
+          jQuery(document).ready(function(){
+            jQuery(".pmw_side_menu_list li").on("click", function () {
+              var id = jQuery(this).attr("data-id");
+              jQuery(".pmw_side_menu_list li").removeClass("active");
+              jQuery(".pmw_form-wrapper").removeClass("active");              
+              jQuery(this).addClass("active");
+              document.getElementById(id).classList.add("active");
+            });
+            jQuery("#sec-pmw-pixels").toggleClass("active");
+          });
+        })( jQuery );
+      </script>
+      <?php
     }
 	}
 }

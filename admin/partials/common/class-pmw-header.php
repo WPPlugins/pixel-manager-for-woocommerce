@@ -148,7 +148,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 					}?>
 					</ul>
 					<ul class="pmw_link-list sm-none">
-            <li class="pmw_link-list-item"><a target="_blank" href="https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf" class="pmw_link-list-link"><?php echo esc_attr__('Instalation Manual', 'pixel-manager-for-woocommerce'); ?></a></li>
+            <li class="pmw_link-list-item"><a target="_blank" href="https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf" class="pmw_link-list-link"><?php echo esc_attr__('Installation Manual', 'pixel-manager-for-woocommerce'); ?></a></li>
             <li class="pmw_link-list-item"><?php echo esc_attr__('( Help?, mail to support@growcommerce.io )', 'pixel-manager-for-woocommerce'); ?></li>
           </ul>
 				</div>

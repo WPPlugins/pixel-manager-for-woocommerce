@@ -89,6 +89,30 @@ if(!class_exists('PMW_PixelHelper')):
     public function is_woocommerce_active() {
       return is_plugin_active('woocommerce/woocommerce.php');
     }
+
+    public function get_order_total($page, $order){
+    	if($page == "cart"){
+    		$order_total = (float) $order->total;
+	    	if ( (isset($this->options["integration"]["exclude_tax_ordertotal"]) && $this->options["integration"]["exclude_tax_ordertotal"] == 1) ) {
+					$order_total = (float) ( $order_total - $order->get_taxes_total() );
+				} 
+				if ( (isset($this->options["integration"]["exclude_shipping_ordertotal"]) && $this->options["integration"]["exclude_shipping_ordertotal"] ==1) ) {
+					$order_total = (float) ( $order_total - $order->get_shipping_total() );
+				}
+				return $order_total;
+    	}
+    	if($page == "order_received"){
+	    	$order_total = (float) $order->get_total();
+	    	if ( (isset($this->options["integration"]["exclude_tax_ordertotal"]) && $this->options["integration"]["exclude_tax_ordertotal"] ==1) ) {
+					$order_total = (float) ( $order_total - $order->get_total_tax() );
+				} 
+				if ( (isset($this->options["integration"]["exclude_shipping_ordertotal"]) && $this->options["integration"]["exclude_shipping_ordertotal"] ==1) ) {
+					$order_total = (float) ( $order_total - $order->get_shipping_total() );
+				}
+				return $order_total;
+			}
+			
+    }
     /**
      * get user IP
      **/

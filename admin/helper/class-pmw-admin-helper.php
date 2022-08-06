@@ -46,9 +46,7 @@ if(!class_exists('PMW_AdminHelper')):
      * Pixels options
      **/
     public function save_pmw_pixels_option($pixels_option){
-      //print_r(serialize($pixels_option));
-      update_option("pmw_pixels_option", serialize( $pixels_option ));
-      //exit;
+      return update_option("pmw_pixels_option", serialize( $pixels_option ));
     }
     public function get_pmw_pixels_option(){
       return unserialize( get_option("pmw_pixels_option"));

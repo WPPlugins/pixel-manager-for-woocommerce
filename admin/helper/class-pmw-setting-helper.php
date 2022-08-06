@@ -21,7 +21,7 @@ if(!class_exists('PMW_SettingHelper')):
         $method = $this->get_array_val($form, "method");
         $class = $this->get_array_val($form, "class");
         ?>
-        <div class="pmw_form-wrapper">
+        <div class="pmw_form-wrapper" id="sec-<?php echo esc_attr($id); ?>">
         <form name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" method="<?php echo esc_attr($method); ?>" class="<?php echo esc_attr($class); ?>">
         <?php
         foreach($fields as $key => $pixel_fields){
@@ -190,7 +190,6 @@ if(!class_exists('PMW_SettingHelper')):
         $id = $this->get_array_val($args, "id");
         $placeholder = $this->get_array_val($args, "placeholder");
         $class = $this->get_array_val($args, "class");
-        /*$label = $this->get_array_val($args, "label"); <label class="row-title"><?php echo esc_attr($label); ?></label>*/
         $value = $this->get_array_val($args, "value");
         $checked = ($value ==1)?"checked":"";
         $tooltip = $this->get_array_val($args, "tooltip");
@@ -223,30 +222,36 @@ if(!class_exists('PMW_SettingHelper')):
       $name = $this->get_array_val($args, "name");
       if($name != ""){
         $id = $this->get_array_val($args, "id");
-        $placeholder = $this->get_array_val($args, "placeholder");
+        $label = $this->get_array_val($args, "label");
         $class = $this->get_array_val($args, "class");
         $value = $this->get_array_val($args, "value");
         $checked = ($value ==1)?"checked":"";
         $tooltip = $this->get_array_val($args, "tooltip"); 
+        //$note = $this->get_array_val($args, "note");
         ?>
-        <div class="pmw_input-col-sm offspace-top-1">
-          <div class="alert-wrapper">
-            <?php if( !empty($tooltip) && isset($tooltip['title']) ){
-            $title = $this->get_array_val($tooltip, "title");
-            $link_title = $this->get_array_val($tooltip, "link_title", "Installation Manual");
-            $link = $this->get_array_val($tooltip, "link");
-            ?>
-            <button class="alert-btn"><i class="alert-icon"></i></button>
-            <div class="alert-text"><p><?php echo esc_attr($title); ?></p>
-              <?php if($link){?>
-                <a target="_blank" href="<?php echo esc_url_raw($link); ?>"><?php echo esc_attr($link_title); ?></a>
-              <?php } ?>
-            </div>          
-          <?php }?>
+        <div class="form-input-inline pmw_switch-with-title">
+          <div class="pmw_input-col-lg">
+            <label class="pmw_row-title"><?php echo esc_attr($label); ?></label>
           </div>
-          <div class="custom-control custom-switch <?php echo esc_attr($class); ?>">
-            <input type="checkbox" <?php echo esc_attr($checked); ?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" value="1" class="pmw_custom-control-input pmw_switch">
-            <label class="pmw_custom-control-label" for="<?php echo esc_attr($id); ?>"></label>            
+          <div class="pmw_input-col-sm offspace-top-1">
+            <div class="alert-wrapper">
+              <?php if( !empty($tooltip) && isset($tooltip['title']) ){
+              $title = $this->get_array_val($tooltip, "title");
+              $link_title = $this->get_array_val($tooltip, "link_title", "Installation Manual");
+              $link = $this->get_array_val($tooltip, "link");
+              ?>
+              <button class="alert-btn"><i class="alert-icon"></i></button>
+              <div class="alert-text"><p><?php echo esc_attr($title); ?></p>
+                <?php if($link){?>
+                  <a target="_blank" href="<?php echo esc_url_raw($link); ?>"><?php echo esc_attr($link_title); ?></a>
+                <?php } ?>
+              </div>          
+            <?php }?>
+            </div>
+            <div class="custom-control custom-switch <?php echo esc_attr($class); ?>">
+              <input type="checkbox" <?php echo esc_attr($checked); ?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" value="1" class="pmw_custom-control-input pmw_switch">
+              <label class="pmw_custom-control-label" for="<?php echo esc_attr($id); ?>"></label>            
+            </div>
           </div>
         </div>
         <?php
