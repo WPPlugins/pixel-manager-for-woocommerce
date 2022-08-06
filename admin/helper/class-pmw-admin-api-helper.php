@@ -53,9 +53,16 @@ if(!class_exists('PMW_AdminAPIHelper')):
         return;
       }
       //$current_user = wp_get_current_user();
+      $country_data = get_option('woocommerce_default_country');
+      $country_data_array = array();
+      if($country_data){
+        $country_data_array = explode(":", $country_data);
+      }
       $store_data = $store_data = array(
         'store_info' => array(
-          'country_code' => get_option('woocommerce_default_country'),
+          'country_code' => (isset($country_data_array[0]))?$country_data_array[0]:$country_data,
+          'state_code' => (isset($country_data_array[1]))?$country_data_array[1]:"",
+          'is_multisite' => is_multisite(),
           'currency_code' => get_option('woocommerce_currency'),
           'language_code' => get_locale()
         )

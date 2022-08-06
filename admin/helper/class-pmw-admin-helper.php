@@ -106,6 +106,14 @@ if(!class_exists('PMW_AdminHelper')):
       return $this->validate_with_regex( $re, $string );
     }
 
+    public function is_tiktok_pixel_id( $string ) {
+      if (empty($string)) {
+        return true;
+      }
+      $re = '/^[A-Z0-9]{20,20}$/m';
+      return $this->validate_with_regex($re, $string);
+    }
+
     protected function validate_with_regex( string $re, $string ){
       preg_match_all( $re, $string, $matches, PREG_SET_ORDER, 0 );      
       if( isset( $matches[0] ) ){

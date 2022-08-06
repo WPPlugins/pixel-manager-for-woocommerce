@@ -32,7 +32,10 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 			?>
 			<div class="top_bar">
         <div class="pmw_container">
-          <p><?php echo esc_attr__('Thank you for using Pixel Manager...!!, Allow enabling any 3 pixels in the FREE plan.', 'pixel-manager-for-woocommerce'); ?></p>
+          <p><?php echo esc_attr__('Thank you for using Pixel Manager...!!, Any 3 pixels are FREE..', 'pixel-manager-for-woocommerce'); ?></p>
+        </div>
+        <div class="pmw_rate_us_header">
+        	<a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('Your review please! ', 'pixel-manager-for-woocommerce'); ?><img src="<?php echo PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"; ?>" alt="rate-us" /></a>
         </div>
       </div>
 			<?php

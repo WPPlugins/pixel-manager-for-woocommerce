@@ -34,6 +34,7 @@ if(!class_exists('PMW_Pixel')):
       require_once( 'snapchat/public/class-snapchat-pixel-public.php');
       require_once( 'bing/public/class-bing-pixel-public.php');
       require_once( 'twitter/public/class-twitter-pixel-public.php');
+      require_once( 'tiktok/public/class-tiktok-pixel-public.php');
 		}
 
 		public function inject_pixels(){
@@ -70,6 +71,9 @@ if(!class_exists('PMW_Pixel')):
         }
         if($this->is_pixel_enable("twitter_pixel")){
           new PMW_TwitterPixelManager($this->options);
+        }
+        if($this->is_pixel_enable("tiktok_pixel")){
+          new PMW_TiktokPixelManager($this->options);
         }   
       }
     }

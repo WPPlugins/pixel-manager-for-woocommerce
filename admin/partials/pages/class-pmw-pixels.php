@@ -48,6 +48,9 @@ if(!class_exists('PMW_Pixels')){
       $twitter_pixel_id = isset($pixels_option['twitter_pixel']['pixel_id'])?$pixels_option['twitter_pixel']['pixel_id']:"";
       $twitter_pixel_is_enable = isset($pixels_option['twitter_pixel']['is_enable'])?$pixels_option['twitter_pixel']['is_enable']:"";
 
+      $tiktok_pixel_id = isset($pixels_option['tiktok_pixel']['pixel_id'])?$pixels_option['tiktok_pixel']['pixel_id']:"";
+      $tiktok_pixel_is_enable = isset($pixels_option['tiktok_pixel']['is_enable'])?$pixels_option['tiktok_pixel']['is_enable']:"";
+
       $privecy_policy = isset($pixels_option['privecy_policy']['privecy_policy'])?$pixels_option['privecy_policy']['privecy_policy']:"";
       $is_theme_plugin_list = isset($pixels_option['privecy_policy']['is_theme_plugin_list'])?$pixels_option['privecy_policy']['is_theme_plugin_list']:"0";
       $fields = [
@@ -182,6 +185,30 @@ if(!class_exists('PMW_Pixels')){
               "title" => __("How do I create a Twitter pixel id.", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://business.twitter.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites.html"
+            ]
+          ]
+        ],
+        "tiktok_pixel" => [    
+          [
+            "type" => "text_with_switch",
+            "label" => __("Tiktok pixel ID", "pixel-manager-for-woocommerce"),
+            "note"  => __("Ex.The Tiktok pixel ID (Event Setup Mode - Developer Mode): CBEE743C77U5BM7P378G", "pixel-manager-for-woocommerce"),
+            "name" => "tiktok_pixel_id",
+            "id" => "tiktok_pixel_id",
+            "value" => $tiktok_pixel_id,
+            "placeholder" => __("Tiktok Pixel ID", "pixel-manager-for-woocommerce"),
+            "class" => "twitter_pixel_id"
+          ],[
+            "type" => "switch_with_text",
+            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
+            "name" => "tiktok_pixel_is_enable",
+            "id" => "tiktok_pixel_is_enable",
+            "value" => $tiktok_pixel_is_enable,
+            "class" => "tiktok_pixel_is_enable",
+            "tooltip" =>[
+              "title" => __("How do I create a Tiktok pixel id.", "pixel-manager-for-woocommerce"),
+              "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
+              "link" => "https://ads.tiktok.com/help/article?aid=10021"
             ]
           ]
         ],

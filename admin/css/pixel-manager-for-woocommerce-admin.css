@@ -484,10 +484,10 @@ img {
     position: absolute;
     display: block;
     content: "";
-    top: 3px;
-    left: -47px;
-    width: 19px;
-    height: 19px;
+    top: 4px;
+    left: -46px;
+    width: 18px;
+    height: 18px;
     background-color: #CCC;
     border-radius: 20px;
     transition: background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out,-webkit-transform .15s ease-in-out;
@@ -847,3 +847,4 @@ cursor: pointer;
 /*.toplevel_page_pixel-manager #wpbody-content{padding-bottom: 40px}*/
 .pmw_page textarea {min-height: 100px;}
 .pmw-rate-us img { width: 100px; vertical-align: bottom;}
+.pmw_rate_us_header{position: absolute; right: 5px; top: 18px;}

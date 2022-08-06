@@ -66,7 +66,7 @@ if(!class_exists('PMW_AjaxHelper')):
             echo wp_send_json( array("error"=>false, 'message'=> __("We will get back to you soon..", "pixel-manager-for-woocommerce")) );
             exit;
           }else{
-            echo wp_send_json( array("error"=>true, 'message'=> __("Your rquest not saved.", "pixel-manager-for-woocommerce")) );
+            echo wp_send_json( array("error"=>true, 'message'=> __("Your request is not saved.", "pixel-manager-for-woocommerce")) );
             exit;
           }          
         }
@@ -101,6 +101,10 @@ if(!class_exists('PMW_AjaxHelper')):
         "twitter_pixel" => array(
           "pixel_id" => isset($_POST["twitter_pixel_id"])?sanitize_text_field($_POST["twitter_pixel_id"]):"",
           "is_enable" => isset($_POST["twitter_pixel_is_enable"])?sanitize_text_field($_POST["twitter_pixel_is_enable"]):false
+        ),
+        "tiktok_pixel" => array(
+          "pixel_id" => isset($_POST["tiktok_pixel_id"])?sanitize_text_field($_POST["tiktok_pixel_id"]):"",
+          "is_enable" => isset($_POST["tiktok_pixel_is_enable"])?sanitize_text_field($_POST["tiktok_pixel_is_enable"]):false
         ),
         "privecy_policy" => array(
           "is_theme_plugin_list" => isset($_POST["is_theme_plugin_list"])?sanitize_text_field($_POST["is_theme_plugin_list"]):0,
@@ -207,6 +211,8 @@ if(!class_exists('PMW_AjaxHelper')):
         $return = array("error" => true, "message" => __("Check your Bing pixel ID.", "pixel-manager-for-woocommerce"));
       }else if(isset($pixels_option["twitter_pixel"]["pixel_id"]) && $pixels_option["twitter_pixel"]["pixel_id"] && !$this->is_twitter_pixel_id($pixels_option["twitter_pixel"]["pixel_id"])){
         $return = array("error" => true, "message" => __("Check your Twitter pixel ID.", "pixel-manager-for-woocommerce"));
+      }else if(isset($pixels_option["tiktok_pixel"]["pixel_id"]) && $pixels_option["tiktok_pixel"]["pixel_id"] && !$this->is_tiktok_pixel_id($pixels_option["tiktok_pixel"]["pixel_id"])){
+        $return = array("error" => true, "message" => __("Check your Tiktok pixel ID.", "pixel-manager-for-woocommerce"));
       }
       return $return;
     }
@@ -258,6 +264,12 @@ if(!class_exists('PMW_AjaxHelper')):
       }
       if(!isset($pixels_option["twitter_pixel"]["is_enable"]) || $pixels_option["twitter_pixel"]["is_enable"] == null){
         $pixels_option["twitter_pixel"]["is_enable"] = false;
+      }
+      if(!isset($pixels_option["tiktok_pixel"]["pixel_id"]) && $pixels_option["tiktok_pixel"]["pixel_id"] ==""){
+        $pixels_option["tiktok_pixel"]["is_enable"] = false;
+      }
+      if(!isset($pixels_option["tiktok_pixel"]["is_enable"]) || $pixels_option["tiktok_pixel"]["is_enable"] == null){
+        $pixels_option["tiktok_pixel"]["is_enable"] = false;
       }
       return $pixels_option;
     }
