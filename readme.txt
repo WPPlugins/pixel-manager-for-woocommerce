@@ -9,8 +9,8 @@ Tags: woocommerce, ecommerce events, facebook, facebook pixel, meta pixel, snapc
 Requires at least: 3.5.0
 Tested up to: 6.0.1
 Requires PHP: 5.2.4
-Stable tag: 1.2.1
-Version: 1.2.1
+Stable tag: 1.2.2
+Version: 1.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,10 +90,13 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 
 == Screenshots ==
 
-1. The Pixel Manager for WooCommerce plugin user onboard and pixel settings screen.
+1. User onboard and pixel settings screen.
 2. Tracking settings
 
 == Changelog ==
+= 1.2.2 - 06/08/2022 =
+* Minor bug fixe
+
 = 1.2.1 - 06/08/2022 =
 * The Pixel Manager for WooCommerce plugin, Add settings option to Exclude Tax and Shipping From Order Revenue. the settings option under the pixels page.
 
