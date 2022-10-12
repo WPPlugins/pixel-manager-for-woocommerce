@@ -32,7 +32,7 @@ if(!class_exists('PMW_SnapchatPixelManager')):
 
 		public function inject_general_data_layer(){
 			?>
-<!-- Snap Pixel Code (Pixel Manager - GrowCommerce) -->
+<!-- Snap Pixel Code (Pixel Tag Manager - GrowCommerce) -->
 <script type='text/javascript'>
 (function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
 {a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};

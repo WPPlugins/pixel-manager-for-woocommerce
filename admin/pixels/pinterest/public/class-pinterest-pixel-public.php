@@ -30,7 +30,7 @@ if(!class_exists('PMW_PinterestPixelManager')):
 
 		public function inject_general_data_layer(){
 			?>
-<!-- Pinterest Tag (Pixel Manager - GrowCommerce) -->
+<!-- Pinterest Tag (Pixel Tag Manager - GrowCommerce) -->
 <script>
 !function(e){if(!window.pintrk){window.pintrk = function () {
 window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var

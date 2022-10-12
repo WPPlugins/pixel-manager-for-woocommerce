@@ -7,7 +7,7 @@
  *
  * @package    Pixel_Manager_For_Woocommerce
  * @package    Pixel_Manager_For_Woocommerce/admin/partials
- * Pixel Manager For Woocommerce
+ * Pixel Tag Manager For Woocommerce
  */
 
 if(!defined('ABSPATH')){

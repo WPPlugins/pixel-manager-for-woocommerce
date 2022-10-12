@@ -97,7 +97,7 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 		 */
 		public function admin_menu(){
 			add_menu_page(
-	      __('Pixel manager','pixel-manager-for-woocommerce'), __('Pixel manager','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager', array($this, 'show_page'), 'dashicons-networking', 56 );
+	      __('Pixel Tag manager','pixel-manager-for-woocommerce'), __('Pixel Tag manager','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager', array($this, 'show_page'), 'dashicons-networking', 56 );
 			add_submenu_page('pixel-manager', __('Support','pixel-manager-for-woocommerce'), __('Support','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager-support', array($this, 'show_page'));
 			add_submenu_page('pixel-manager', __('Rate Us','pixel-manager-for-woocommerce'), __('Rate Us','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager-rate-us', array($this, 'show_page'));
 		}

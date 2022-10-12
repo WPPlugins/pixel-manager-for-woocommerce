@@ -28,7 +28,7 @@ if(!class_exists('PMW_FBPixelManager')):
 
 		public function inject_general_data_layer(){
 			?>
-<!-- Facebook Pixel Code (Pixel Manager - GrowCommerce) -->
+<!-- Facebook Pixel Code (Pixel Tag Manager - GrowCommerce) -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
