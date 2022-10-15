@@ -21,10 +21,11 @@
  * @author     GrowCommerce
  */
 if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {	
-	class Pixel_Manager_For_Woocommerce_Admin {
+	class Pixel_Manager_For_Woocommerce_Admin extends PMW_AdminHelper{
 		private $plugin_name;
 		private $version;
 		protected $screen_id;
+		protected $is_pro_version;
 		/**
 		 * Initialize the class and set its properties.
 		 *
@@ -33,6 +34,7 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 		 * @param      string    $version    The version of this plugin.
 		 */
 		public function __construct( $plugin_name, $version ) {
+			$this->is_pro_version = $this->pmw_is_pro_version();
 			$this->includes();
 			$this->plugin_name = $plugin_name;
 			$this->version = $version;
@@ -98,8 +100,14 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 		public function admin_menu(){
 			add_menu_page(
 	      __('Pixel Tag manager','pixel-manager-for-woocommerce'), __('Pixel Tag manager','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager', array($this, 'show_page'), 'dashicons-networking', 56 );
+			add_submenu_page('pixel-manager', __('Pixel Settings','pixel-manager-for-woocommerce'), __('Pixel Settings','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager' );
+			add_submenu_page('pixel-manager', __('Account','pixel-manager-for-woocommerce'), __('Account','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager-account', array($this, 'show_page'));
 			add_submenu_page('pixel-manager', __('Support','pixel-manager-for-woocommerce'), __('Support','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager-support', array($this, 'show_page'));
 			add_submenu_page('pixel-manager', __('Rate Us','pixel-manager-for-woocommerce'), __('Rate Us','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager-rate-us', array($this, 'show_page'));
+			if(!$this->is_pro_version){
+				add_submenu_page('pixel-manager', __('Upgrade to Pro','pixel-manager-for-woocommerce'), '<span style="background: #FF1616;padding: 4px 10px 4px 10px;color:#fff;">'.__('Upgrade to Pro','pixel-manager-for-woocommerce').'</span>', 'manage_options', 'pixel-manager-upgrade-pro', array($this, 'show_page'));
+			}
+			
 		}
 
 		/**
@@ -131,6 +139,14 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 	  public function pixel_manager_rate_us(){
 	  	require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/partials/pages/class-pmw-pixels-rate-us.php');
 	  	new PMW_PixelsRateUS();
+	  }
+	  public function pixel_manager_upgrade_pro(){
+	    require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/partials/pages/class-pmw-pixels-upgrade-pro.php');
+	    new PMW_PixelsUpgradePro();
+	  }
+	  public function pixel_manager_account(){
+	    require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/partials/pages/class-pmw-pixels-account.php');
+	    new PMW_PixelsAccount();
 	  }
 
 	}

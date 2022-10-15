@@ -28,10 +28,12 @@ if(!class_exists('PMW_SettingHelper')):
           if(empty($pixel_fields)){
             continue;
           }
+          if(isset($pixel_fields[0]["type"]) && $pixel_fields[0]["type"] != "hidden") {
           ?>
           <div class="pmw_form-row">
             <div class="pmw_form-group">
             <?php
+          }
             foreach($pixel_fields as $key => $value){
               if(isset($value['type'])){
                 if($value['type'] == "section") {
@@ -52,10 +54,12 @@ if(!class_exists('PMW_SettingHelper')):
                   $this->add_hidden_fiels($value);
                 }
               }
-            } ?>
+            } 
+          if(isset($pixel_fields[0]["type"]) && $pixel_fields[0]["type"] != "hidden") {?>
             </div>
           </div>
-        <?php
+          <?php
+          }
         }
         ?>
         <input type="hidden" name="pmw_ajax_nonce" id="pmw_ajax_nonce" value="<?php echo wp_create_nonce( 'pmw_ajax_nonce' ); ?>">

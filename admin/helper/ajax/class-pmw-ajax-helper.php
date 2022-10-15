@@ -21,6 +21,7 @@ if(!class_exists('PMW_AjaxHelper')):
       add_action('wp_ajax_pmw_pixels_integration_save', array($this,'pmw_pixels_integration_save') );
       add_action('wp_ajax_pmw_pixels_support_save', array($this,'pmw_pixels_support_save') );
       add_action('wp_ajax_pmw_check_privecy_policy', array($this,'pmw_check_privecy_policy') );
+      add_action('wp_ajax_pmw_pixels_license_key_save', array($this,'pmw_pixels_license_key_save') );
     }
 
     public function includes(){
@@ -29,6 +30,64 @@ if(!class_exists('PMW_AjaxHelper')):
       }
     }
 
+    /**
+     * License Key update Ajax
+     **/
+    public function pmw_pixels_license_key_save(){
+      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field($_POST["pmw_ajax_nonce"]):"";
+      $license_key = isset($_POST["license_key"])?sanitize_text_field($_POST["license_key"]):"";
+      $status = isset($_POST["status"])?sanitize_text_field($_POST["status"]):"0";
+      if($this->admin_safe_ajax_call($ajax_nonce, 'pmw_ajax_nonce')){
+        $fields = array(
+          "license_key" => $license_key
+        );
+        $validate = $this->validate_pixels_license($fields);
+        if(isset($validate["error"]) && $validate["error"] == true){
+          echo wp_send_json( $validate );
+          exit;
+        }else{
+          $store_id = $this->get_store_id();
+          $data = array(
+            "store_id" => sanitize_text_field($store_id),
+            "website" => esc_url_raw(get_site_url()),
+            "license_key" => $fields["license_key"],
+            "status" => $status
+          );
+          $args = array(
+            'timeout' => 10000,
+            'headers' => array(
+              'Authorization' => "Bearer PMDZCXJL==",
+              'Content-Type' => 'application/json'
+            ),
+          'body' => wp_json_encode($data)
+          );
+          $api_rs = $this->PMW_API->pmw_api_call("license/update", $args);
+          $this->PMW_API->update_store_api_data();      
+          if (isset($api_rs->error) && $api_rs->error == '' ) {
+            if(isset($api_rs->data->license_key) && $api_rs->data->license_key != '' ){
+              if(isset($api_rs->data->status) && $api_rs->data->status == 1){
+                echo wp_send_json( array("error" => false, 'message'=> "Your license key is activated.") );
+              }else{
+                $this->update_plan_paid_to_free();
+                echo wp_send_json( array("error" => false, 'message'=> "Your license key is dseactivated.") );
+              }
+            }else{
+              echo wp_send_json( array("error" => false, 'message'=> $api_rs->mesg) );
+            }
+            exit;
+          }else{
+            echo wp_send_json( array("error" => true, 'message'=> $api_rs->mesg) );
+            exit;
+          }          
+        }
+      }else{
+        echo wp_send_json( array("error"=>true, 'message'=> __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
+        exit;
+      }
+    }
+    /**
+     * User support request save
+     **/
     public function pmw_pixels_support_save(){
       $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field($_POST["pmw_ajax_nonce"]):"";
       $name = isset($_POST["name"])?sanitize_text_field($_POST["name"]):"";
@@ -262,6 +321,16 @@ if(!class_exists('PMW_AjaxHelper')):
         $return = array("error" => true, "message" => __("check your email ID.", "pixel-manager-for-woocommerce"));
       }else if(!isset($pixels_option["user_support"]["issue"]) || $pixels_option["user_support"]["issue"] =="" ){
         $return = array("error" => true, "message" => __("Describe your Issue.", "pixel-manager-for-woocommerce"));
+      }
+      return $return;
+    }
+    /**
+     * validate the value of license
+     **/
+    public function validate_pixels_license(array $pixels_option){
+      $return = array();      
+      if(!isset($pixels_option["license_key"]) || $pixels_option["license_key"] == "" ){
+        $return = array("error" => true, "message" => __("Enter your license key.", "pixel-manager-for-woocommerce"));
       }
       return $return;
     }

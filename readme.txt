@@ -9,22 +9,22 @@ Tags: woocommerce, ecommerce events, facebook, facebook pixel, meta pixel, snapc
 Requires at least: 3.5.0
 Tested up to: 6.0.2
 Requires PHP: 5.2.4
-Stable tag: 1.2.3
-Version: 1.2.3
+Stable tag: 1.2.4
+Version: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Pixel Tag Manager plugin fully support to WooCommerce plugin, tracks all important eCommerce events with Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. It helps to collect data, the data helps understand the customer behavior and create audiences for the run of the Ads campaign.
+Pixel Tag Manager plugin for WooCommerce, Tracks all important eCommerce events with Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. It helps to collect data, the data helps understand the customer behavior and create audiences for the run of the Ads campaign.
 
 == Description ==
 
-Pixel Tag Manager plugin tracks eCommerce events with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Tag Manager plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
+Pixel Tag Manager plugin for WooCommerce, Tracks eCommerce events with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Tag Manager plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
 
 The WooCommerce store owner gets a smooth experience with eCommerce events tracking because the plugin track all events by using the Google Tag Manager. 
 
 This Pixel Tag Manager plugin tracks eCommerce events like Page View, View Item, View Item List, Add To Cart (product listing and product detail page), Remove from cart, Checkout (begin checkout), Order Conversion (Purchase, Thank you page), Customer Search and Other custom events with respect to allowing specific pixel support.
 
-<strong>Pixel Tag Manager allows integration:</strong>
+<strong>Pixel Tag Manager allows integration for WooCommerce store:</strong>
 
 * Microsoft Ads Pixel (Bing Ads Pixel) is an Ads service that provides pay per click advertising on the Bing, Yahoo!, and DuckDuckGo search engines.
 * Remarketing and Dynamic remarketing tracking for Microsoft Ads Pixel (Bing Ads Pixel)
@@ -34,7 +34,19 @@ This Pixel Tag Manager plugin tracks eCommerce events like Page View, View Item,
 * Twitter Ads Pixel tracking
 * TikTok Ads Pixel tracking
 
-<strong>Free Features (allow any 2 pixels in FREE Plan, only free plan available for now)</strong>
+<strong>Pro Features (In Pro Plan, WooCommerce store allows all pixels from the below list)</strong>
+
+To unlock more pixels [Upgrade to our Pro version.](https://growcommerce.io/pricings/)
+
+* Microsoft Ads Pixel (Bing Ads Pixel)
+* Remarketing and Dynamic remarketing tracking for Microsoft Ads Pixel (Bing Ads Pixel)
+* Facebook Ads Pixel tracking
+* Pinterest Ads Pixel tracking
+* Snapchat Pixel Ads tracking
+* Twitter Ads Pixel tracking
+* TikTok Ads Pixel tracking
+
+<strong>Free Features (WooCommerce store allow any 2 pixels in FREE Plan)</strong>
 
 * Microsoft Ads Pixel (Bing Ads Pixel)
 * Remarketing and Dynamic remarketing tracking for Microsoft Ads Pixel (Bing Ads Pixel)
@@ -94,6 +106,10 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 2. Tracking settings
 
 == Changelog ==
+= 1.2.4 - 13/10/2022 =
+* New: We are happy to announce, The Pixel Tag Manager plugin for WooCommerce added the pro version capablity to use more pixels
+* New: Added the account page. here user can activate or deactivate his license key
+
 = 1.2.3 - 06/09/2022 =
 * update readme text and banner
 

@@ -11,12 +11,19 @@ if ( ! class_exists( 'PMW_Footer' ) ) {
 		public function before_end_footer(){ 
 			?>
 							</div>
+							<div class="pmw_rate_us_footer">
+				      	<a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('Do you really like the Pixel Tag Manager? Your feedback is highly appreciated and will help us to improve our ability to serve ', 'pixel-manager-for-woocommerce'); ?><img src="<?php echo PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"; ?>" alt="rate-us" /></a>
+				      </div>
 						</div>
+
 					</section>
+
 				</main>
 				<div id="pmw_form_message" class="toaster-bottom"></div>
 				<div id="pmw_loader"></div>
+
 			</div>
+			
 			<?php
 		}
 	}

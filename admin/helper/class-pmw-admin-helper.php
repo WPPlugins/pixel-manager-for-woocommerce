@@ -15,7 +15,7 @@ if(!defined('ABSPATH')){
 if(!class_exists('PMW_AdminHelper')):
   require_once( PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/helper/class-pmw-setting-helper.php');
   class PMW_AdminHelper extends PMW_SettingHelper{
-
+    protected $store_id;
     public function __construct() {
       //$this->includes();
       add_action('init',array($this, 'init'));
@@ -52,7 +52,7 @@ if(!class_exists('PMW_AdminHelper')):
       return unserialize( get_option("pmw_pixels_option"));
     }
     /**
-     * API options
+     * API options save
      **/
     public function save_pmw_api_store($data){
       update_option("pmw_api_store", serialize( $data ));
@@ -149,7 +149,72 @@ if(!class_exists('PMW_AdminHelper')):
         )
       );
     }*/
+    /* API store ID */
+    public function get_store_id(){
+      if($this->$store_id != ""){
+        return $this->$store_id;
+      }else{
+        $api_store = (object)$this->get_pmw_api_store();
+        return $this->$store_id = isset($api_store->store_id)?$api_store->store_id:"";
+      }
+    }
+    /* Store License Key */
+    public function get_license_key($api_store = array()){
+      if(isset($api_store->license_key) && $api_store->license_key){
+        return $api_store->license_key;
+      }else{
+        $api_store = (object)$this->get_pmw_api_store();
+        return isset($api_store->license_key)?$api_store->license_key:"";
+      }     
+    }
 
+    public function get_price_plan_link(){
+      return "https://growcommerce.io/pricings/?product=pixel-tag-manager-for-woocommerce";
+    }
+    public function pmw_is_pro_version($api_store = array()){
+      $plan_id = 1;
+      if(isset($api_store->plan_id) && $api_store->plan_id){
+        $plan_id = $api_store->plan_id;
+      }else{
+        $api_store = (object)$this->get_pmw_api_store();
+        $plan_id = isset($api_store->plan_id)?$api_store->plan_id:1;
+      }
+      if($plan_id == 1){
+        return false;
+      }else{
+        return true;
+      }
+    }
+    public function get_plan_name($api_store = array()){
+      if(isset($api_store->plan_name) && $api_store->plan_name){
+        return isset($api_store->plan_name)?$api_store->plan_name:"FREE";
+      }else{
+        $api_store = (object)$this->get_pmw_api_store();
+        return isset($api_store->plan_name)?$api_store->plan_name:"FREE";
+      }
+    }
+    public function update_plan_paid_to_free(){
+      $active_pixels = 0;
+      $pixels_option = $this->get_pmw_pixels_option();
+      $plan_id = isset($api_store->plan_id)?$api_store->plan_id:1;
+      $api_store = (object)$this->get_pmw_api_store();
+      $max_pixels_free = (isset($api_store->pixels_allow->max_free_pixels) && $api_store->pixels_allow->max_free_pixels >= 2 )?$api_store->pixels_allow->max_free_pixels:2;
+      if( !empty($pixels_option) && $plan_id == 1 ){
+        foreach($pixels_option as $key => $val){
+          if(isset($api_store->pixels_allow->pixels->$key) && isset($val["is_enable"]) && $val["is_enable"] != null){
+            if(isset($val["is_enable"]) && !$api_store->pixels_allow->pixels->$key->is_free){
+              $pixels_option[$key]["is_enable"] = false;
+            }else{
+              $active_pixels++;
+              if($active_pixels > $max_pixels_free){
+                $pixels_option[$key]["is_enable"] = false;
+              }
+            }
+          }
+        }
+        $this->save_pmw_pixels_option($pixels_option);
+      }
+    }
     public function validate_pixels_plan($pixels_option){
       $active_pixels = 0;
       if(!empty($pixels_option)){

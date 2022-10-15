@@ -5,7 +5,10 @@
  */
 if ( ! class_exists( 'PMW_Header' ) ) {
 	class PMW_Header extends PMW_AdminHelper{
+		protected $is_pro_version;
 		public function __construct( ){
+			$this->api_store = (object)$this->get_pmw_api_store();
+      $this->is_pro_version = $this->pmw_is_pro_version($this->api_store);
 			$this->site_url = "admin.php?page=";		
 			add_action('pmw_header',array($this, 'before_start_header'));
 			add_action('pmw_header',array($this, 'header_notices'));
@@ -32,7 +35,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 			?>
 			<div class="top_bar">
         <div class="pmw_container">
-          <p><?php echo esc_attr__('Thank you for using Pixel Tag Manager...!!, Any 3 pixels are FREE..', 'pixel-manager-for-woocommerce'); ?></p>
+          <p><?php echo esc_attr__('Thank you for using Pixel Tag Manager..!, Use any 2 pixels FREE..', 'pixel-manager-for-woocommerce'); ?></p>
         </div>
         <div class="pmw_rate_us_header">
         	<a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('Your review please! ', 'pixel-manager-for-woocommerce'); ?><img src="<?php echo PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"; ?>" alt="rate-us" /></a>
@@ -50,14 +53,17 @@ if ( ! class_exists( 'PMW_Header' ) ) {
       <main>
 	      <section class="hero-section">
 					<div class="pmw_container">
-					  <div class="pmw_row align-items-center pmw_sm-align-bottom">
-					    <div class="pmw_col-7 pmw_col-sm-6">
+					  <div class="pmw_row">
+					    <div class="pmw_col-8 pmw_col-sm-7">
 								<div class="hero-caption">
 								  <h1><?php echo esc_attr__('Grow your eCommerce business with GrowCommerce', 'pixel-manager-for-woocommerce'); ?></h1>
 								  <a class="pmw_btn pmw_btn-light-default" target="_blank" href="https://growcommerce.io/"><?php echo esc_attr__('Visit Website', 'pixel-manager-for-woocommerce'); ?></a>
+								  <?php if(!$this->is_pro_version){?>
+								  <a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
+								<?php } ?>
 								</div>
 					    </div>
-					    <div class="pmw_col-5 pmw_col-sm-6">
+					    <div class="pmw_col-4 pmw_col-sm-5">
 								<div class="hero_image-holder">
 								  <img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/banner.png"); ?>" alt="Image">
 								</div>
@@ -96,13 +102,19 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 	  			'icon'=>'im_icon im_icon-support',
 	  			'css-icon'=>'pmw_icon-support',
 	  			'acitve_icon'=>''
-	  		),'pixel-manager-rate-us'=>array(
-	  			'title'=>__('Rate Us', 'pixel-manager-for-woocommerce'),
-	  			'css-icon'=>'pmw_icon-rateus',
+	  		),'pixel-manager-account'=>array(
+	  			'title'=>__('Aaccount', 'pixel-manager-for-woocommerce'),
+	  			'css-icon'=>'pmw_icon-account',
 	  			'icon'=>'',
 	  			'acitve_icon'=>''
 	  		)
 	  	);
+	  	/*'pixel-manager-rate-us'=>array(
+	  			'title'=>__('Rate Us', 'pixel-manager-for-woocommerce'),
+	  			'css-icon'=>'pmw_icon-rateus',
+	  			'icon'=>'',
+	  			'acitve_icon'=>''
+	  		)*/
 	  	return apply_filters('wc_order_menu_list', $menu_list, $menu_list);
 	  }
 		/**

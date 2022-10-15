@@ -32,13 +32,6 @@ if(!class_exists('PMW_AdminAPIHelper')):
           $args['timeout']= "1000";
           $request = wp_remote_post(esc_url_raw($url), $args);
           return json_decode(wp_remote_retrieve_body($request));
-          /*$response_code = wp_remote_retrieve_response_code($request);
-          $response_message = wp_remote_retrieve_response_message($request);          
-          if ((isset($response_body->error) && $response_body->error == '')) {
-            return $response_body->data;
-          } else {
-            return new WP_Error($response_code, $response_message, $response_body);
-          }*/
         }
       } catch (Exception $e) {
         return $e->getMessage();
@@ -90,6 +83,27 @@ if(!class_exists('PMW_AdminAPIHelper')):
       'body' => wp_json_encode($data)
       );
       return $this->pmw_api_call("store/save", $args);
+    }
+    public function update_store_api_data(){
+      $store_id = $this->get_store_id();
+      if($store_id != ""){
+        $data = array(
+          "store_id" => sanitize_text_field($store_id),
+          "website" => esc_url_raw(get_site_url())
+        );
+        $args = array(
+          'timeout' => 10000,
+          'headers' => array(
+            'Authorization' => "Bearer PMDZCXJL==",
+            'Content-Type' => 'application/json'
+          ),
+        'body' => wp_json_encode($data)
+        );
+        $api_rs = $this->pmw_api_call("store/get", $args);
+        if (isset($api_rs->error) && $api_rs->error == '' ) {
+          $this->save_pmw_api_store((array)$api_rs->data);
+        }
+      }
     }
   }
 endif;

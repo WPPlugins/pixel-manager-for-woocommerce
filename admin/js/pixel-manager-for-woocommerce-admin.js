@@ -67,7 +67,11 @@ var pmw_helper = {
       		document.getElementById("pixels_save_integration").disabled = false;
       	}
       	if (response.error === false && response.hasOwnProperty('message') && response.message != "" ) {         
-	        this_var.add_message("success", "Thank you!",  response.message);
+	        this_var.add_message("success", "Success",  response.message);
+	        //refresh page after license keu update
+	        if(f_data.action == "pmw_pixels_license_key_save"){
+		      	location.reload();
+		      }
 	      }else if(response.hasOwnProperty('message') && response.message != ""){
 	      	this_var.add_message("error", "Error", response.message);
 	      }else{
@@ -149,6 +153,11 @@ var pmw_helper = {
 			var data = jQuery("#pmw-pixels-support").serializeArray();
       pmw_helper.pmw_ajax_call(data);
 		});
-
+		/* Activate License Key- Account Page */
+		jQuery("#pmw-pixels-licensekey").on("submit", function( event ){
+			event.preventDefault();
+			var data = jQuery("#pmw-pixels-licensekey").serializeArray();
+      pmw_helper.pmw_ajax_call(data);
+		});
 	});
 })( jQuery );
