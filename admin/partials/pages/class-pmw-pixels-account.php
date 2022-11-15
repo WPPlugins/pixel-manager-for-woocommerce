@@ -26,8 +26,9 @@ if(!class_exists('PMW_PixelsAccount')){
       $this->is_pro_version = $this->pmw_is_pro_version($this->api_store);
       $this->license_key = $this->get_license_key($this->api_store);
       $this->plan_name = $this->get_plan_name($this->api_store);
-      $this->disp_license_key = substr($this->license_key ,0, 6). str_repeat("X", strlen($this->license_key)-12) . substr($this->license_key , -6);
-            
+      if($this->license_key != ""){
+        $this->disp_license_key = substr($this->license_key ,0, 6). str_repeat("X", strlen($this->license_key)-12) . substr($this->license_key , -6);
+      }            
       $this->req_int();
       $this->load_html();
     }

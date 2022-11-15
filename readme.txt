@@ -9,8 +9,8 @@ Tags: woocommerce, ecommerce events, facebook, facebook pixel, meta pixel, snapc
 Requires at least: 3.5.0
 Tested up to: 6.0.2
 Requires PHP: 5.2.4
-Stable tag: 1.2.4
-Version: 1.2.4
+Stable tag: 1.2.4.1
+Version: 1.2.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,9 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 2. Tracking settings
 
 == Changelog ==
+= 1.2.4.1 - 15/10/2022 =
+* Minor bug fixe on account page
+
 = 1.2.4 - 13/10/2022 =
 * New: We are happy to announce, The Pixel Tag Manager plugin for WooCommerce added the pro version capablity to use more pixels
 * New: Added the account page. here user can activate or deactivate his license key
