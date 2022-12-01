@@ -179,7 +179,7 @@ if(!class_exists('PMW_SettingHelper')):
         $value = $this->get_array_val($args, "value");
         $note = $this->get_array_val($args, "note");
         ?>
-        <label class="pmw_row-title"><?php echo esc_attr($label); ?></label>
+        <label class="pmw_row-title lbl-<?php echo esc_attr($id); ?>"><?php echo esc_attr($label); ?></label>
         <div class="form-input-inline">
           <div class="pmw_input-col-lg">
             <input type="text" name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">

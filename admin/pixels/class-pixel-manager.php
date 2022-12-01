@@ -182,7 +182,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           "discount"    => (float)WC()->cart->get_discount_total(),
           "currency"    => $this->PixelItemFunction->get_woo_currency()
         );
-        $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $cart_data );
+        if(!empty($this->PixelManagerDataLayer) && isset($this->PixelManagerDataLayer['checkout'])){
+          $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $cart_data );
+        }
+        
 
       }elseif ( is_order_received_page() ) {
         if( $this->PixelItemFunction->get_order_from_order_received_page() ) {

@@ -311,17 +311,28 @@ if(!class_exists('PMW_Pixels')){
       ?>
       <div class="pmw_right_sidebar <?php echo (!$this->is_pro_version)?"pmw_right_sidebar-bg":""; ?>" id="pmw_right_sidebar">
         <div>
-          <ul>
-            <?php
-            if($this->is_pro_version){
-              ?>
-              <li><?php esc_attr_e("You're current paln ",'pixel-manager-for-woocommerce'); ?><a class="pmw-pro-bg" href="<?php echo esc_url_raw("admin.php?page=pixel-manager-account"); ?>"><?php echo esc_attr($this->plan_name); ?></a></li>
+          <div class="pmw-sec-1 pmw-pro-plan-sell-box">
+            <ul>
               <?php
-            }else{ ?>
-              <li><?php esc_attr_e("You're using FREE plan, no license is needed to use any 2 pixels. Enjoy! :)","pixel-manager-for-woocommerce"); ?></li>
-              <li><strong><?php esc_attr_e('To unlock more pixels','pixel-manager-for-woocommerce'); ?></strong><a href="<?php echo esc_url_raw($this->get_price_plan_link());?>" target="_blank"><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></a></li>
-            <?php } ?>
-          </ul>
+              if($this->is_pro_version){
+                ?>
+                <li><?php esc_attr_e("You're current paln ",'pixel-manager-for-woocommerce'); ?><a class="pmw-pro-bg" href="<?php echo esc_url_raw("admin.php?page=pixel-manager-account"); ?>"><?php echo esc_attr($this->plan_name); ?></a></li>
+                <?php
+              }else{ ?>
+                <li><?php esc_attr_e("You're using the FREE plan, no license is needed if use only two pixels. Enjoy! :)","pixel-manager-for-woocommerce"); ?></li>
+                <li><strong><?php esc_attr_e('To unlock more eCommerce pixels tracking using Google Tag Manager','pixel-manager-for-woocommerce'); ?></strong>
+                  <a class="pmw-plan_link-btn" href="<?php echo esc_url_raw($this->get_price_plan_link());?>" target="_blank"><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></a>
+                  <a class="pmw-trywithfree" href="<?php echo esc_url_raw($this->get_pmw_website_link().'checkout/?product=pixel-tag-manager-for-woocommerce&plan=172');?>" target="_blank"><?php esc_attr_e('Start with 1 Month FREE','pixel-manager-for-woocommerce'); ?></a>
+                </li>
+              <?php } ?>
+            </ul>
+          </div>
+          <div class="pmw-sec-2">
+            <ul>
+              <li><a target="_blank" href="https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf" class="pmw_link-list-link"><?php echo esc_attr__('Installation Manual', 'pixel-manager-for-woocommerce'); ?></a></li>
+              <li><?php echo esc_attr__('( Help?, mail to support@growcommerce.io )', 'pixel-manager-for-woocommerce'); ?></li>
+            </ul>
+          </div>
         </div>
       </div>
       <div id="pmw_privacy_popup" class="modal fade">

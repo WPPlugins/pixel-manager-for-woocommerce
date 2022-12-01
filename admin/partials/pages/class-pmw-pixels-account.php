@@ -27,7 +27,9 @@ if(!class_exists('PMW_PixelsAccount')){
       $this->license_key = $this->get_license_key($this->api_store);
       $this->plan_name = $this->get_plan_name($this->api_store);
       if($this->license_key != ""){
-        $this->disp_license_key = substr($this->license_key ,0, 6). str_repeat("X", strlen($this->license_key)-12) . substr($this->license_key , -6);
+        $str_length = strlen($this->license_key)-12;
+        $str_length = ($str_length > 13)?$str_length:"5";
+        $this->disp_license_key = substr($this->license_key ,0, 6) . str_repeat("X", $str_length) . substr($this->license_key , -6);
       }            
       $this->req_int();
       $this->load_html();
@@ -93,6 +95,16 @@ if(!class_exists('PMW_PixelsAccount')){
         </div>
         <?php
         $fields["license_key"][0] = array("type" => "hidden", "name" => "license_key", "value" => $this->license_key);
+      }else{
+        ?>
+        <div class="pmw_form-wrapper pmw_form-row rm-b">
+          <div class="pmw_form-group">
+          <?php esc_attr_e("You're using the FREE plan, no license is needed if use only two pixels. Enjoy! :)","pixel-manager-for-woocommerce");
+          echo "<br>";
+          esc_attr_e("To unlock use use all pixels to complete eCommerce tracking using Google Tag Manager","pixel-manager-for-woocommerce"); ?>
+          </div>
+        </div>
+      <?php
       }
       $form = array("name" => "pmw-pixels-licensekey", "id" => "pmw-pixels-licensekey", "method" => "post", "class" => "pmw-pixels-licensekey-from");
       $this->add_form_fields($fields, $form);

@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 require_once( 'class-pixel-helper.php');
 if(!class_exists('PMW_Pixel')):
 	class PMW_Pixel extends PMW_PixelHelper{
-		protected $options;
+		protected $options = array();
 		public function __construct(){
 			$this->req_int();
 			new PMW_PixelHelper();
@@ -46,7 +46,6 @@ if(!class_exists('PMW_Pixel')):
       }*/
       // set user ip
       $this->options['user_ip'] = $this->get_user_ip();
-
       // check if cookie prevention has been activated
       // load the cookie consent management functions
       $cookie_consent = new PMW_CookieConsentManagement();

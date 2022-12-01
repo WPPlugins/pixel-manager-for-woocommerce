@@ -11,7 +11,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
       $this->is_pro_version = $this->pmw_is_pro_version($this->api_store);
 			$this->site_url = "admin.php?page=";		
 			add_action('pmw_header',array($this, 'before_start_header'));
-			add_action('pmw_header',array($this, 'header_notices'));
+			//add_action('pmw_header',array($this, 'header_notices'));
 			add_action('pmw_header',array($this, 'page_header'));
 			add_action('pmw_header',array($this, 'header_menu'));
 		}	
@@ -35,10 +35,6 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 			?>
 			<div class="top_bar">
         <div class="pmw_container">
-          <p><?php echo esc_attr__('Thank you for using Pixel Tag Manager..!, Use any 2 pixels FREE..', 'pixel-manager-for-woocommerce'); ?></p>
-        </div>
-        <div class="pmw_rate_us_header">
-        	<a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('Your review please! ', 'pixel-manager-for-woocommerce'); ?><img src="<?php echo PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"; ?>" alt="rate-us" /></a>
         </div>
       </div>
 			<?php
@@ -51,26 +47,26 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 		public function page_header(){
 			?>
       <main>
-	      <section class="hero-section">
-					<div class="pmw_container">
+      	<div class="pmw_container">
+	      	<section class="hero-section">					
 					  <div class="pmw_row">
-					    <div class="pmw_col-8 pmw_col-sm-7">
+					    <div class="pmw_col-10 pmw_col-sm-9">
 								<div class="hero-caption">
-								  <h1><?php echo esc_attr__('Grow your eCommerce business with GrowCommerce', 'pixel-manager-for-woocommerce'); ?></h1>
-								  <a class="pmw_btn pmw_btn-light-default" target="_blank" href="https://growcommerce.io/"><?php echo esc_attr__('Visit Website', 'pixel-manager-for-woocommerce'); ?></a>
+								  <h1><?php echo esc_attr__('Complete eCommerce tracking using Google Tag Manager for Facebook(meta), TikTok, Pinterest, Microsoft Ads and more...', 'pixel-manager-for-woocommerce'); ?></h1>
 								  <?php if(!$this->is_pro_version){?>
-								  <a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
+								  
 								<?php } ?>
 								</div>
 					    </div>
-					    <div class="pmw_col-4 pmw_col-sm-5">
-								<div class="hero_image-holder">
-								  <img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/banner.png"); ?>" alt="Image">
-								</div>
+					    <div class="pmw_col-2 pmw_col-sm-3">
+					    	<a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
 					    </div>
-					  </div>
+					  </div>					
+						</section>
+						<div class="pmw_rate_us_header">
+		        	<a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('add your review! ', 'pixel-manager-for-woocommerce'); ?><img src="<?php echo PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"; ?>" alt="rate-us" /></a>
+		        </div>
 					</div>
-					</section>
 					<section class="pmw_section-tabbing">
 	        	<div class="pmw_container">
 	            <div class="pmw_section-tab-box">
@@ -109,6 +105,14 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 	  			'acitve_icon'=>''
 	  		)
 	  	);
+	  	if(!$this->is_pro_version){
+	  		$menu_list["pixel-manager-freevspro"] = array(
+	  			'title'=>__('Free Vs PRO', 'pixel-manager-for-woocommerce'),
+	  			'css-icon'=>'pmw_icon-freevspro',
+	  			'icon'=>'',
+	  			'acitve_icon'=>''
+	  		);
+	  	}
 	  	/*'pixel-manager-rate-us'=>array(
 	  			'title'=>__('Rate Us', 'pixel-manager-for-woocommerce'),
 	  			'css-icon'=>'pmw_icon-rateus',
@@ -127,7 +131,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 			if(!empty($menu_list)){
 				?>				
       	<div class="pmw_d-flex pmw_justify-content-beetween align-items-center">
-      		<ul class="pmw_main-tab-list">
+      		<ul class="pmw_main-tab-list <?php echo ($this->is_pro_version)?'sm-pmw_main-tab-list':''; ?>">
 					<?php
 					foreach ($menu_list as $key => $value) {
 						if(isset($value['title']) && $value['title']){
@@ -144,6 +148,20 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 									$icon =$value['acitve_icon'];
 								}
 							}
+							if($key == "pixel-manager-freevspro"){
+								?>								
+								<li class="pmw_main-tab-item pmw_new_features_menu_item">
+		              <a href="<?php echo esc_url_raw($this->site_url.$key); ?>" class="pmw_main-tab-link <?php echo esc_attr($is_active); ?>">
+		              	<?php if( isset($value['css-icon']) && $value['css-icon'] ){?>
+		              		<i class="pmw_icon <?php echo esc_attr($value['css-icon']); ?>"></i>
+		              	<?php }else if($icon!=""){?>
+		                	<span class="navinfoicon"><img src="<?php echo esc_url_raw($icon); ?>" /></span>
+		              	<?php } ?>
+		                <span class="navinfonavtext"><?php echo esc_attr($value['title']); ?></span><span class="pmw_new_features"><?php echo __('Exclusive Offer', 'pixel-manager-for-woocommerce'); ?></span>
+		              </a>
+			          </li>
+								<?php	
+							}else{
 							?>								
 							<li class="pmw_main-tab-item">
 	              <a href="<?php echo esc_url_raw($this->site_url.$key); ?>" class="pmw_main-tab-link <?php echo esc_attr($is_active); ?>">
@@ -156,13 +174,10 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 	              </a>
 		          </li>
 							<?php	
+							}
 						}
 					}?>
 					</ul>
-					<ul class="pmw_link-list sm-none">
-            <li class="pmw_link-list-item"><a target="_blank" href="https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf" class="pmw_link-list-link"><?php echo esc_attr__('Installation Manual', 'pixel-manager-for-woocommerce'); ?></a></li>
-            <li class="pmw_link-list-item"><?php echo esc_attr__('( Help?, mail to support@growcommerce.io )', 'pixel-manager-for-woocommerce'); ?></li>
-          </ul>
 				</div>
 				<?php
 			}			

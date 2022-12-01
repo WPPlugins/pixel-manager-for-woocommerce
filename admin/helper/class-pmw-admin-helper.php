@@ -151,11 +151,11 @@ if(!class_exists('PMW_AdminHelper')):
     }*/
     /* API store ID */
     public function get_store_id(){
-      if($this->$store_id != ""){
-        return $this->$store_id;
+      if($this->store_id != ""){
+        return $this->store_id;
       }else{
         $api_store = (object)$this->get_pmw_api_store();
-        return $this->$store_id = isset($api_store->store_id)?$api_store->store_id:"";
+        return $this->store_id = isset($api_store->store_id)?$api_store->store_id:"";
       }
     }
     /* Store License Key */
@@ -170,6 +170,9 @@ if(!class_exists('PMW_AdminHelper')):
 
     public function get_price_plan_link(){
       return "https://growcommerce.io/pricings/?product=pixel-tag-manager-for-woocommerce";
+    }
+    public function get_pmw_website_link(){
+      return "https://growcommerce.io/";
     }
     public function pmw_is_pro_version($api_store = array()){
       $plan_id = 1;

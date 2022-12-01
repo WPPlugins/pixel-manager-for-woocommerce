@@ -7,10 +7,10 @@ Author URI: https://growcommerce.io/
 Donate link:
 Tags: woocommerce, ecommerce events, facebook, facebook pixel, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, dynamic retargeting, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel
 Requires at least: 3.5.0
-Tested up to: 6.0.2
+Tested up to: 6.1.0
 Requires PHP: 5.2.4
-Stable tag: 1.2.4.1
-Version: 1.2.4.1
+Stable tag: 1.2.5
+Version: 1.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Pixel Tag Manager plugin for WooCommerce, Tracks all important eCommerce events 
 
 == Description ==
 
-Pixel Tag Manager plugin for WooCommerce, Tracks eCommerce events with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Tag Manager plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
+Pixel Tag Manager plugin helps to automate eCommerce event tracking. The plugin has the capability to start all pixel tracking in 2 minutes and no coding is required. The plugin tracks eCommerce events with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Tag Manager plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
 
 The WooCommerce store owner gets a smooth experience with eCommerce events tracking because the plugin track all events by using the Google Tag Manager. 
 
@@ -45,6 +45,7 @@ To unlock more pixels [Upgrade to our Pro version.](https://growcommerce.io/pric
 * Snapchat Pixel Ads tracking
 * Twitter Ads Pixel tracking
 * TikTok Ads Pixel tracking
+* ROAS Ad spend supported for TikTok Ads pixel tracking
 
 <strong>Free Features (WooCommerce store allow any 2 pixels in FREE Plan)</strong>
 
@@ -54,7 +55,7 @@ To unlock more pixels [Upgrade to our Pro version.](https://growcommerce.io/pric
 * Pinterest Ads Pixel tracking
 * Snapchat Pixel Ads tracking
 * Twitter Ads Pixel tracking
-* TikTok Ads Pixel tracking
+* TikTok Ads Pixel tracking - 
 
 ###Installation
 
@@ -106,6 +107,10 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 2. Tracking settings
 
 == Changelog ==
+= 1.2.5 - 16/11/2022 =
+* In this release, we have added the field's value to make the ROAS Ad spend supported for TikTok Ads pixel tracking
+* Add the FreeVsPro Page
+
 = 1.2.4.1 - 15/10/2022 =
 * Minor bug fixe on account page
 
