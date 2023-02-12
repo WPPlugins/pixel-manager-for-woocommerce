@@ -49,19 +49,18 @@ if ( ! class_exists( 'PMW_Header' ) ) {
       <main>
       	<div class="pmw_container">
 	      	<section class="hero-section">					
-					  <div class="pmw_row">
-					    <div class="pmw_col-10 pmw_col-sm-9">
+					  					    
 								<div class="hero-caption">
 								  <h1><?php echo esc_attr__('Complete eCommerce tracking using Google Tag Manager for Facebook(meta), TikTok, Pinterest, Microsoft Ads and more...', 'pixel-manager-for-woocommerce'); ?></h1>
 								  <?php if(!$this->is_pro_version){?>
 								  
 								<?php } ?>
 								</div>
-					    </div>
-					    <div class="pmw_col-2 pmw_col-sm-3">
+					    
+					    <div class="pmw-top-pro-btn">
 					    	<a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
 					    </div>
-					  </div>					
+					  				
 						</section>
 						<div class="pmw_rate_us_header">
 		        	<a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('add your review! ', 'pixel-manager-for-woocommerce'); ?><img src="<?php echo PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"; ?>" alt="rate-us" /></a>

@@ -1,24 +1,24 @@
-=== GrowCommerce - Pixel Tag Manager ===
+=== GrowCommerce - Pixel Tag Manager (PTM) for WooCommerce ===
 Contributors: growcommerce
-Plugin Name: GrowCommerce - Pixel Tag Manager
+Plugin Name: GrowCommerce - Pixel Tag Manager for WooCommerce - PTM
 Plugin URI: 
 Author: GrowCommerce
 Author URI: https://growcommerce.io/
 Donate link:
 Tags: woocommerce, ecommerce events, facebook, facebook pixel, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, dynamic retargeting, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel
 Requires at least: 3.5.0
-Tested up to: 6.1.0
+Tested up to: 6.1.1
 Requires PHP: 5.2.4
-Stable tag: 1.2.5
-Version: 1.2.5
+Stable tag: 1.2.6
+Version: 1.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Pixel Tag Manager plugin for WooCommerce, Tracks all important eCommerce events with Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. It helps to collect data, the data helps understand the customer behavior and create audiences for the run of the Ads campaign.
+Pixel Tag Manager plugin (PTM) for WooCommerce, Tracks all important eCommerce events with Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. It helps to collect data, the data helps understand the customer behavior and create audiences for the run of the Ads campaign.
 
 == Description ==
 
-Pixel Tag Manager plugin helps to automate eCommerce event tracking. The plugin has the capability to start all pixel tracking in 2 minutes and no coding is required. The plugin tracks eCommerce events with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Tag Manager plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
+Pixel Tag Manager (PTM) plugin helps to automate eCommerce event tracking. The plugin has the capability to start all pixel tracking in 2 minutes and no coding is required. The plugin tracks eCommerce events with Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Tag Manager plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
 
 The WooCommerce store owner gets a smooth experience with eCommerce events tracking because the plugin track all events by using the Google Tag Manager. 
 
@@ -107,6 +107,9 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 2. Tracking settings
 
 == Changelog ==
+= 1.2.6 - 02/12/2022 =
+* In this release, We have make to more user effective plugin UI
+
 = 1.2.5 - 16/11/2022 =
 * In this release, we have added the field's value to make the ROAS Ad spend supported for TikTok Ads pixel tracking
 * Add the FreeVsPro Page
