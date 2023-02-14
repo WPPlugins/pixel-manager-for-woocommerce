@@ -29,21 +29,28 @@ if(!class_exists('PMW_SettingHelper')):
             continue;
           }
           if(isset($pixel_fields[0]["type"]) && $pixel_fields[0]["type"] != "hidden") {
+            $active_class ="";
           ?>
           <div class="pmw_form-row">
-            <div class="pmw_form-group">
+            <div class="pmw_form-group ">
             <?php
           }
             foreach($pixel_fields as $key => $value){
               if(isset($value['type'])){
                 if($value['type'] == "section") {
                   $this->add_section($value);
+                }else if($value['type'] == "sub_section") {
+                  $this->add_sub_section($value);
                 }else if($value['type'] == "text") {
                   $this->add_text_fiels($value);
                 }else if($value['type'] == "textarea") {
                   $this->add_textarea_fiels($value);
                 }else if($value['type'] == "switch") {
                   $this->add_switch_fiels($value);
+                }else if($value['type'] == "checkbox") {
+                  $this->add_checkbox_fiels($value);
+                }else if($value['type'] == "multi_text") {
+                  $this->add_multi_text_fiels($value);
                 }else if($value['type'] == "text_with_switch") {
                   $this->add_text_fiels_with_switch($value);
                 }else if($value['type'] == "switch_with_text") {
@@ -79,8 +86,23 @@ if(!class_exists('PMW_SettingHelper')):
       $class = $this->get_array_val($args, "class");
       $label = $this->get_array_val($args, "label");
       ?>
-      <div class="section-row">
+      <div class="pmw-section-row">
         <h3 class="pmw-section <?php echo esc_attr($class); ?>"><?php echo esc_attr($label); ?></h3>
+      </div>
+      <?php
+    }
+    public function add_sub_section(array $args){
+      $class = $this->get_array_val($args, "class");
+      $label = $this->get_array_val($args, "label");
+      $label_img = $this->get_array_val($args, "label_img");
+      ?>
+      <div class="pmw-sub-section-row">
+        <h4 class="pmw-sub-section <?php echo esc_attr($class); ?>">
+          <?php if($label_img){
+            echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
+          }?>
+          <?php echo esc_attr($label); ?>
+          </h4>
       </div>
       <?php
     }
@@ -95,10 +117,10 @@ if(!class_exists('PMW_SettingHelper')):
         $note = $this->get_array_val($args, "note");
         $tooltip = $this->get_array_val($args, "tooltip");
         ?>
-        <label class="pmw_row-title"><?php echo esc_attr($label); ?></label>
-        <div class="form-input-inline">
+        <label class="pmw_row-title pmw_row-title-absolute ml-2"><?php echo esc_attr($label); ?></label>
+        <div class="form-input-inline ml-2">
           <div class="pmw_input-col-lg">
-            <input type="text" name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+            <input type="text" name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php //echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
             <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
           </div>
           <div class="im_input-col-sm offspace-top-1">
@@ -108,8 +130,8 @@ if(!class_exists('PMW_SettingHelper')):
               $link_title = $this->get_array_val($tooltip, "link_title", "Installation Manual");
               $link = $this->get_array_val($tooltip, "link");
               ?>
-              <button class="alert-btn"><i class="alert-icon"></i></button>
-              <div class="alert-text"><p><?php echo esc_attr($title); ?></p>
+              <div class="pmw-alert-btn"><i class="alert-icon"></i></div>
+              <div class="pmw-alert-text"><p><?php echo esc_attr($title); ?></p>
                 <?php if($link){?>
                   <a target="_blank" href="<?php echo esc_url_raw($link); ?>"><?php echo esc_attr($link_title); ?></a>
                 <?php } ?>
@@ -155,8 +177,8 @@ if(!class_exists('PMW_SettingHelper')):
               $link_title = $this->get_array_val($tooltip, "link_title", "Installation Manual");
               $link = $this->get_array_val($tooltip, "link");
               ?>
-              <button class="alert-btn"><i class="alert-icon"></i></button>
-              <div class="alert-text"><p><?php echo esc_attr($title); ?></p>
+              <div class="pmw-alert-btn"><i class="alert-icon"></i></div>
+              <div class="pmw-alert-text"><p><?php echo esc_attr($title); ?></p>
                 <?php if($link){?>
                   <a target="_blank" href="<?php echo esc_url_raw($link); ?>"><?php echo esc_attr($link_title); ?></a>
                 <?php } ?>
@@ -168,7 +190,99 @@ if(!class_exists('PMW_SettingHelper')):
         <?php
       }
     }
+    public function add_multi_text_fiels(array $args){
+      $text_fields = $this->get_array_val($args, "text_fields");
+      ?>
+      <div class="form-input-inline">
+      <?php
+      foreach($text_fields as $key => $args){
+        $name = $this->get_array_val($args, "name");
+        if($name != ""){
+          $id = $this->get_array_val($args, "id");
+          $placeholder = $this->get_array_val($args, "placeholder");
+          $class = $this->get_array_val($args, "class");
+          $label = $this->get_array_val($args, "label");
+          $label_img = $this->get_array_val($args, "label_img");
+          $value = $this->get_array_val($args, "value");
+          $note = $this->get_array_val($args, "note");
 
+          $is_pro_featured = $this->get_array_val($args, "is_pro_featured");
+          $pro_text = $this->get_array_val($args, "is_pro_text");
+          $pro_utm_text = $this->get_array_val($args, "pro_utm_text");
+          $is_pro_only = $this->get_array_val($args, "is_pro_only");
+          ?>
+          <div class="form-multi-input-inline">
+            <?php
+              if($label != ""){
+                ?>          
+                <label class="pmw_row-title pmw_row-title-absolute ml-2 lbl-<?php echo esc_attr($id); ?>" for="<?php echo esc_attr($id); ?>">
+                  <?php if($label_img){
+                    echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
+                  }?>
+                  <?php echo esc_attr($label); 
+                  ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
+                  ?>            
+                </label>
+                <?php 
+              }
+            ?>
+            <div class="pmw_input-col-lg ml-2">
+              <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php //echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+              <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
+            </div>
+          </div>          
+          <?php
+        }
+      }
+      ?>
+      </div>
+      <?php
+    }
+    public function add_multi_text_fiels_with_switch(array $args){
+      $text_fields = $this->get_array_val($args, "text_fields");
+      foreach($text_fields as $key => $args){
+        $name = $this->get_array_val($args, "name");
+        if($name != ""){
+          $id = $this->get_array_val($args, "id");
+          $placeholder = $this->get_array_val($args, "placeholder");
+          $class = $this->get_array_val($args, "class");
+          $label = $this->get_array_val($args, "label");
+          $label_img = $this->get_array_val($args, "label_img");
+          $value = $this->get_array_val($args, "value");
+          $note = $this->get_array_val($args, "note");
+
+          $is_pro_featured = $this->get_array_val($args, "is_pro_featured");
+          $pro_text = $this->get_array_val($args, "is_pro_text");
+          $pro_utm_text = $this->get_array_val($args, "pro_utm_text");
+          $is_pro_only = $this->get_array_val($args, "is_pro_only");
+          if($key == 0){
+            echo '<div class="form-input-inline">';
+          }
+          ?>
+          <div class="form-multi-input-inline">
+            <?php
+              if($label != ""){
+                ?>          
+                <label class="pmw_row-title pmw_row-title-absolute ml-2 lbl-<?php echo esc_attr($id); ?>" for="<?php echo esc_attr($id); ?>">
+                  <?php if($label_img){
+                    echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
+                  }?>
+                  <?php echo esc_attr($label); 
+                  ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
+                  ?>            
+                </label>
+                <?php 
+              }
+            ?>
+            <div class="pmw_input-col-lg ml-2">
+              <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php //echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+              <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
+            </div>
+          </div>          
+          <?php
+        }
+      }
+    }
     public function add_text_fiels_with_switch(array $args){
       $name = $this->get_array_val($args, "name");
       if($name != ""){
@@ -176,13 +290,27 @@ if(!class_exists('PMW_SettingHelper')):
         $placeholder = $this->get_array_val($args, "placeholder");
         $class = $this->get_array_val($args, "class");
         $label = $this->get_array_val($args, "label");
+        $label_img = $this->get_array_val($args, "label_img");
         $value = $this->get_array_val($args, "value");
         $note = $this->get_array_val($args, "note");
+
+        $is_pro_featured = $this->get_array_val($args, "is_pro_featured");
+        $pro_text = $this->get_array_val($args, "is_pro_text");
+        $pro_utm_text = $this->get_array_val($args, "pro_utm_text");
+
+        $is_pro_only = $this->get_array_val($args, "is_pro_only");
         ?>
-        <label class="pmw_row-title lbl-<?php echo esc_attr($id); ?>"><?php echo esc_attr($label); ?></label>
-        <div class="form-input-inline">
+        <label class="pmw_row-title pmw_row-title-absolute ml-2 lbl-<?php echo esc_attr($id); ?>" for="<?php echo esc_attr($id); ?>">
+          <?php if($label_img){
+            echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
+          }?>
+          <?php echo esc_attr($label); 
+          ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
+          ?>            
+        </label>
+        <div class="form-input-inline ml-2">
           <div class="pmw_input-col-lg">
-            <input type="text" name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+            <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php //echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
             <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
           </div>          
         <?php
@@ -197,6 +325,9 @@ if(!class_exists('PMW_SettingHelper')):
         $value = $this->get_array_val($args, "value");
         $checked = ($value ==1)?"checked":"";
         $tooltip = $this->get_array_val($args, "tooltip");
+
+        $is_pro_only = $this->get_array_val($args, "is_pro_only");
+        $disable = ($is_pro_only)?$this->is_disable_pro_featured():"";
         ?>
         <div class="pmw_input-col-sm offspace-top-1">
           <div class="alert-wrapper">
@@ -205,19 +336,65 @@ if(!class_exists('PMW_SettingHelper')):
             $link_title = $this->get_array_val($tooltip, "link_title", "Installation Manual");
             $link = $this->get_array_val($tooltip, "link");
             ?>
-            <button class="alert-btn"><i class="alert-icon"></i></button>
-            <div class="alert-text"><p><?php echo esc_attr($title); ?></p>
+            <div class="pmw-alert-btn"><i class="alert-icon"></i></div>
+            <div class="pmw-alert-text"><p><?php echo esc_attr($title); ?></p>
               <?php if($link){?>
                 <a target="_blank" href="<?php echo esc_url_raw($link); ?>"><?php echo esc_attr($link_title); ?></a>
               <?php } ?>
             </div>          
           <?php }?>
           </div>
-          <div class="custom-control custom-switch <?php echo esc_attr($class); ?>">
-            <input type="checkbox" <?php echo esc_attr($checked); ?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" value="1" class="pmw_custom-control-input pmw_switch">
+          <div class="custom-control custom-switch <?php echo $disable; echo esc_attr($class); ?>">
+            <input type="checkbox"  <?php echo esc_attr($disable); echo esc_attr($checked); ?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" value="1" class="pmw_custom-control-input pmw_switch">
             <label class="pmw_custom-control-label" for="<?php echo esc_attr($id); ?>"></label>            
           </div>
         </div>
+        </div>
+        <?php
+      }
+    }
+    public function add_checkbox_fiels(array $args){
+      $name = $this->get_array_val($args, "name");
+      if($name != ""){
+        $id = $this->get_array_val($args, "id");
+        $label = $this->get_array_val($args, "label");
+        $class = $this->get_array_val($args, "class");
+        $value = $this->get_array_val($args, "value");
+        $checked = ($value ==1)?"checked":"";
+        $tooltip = $this->get_array_val($args, "tooltip"); 
+        //$note = $this->get_array_val($args, "note");
+
+        $is_pro_featured = $this->get_array_val($args, "is_pro_featured");
+        $pro_text = $this->get_array_val($args, "is_pro_text");
+        $pro_utm_text = $this->get_array_val($args, "pro_utm_text");
+        $is_pro_only = $this->get_array_val($args, "is_pro_only");
+        $disable = ($is_pro_only)?$this->is_disable_pro_featured():"";
+        ?>
+        <div class="form-input-inline pmw_checkbox-with-title ml-2">
+          <div class="pmw_input-col-lg">
+            <label class="pmw_custom-control-label " for="<?php echo esc_attr($id); ?>">
+              <input type="checkbox" <?php echo esc_attr($disable); echo esc_attr($checked); ?>  name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" value="1" class="pmw_custom-control-input pmw_switch">
+              <?php echo esc_attr($label); 
+              ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
+              ?>
+            </label>
+          </div>
+          <div class="pmw_input-col-sm">
+            <div class="alert-wrapper">
+              <?php if( !empty($tooltip) && isset($tooltip['title']) ){
+              $title = $this->get_array_val($tooltip, "title");
+              $link_title = $this->get_array_val($tooltip, "link_title", "Installation Manual");
+              $link = $this->get_array_val($tooltip, "link");
+              ?>
+              <div class="pmw-alert-btn pmw-checkbox-alert-btn"><i class="alert-icon"></i></div>
+              <div class="pmw-alert-text"><p><?php echo esc_attr($title); ?></p>
+                <?php if($link){?>
+                  <a target="_blank" href="<?php echo esc_url_raw($link); ?>"><?php echo esc_attr($link_title); ?></a>
+                <?php } ?>
+              </div>          
+            <?php }?>
+            </div>            
+          </div>
         </div>
         <?php
       }
@@ -232,10 +409,20 @@ if(!class_exists('PMW_SettingHelper')):
         $checked = ($value ==1)?"checked":"";
         $tooltip = $this->get_array_val($args, "tooltip"); 
         //$note = $this->get_array_val($args, "note");
+
+        $is_pro_featured = $this->get_array_val($args, "is_pro_featured");
+        $pro_text = $this->get_array_val($args, "is_pro_text");
+        $pro_utm_text = $this->get_array_val($args, "pro_utm_text");
+        $is_pro_only = $this->get_array_val($args, "is_pro_only");
+        $disable = ($is_pro_only)?$this->is_disable_pro_featured():"";
         ?>
-        <div class="form-input-inline pmw_switch-with-title">
+        <div class="form-input-inline pmw_switch-with-title ml-2">
           <div class="pmw_input-col-lg">
-            <label class="pmw_row-title"><?php echo esc_attr($label); ?></label>
+            <label class="pmw_row-title">
+              <?php echo esc_attr($label); 
+              ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
+              ?>
+            </label>
           </div>
           <div class="pmw_input-col-sm offspace-top-1">
             <div class="alert-wrapper">
@@ -244,16 +431,16 @@ if(!class_exists('PMW_SettingHelper')):
               $link_title = $this->get_array_val($tooltip, "link_title", "Installation Manual");
               $link = $this->get_array_val($tooltip, "link");
               ?>
-              <button class="alert-btn"><i class="alert-icon"></i></button>
-              <div class="alert-text"><p><?php echo esc_attr($title); ?></p>
+              <div class="pmw-alert-btn"><i class="alert-icon"></i></div>
+              <div class="pmw-alert-text"><p><?php echo esc_attr($title); ?></p>
                 <?php if($link){?>
                   <a target="_blank" href="<?php echo esc_url_raw($link); ?>"><?php echo esc_attr($link_title); ?></a>
                 <?php } ?>
               </div>          
             <?php }?>
             </div>
-            <div class="custom-control custom-switch <?php echo esc_attr($class); ?>">
-              <input type="checkbox" <?php echo esc_attr($checked); ?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" value="1" class="pmw_custom-control-input pmw_switch">
+            <div class="custom-control custom-switch <?php echo esc_attr($disable); echo esc_attr($class); ?>">
+              <input type="checkbox" <?php echo esc_attr($disable); echo esc_attr($checked); ?>  name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" value="1" class="pmw_custom-control-input pmw_switch">
               <label class="pmw_custom-control-label" for="<?php echo esc_attr($id); ?>"></label>            
             </div>
           </div>

@@ -19,18 +19,33 @@ if(!class_exists('PMW_PixelManager')):
     protected $PixelItemFunction;
     public $PixelManagerDataLayer = array();
     protected $version;
+    protected $PMW_AdminHelper;
+    protected $api_store;
+    protected $is_pro_version;
+    protected $is_ga4_data_layer_call;
     public function __construct( $options ){
       $this->version = PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION;
-      $this->options = $options;
-      
+      $this->options = $options;      
       $this->req_int();
+      $this->PMW_AdminHelper = new PMW_AdminHelper();
+      $this->api_store = (object)$this->PMW_AdminHelper->get_pmw_api_store();
+      $this->is_pro_version = $this->PMW_AdminHelper->pmw_is_pro_version($this->api_store);
+      $this->is_pro_version = true;
       $this->PixelItemFunction = new PMW_PixelItemFunction();
+      $this->is_ga4_data_layer_call = $this->is_ga4_data_layer_call();
       add_action( 'wp_head', array( $this, 'init_in_wp_head') , 120);
       if ( did_action( 'wp_body_open' ) ) {       
         add_action( 'wp_body_open', array($this,'init_in_wp_body') );
       }
       add_action( 'woocommerce_after_shop_loop_item',[ $this, 'PMW_injectproduct_id_tag' ], 10 );
       add_filter( 'woocommerce_blocks_product_grid_item_html', [ $this, 'PMW_injectproduct_id_tag_for_blocks' ], 10,  3  );
+
+     // add_filter( 'woocommerce_related_products_args', 'PMW_woocommerce_add_related_to_loop' );
+     // add_filter( 'woocommerce_output_related_products_args', 'PMW_woocommerce_add_related_to_loop' );
+      
+     // add_filter( 'woocommerce_related_products_columns', 'PMW_woocommerce_add_related_to_loop' );
+      //add_filter( 'woocommerce_cross_sells_columns', 'PMW_woocommerce_add_cross_sell_to_loop' );
+     // add_filter( 'woocommerce_upsells_columns', 'PMW_woocommerce_add_upsells_to_loop' );
 
       add_action("wp_footer", array($this, "PMW_create_products_data_object"));
       add_action( 'wp_enqueue_scripts', array($this,'enqueue_scripts'));
@@ -39,6 +54,9 @@ if(!class_exists('PMW_PixelManager')):
     public function req_int(){
       if (!class_exists('PMW_PixelItemFunction')) {
         require_once('class-pixel-item-function.php');
+      }
+      if (!class_exists('PMW_AdminHelper')) {
+        require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/helper/class-pmw-admin-helper.php');
       }
     }
     public function enqueue_scripts() {
@@ -49,15 +67,12 @@ if(!class_exists('PMW_PixelManager')):
         $this->inject_gtm_data_layer();
         $this->inject_option_data_layer();
         $this->PMW_woocommerce_inject_data_layer_product();
-        $this->PMW_PixelManagerPageType();      
-      /*$this->PMW_home_page();
-      $this->PMW_cart_page();
-      $this->PMW_checkout_page();*/
+        $this->PMW_PixelManagerPageType();
     }
 
     public function init_in_wp_body(){
     ?><!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZQBS4X"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQB9QJ7"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
     <?php   
@@ -69,41 +84,122 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5KCF65W');</script>
+})(window,document,'script','dataLayer','GTM-KQB9QJ7');</script>
 <!-- End Google Tag Manager --><?php if (!did_action( 'wp_body_open' ) ) {?><!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KCF65W"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQB9QJ7"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
       <?php 
       }
     }
-
+    /*setting DataLayer */
     public function inject_option_data_layer(){
+      unset($this->options["privecy_policy"]);
+      unset($this->options["user"]);
       ?>
-    <script type="text/javascript" data-cfasync="false">
+    <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
       window.PixelManagerOptions= window.PixelManagerOptions || [];
-      window.PixelManagerOptions.push({options:<?php echo json_encode($this->options); ?>});
+      window.PixelManagerOptions = <?php echo json_encode($this->options); ?>;
     </script>
       <?php
     }
+    /*public function PMW_woocommerce_add_related_to_loop($arg){
+      global $woocommerce_loop;
+      $woocommerce_loop['listtype'] = __( 'Related Products', 'pixel-manager-for-woocommerce' );
+      exit;
+      return $arg;
+    }
+    function PMW_woocommerce_add_cross_sell_to_loop( $arg ) {
+      global $woocommerce_loop;
+      $woocommerce_loop['listtype'] = __( 'Cross-Sell Products', 'pixel-manager-for-woocommerce' );
+      return $arg;
+    }
+    function PMW_woocommerce_add_upsells_to_loop( $arg ) {
+      global $woocommerce_loop;
+      $woocommerce_loop['listtype'] = __( 'Upsell Products', 'pixel-manager-for-woocommerce' );
+      return $arg;
+    }*/
     /**
-     * list products
+     * list product List DataLayer
      **/
     public function PMW_injectproduct_id_tag(){
       if(!is_array($this->PixelManagerDataLayer) ){
           $this->PixelManagerDataLayer = array();
       }
       global $product;
-      $data = $this->PixelItemFunction->get_product_details_for_datalayer($product);
-      $this->PixelManagerDataLayer['product_list'][get_the_id()] = $data;
-    }
+      global $wp_query, $woocommerce_loop;
+      if ( ! isset( $product ) ) {
+        return;
+      }
+      if ( ! ( $product instanceof WC_Product ) ) {
+        return false;
+      }
+      $listtype = '';
+      if ( is_search() ) {
+        $listtype = __( 'Search Results', 'pixel-manager-for-woocommerce' );
+      }else if ( isset( $woocommerce_loop['listtype'] ) && ( '' !== $woocommerce_loop['listtype'] ) ) {
+        $listtype = $woocommerce_loop['listtype'];
+      }else {
+        $listtype = __( 'General Product List', 'pixel-manager-for-woocommerce' );
+      }
 
+      $itemix = '';
+      if ( isset( $woocommerce_loop['loop'] ) && ( '' !== $woocommerce_loop['loop'] ) ) {
+        $itemix = $woocommerce_loop['loop'];
+      }
+      $paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
+      $posts_per_page = get_query_var( 'posts_per_page' );
+      if ( $posts_per_page < 1 ) {
+        $posts_per_page = 1;
+      }
+      $additional_product_attributes = array(
+        'productlink'  => get_permalink(),
+        'listname'     => $listtype,
+        'listposition' => (int) $itemix + ( $posts_per_page * ( $paged - 1 ) ),
+      );
+      $data = $this->PixelItemFunction->get_product_details_for_datalayer($product, $additional_product_attributes);
+      $this->PixelManagerDataLayer['product_list'][] = $data;
+    }
+    /**
+     * list product List DataLayer for short code block
+     **/
     public function PMW_injectproduct_id_tag_for_blocks($html, $data, $product){
       if(!is_array($this->PixelManagerDataLayer) ){
         $this->PixelManagerDataLayer = array();
       }
-      $data = $this->PixelItemFunction->get_product_details_for_datalayer($product);
-      $this->PixelManagerDataLayer['product_list'][get_the_id()] = $data;
+      global $product;
+      global $wp_query, $woocommerce_loop;
+      if ( ! isset( $product ) ) {
+        return;
+      }
+      if ( ! ( $product instanceof WC_Product ) ) {
+        return false;
+      }
+      $listtype = '';
+      if ( is_search() ) {
+        $listtype = __( 'Search Results', 'pixel-manager-for-woocommerce' );
+      }else if ( isset( $woocommerce_loop['listtype'] ) && ( '' !== $woocommerce_loop['listtype'] ) ) {
+        $listtype = $woocommerce_loop['listtype'];
+      }else {
+        $listtype = __( 'General Product List', 'pixel-manager-for-woocommerce' );
+      }
+
+      $itemix = '';
+      if ( isset( $woocommerce_loop['loop'] ) && ( '' !== $woocommerce_loop['loop'] ) ) {
+        $itemix = $woocommerce_loop['loop'];
+      }
+      $paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
+      $posts_per_page = get_query_var( 'posts_per_page' );
+      if ( $posts_per_page < 1 ) {
+        $posts_per_page = 1;
+      }
+      $additional_product_attributes = array(
+        'productlink'  => get_permalink(),
+        'listname'     => $listtype,
+        'listposition' => (int) $itemix + ( $posts_per_page * ( $paged - 1 ) ),
+      );
+      $data = $this->PixelItemFunction->get_product_details_for_datalayer($product, $additional_product_attributes);
+      $this->PixelManagerDataLayer['product_list'][] = $data;
     }
     /**
      * print PixelManagerDataLayer
@@ -111,14 +207,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     public function PMW_create_products_data_object(){
       $this->PixelManagerDataLayer['currency'] = get_woocommerce_currency();
       ?>
-      <script type="text/javascript" data-cfasync="false">
+      <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
         window.PixelManagerDataLayer = window.PixelManagerDataLayer || [];
         window.PixelManagerDataLayer.push({data:<?php echo json_encode($this->PixelManagerDataLayer); ?>});
-        new PMW_PixelManagerJS();
+        /**
+         * start GTM for Google Analytics with GTM
+         **/
+        //var is_pro_version = <?php echo esc_js($this->is_pro_version); ?>;
+        window.addEventListener('load', call_ga4_data_layer,true);
+        function call_ga4_data_layer(){
+          var is_ga4_data_layer_call = <?php echo esc_js($this->is_ga4_data_layer_call); ?>; 
+          var PMW_JS = new PMW_PixelManagerJS();       
+          if(is_ga4_data_layer_call && Object.keys(PixelManagerDataLayer[0]["data"]).length >0 ){
+            PMW_JS.ManageEcommerceEvents(PixelManagerDataLayer[0]["data"]);
+          }
+        }
       </script>
-      <?php
+      <?php      
     }
-
     public function PMW_woocommerce_inject_data_layer_product(){
       if ( is_product() ) {
         //global $product;
@@ -185,8 +291,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if(!empty($this->PixelManagerDataLayer) && isset($this->PixelManagerDataLayer['checkout'])){
           $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $cart_data );
         }
-        
 
+        if(is_cart()){
+          ?>
+          <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
+            var is_ga4_data_layer_call = <?php echo esc_js($this->is_ga4_data_layer_call); ?>;
+            window.addEventListener('load', call_view_cart,true);
+            function call_view_cart(){
+              if(is_ga4_data_layer_call && Object.keys(PixelManagerDataLayer[0]["data"]["checkout"]).length >0 ){
+                var PMW_JS = new PMW_PixelManagerJS("", false);
+                PMW_JS.ViewCart();
+              }
+            }        
+          </script>
+          <?php
+        }else if(is_checkout() && !is_order_received_page()){
+          ?>
+          <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
+            var is_ga4_data_layer_call = <?php echo esc_js($this->is_ga4_data_layer_call); ?>;
+            window.addEventListener('load', call_view_checkout,true);
+            function call_view_checkout(){
+              if(is_ga4_data_layer_call && Object.keys(PixelManagerDataLayer[0]["data"]["checkout"]).length >0 ){
+                var PMW_JS = new PMW_PixelManagerJS("", false);
+                PMW_JS.BeginCheckout();
+              }
+            }        
+          </script>
+          <?php
+        }
       }elseif ( is_order_received_page() ) {
         if( $this->PixelItemFunction->get_order_from_order_received_page() ) {
           $order = $this->PixelItemFunction->get_order_from_order_received_page();        
@@ -220,6 +352,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             "payment_method"  => $order->get_payment_method()
           );
           $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $order_data );
+          if($this->is_ga4_data_layer_call && $this->is_google_ads_enhanced_conversion_enable()){
+            $this->PixelManagerDataLayer['checkout']['enhance_conversion_user_data'] = $this->get_user_data();
+          }
+          ?>
+          <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
+            var is_ga4_data_layer_call = <?php echo esc_js($this->is_ga4_data_layer_call); ?>;
+            window.addEventListener('load', call_purchase,true);
+            function call_purchase(){
+              if(is_ga4_data_layer_call && Object.keys(PixelManagerDataLayer[0]["data"]["checkout"]).length >0 ){
+                var PMW_JS = new PMW_PixelManagerJS("", false);
+                PMW_JS.Purchase();
+              }
+            }        
+          </script>
+          <?php
         }
       }
     }
@@ -232,11 +379,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       $data = $this->PixelItemFunction->get_product_details_for_datalayer($product);
       $this->PixelManagerDataLayer['product_single'][$product->get_id()] = $data;
     }
-
-    /*public function PMW_home_page(){
-      if(is_home() || is_front_page()){        
-      }
-    }*/
 
     public function PMW_PixelManagerPageType(){
       $PageType = "";
@@ -267,13 +409,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </script>
       <?php
     }
-    /*public function PMW_cart_page(){
-      if(is_cart()){ 
-      }
-    }
-    public function PMW_checkout_page(){
-      if(is_checkout()){     
-      }
-    }*/
   }
 endif;

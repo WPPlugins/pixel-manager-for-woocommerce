@@ -148,11 +148,11 @@ var pmw_helper = {
       pmw_helper.pmw_ajax_call(data);
 		});
     /* support page */
-		jQuery("#pmw-pixels-support").on("submit", function( event ){
+		/*jQuery("#pmw-pixels-support").on("submit", function( event ){
 			event.preventDefault();
 			var data = jQuery("#pmw-pixels-support").serializeArray();
       pmw_helper.pmw_ajax_call(data);
-		});
+		});*/
 		/* Activate License Key- Account Page */
 		jQuery("#pmw-pixels-licensekey").on("submit", function( event ){
 			event.preventDefault();

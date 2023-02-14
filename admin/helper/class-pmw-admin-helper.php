@@ -16,9 +16,12 @@ if(!class_exists('PMW_AdminHelper')):
   require_once( PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/helper/class-pmw-setting-helper.php');
   class PMW_AdminHelper extends PMW_SettingHelper{
     protected $store_id;
+    protected $screen_id;
     public function __construct() {
       //$this->includes();
       add_action('init',array($this, 'init'));
+      add_action('pmw_before_pixel_settings', array($this, 'pmw_before_pixel_settings'));
+      $this->screen_id = isset($_GET['page'])?sanitize_text_field($_GET['page']):"";
     }
     public function init(){
       add_filter('sanitize_option_pmw_pixels_option', array($this, 'sanitize_option_pmw_general'), 10, 2);
@@ -42,6 +45,11 @@ if(!class_exists('PMW_AdminHelper')):
       }
       return $value;
     }
+    public function pmw_before_pixel_settings($is_pro_version){
+      if(!$is_pro_version){
+        //$pixels_option = $this->get_pmw_pixels_option();
+      }      
+    }
     /**
      * Pixels options
      **/
@@ -52,9 +60,22 @@ if(!class_exists('PMW_AdminHelper')):
       return unserialize( get_option("pmw_pixels_option"));
     }
     /**
+     * Admin Notices
+     **/
+    public function save_pmw_admin_notices($pmw_admin_notices){
+      return update_option("pmw_admin_notices", serialize( $pmw_admin_notices ));
+    }
+    public function get_pmw_admin_notices(){
+      return unserialize( get_option("pmw_admin_notices"));
+    }
+    
+    /**
      * API options save
      **/
     public function save_pmw_api_store($data){
+      if(pmw_is_pro_version && isset($data["plan_id"]) && $data["plan_id"] == 1){
+        $this->update_plan_paid_to_free();
+      }
       update_option("pmw_api_store", serialize( $data ));
     }
 
@@ -110,6 +131,54 @@ if(!class_exists('PMW_AdminHelper')):
       }
       $re = '/^[A-Z0-9]{20,20}$/m';
       return $this->validate_with_regex($re, $string);
+    }
+
+    /*Google ids*/
+    public function is_gads_conversion_id( $string ) {
+      if (empty($string)) {
+        return true;
+      }
+      $re = '/^\d{8,11}$/m';
+      return self::validate_with_regex($re, $string);
+    }
+
+    public function is_gads_conversion_label( $string ) {
+      if (empty($string)) {
+        return true;
+      }
+      $re = '/^[-a-zA-Z_0-9]{17,20}$/m';
+      return self::validate_with_regex($re, $string);
+    }
+    public function is_google_analytics_3_property_id( $string ) {
+      if (empty($string)) {
+        return true;
+      }
+      $re = '/^UA-\d{6,10}-\d{1,2}$/m';
+      return self::validate_with_regex($re, $string);
+    }
+
+    public function is_google_analytics_4_measurement_id( $string ) {
+      if (empty($string)) {
+        return true;
+      }
+      $re = '/^G-[A-Z0-9]{10,12}$/m';
+      return self::validate_with_regex($re, $string);
+    }
+
+    public function is_google_analytics_4_api_secret( $string ) {
+      if (empty($string)) {
+        return true;
+      }
+      $re = '/^[a-zA-Z\d_-]{18,26}$/m';
+      return self::validate_with_regex($re, $string);
+    }
+
+    public function is_facebook_capi_token( $string ) {
+      if (empty($string)) {
+        return true;
+      }
+      $re = '/^[a-zA-Z\d_-]{150,250}$/m';
+      return self::validate_with_regex($re, $string);
     }
 
     protected function validate_with_regex( string $re, $string ){
@@ -169,7 +238,10 @@ if(!class_exists('PMW_AdminHelper')):
     }
 
     public function get_price_plan_link(){
-      return "https://growcommerce.io/pricings/?product=pixel-tag-manager-for-woocommerce";
+      return "https://growcommerce.io/pricings?product=pixel-tag-manager-for-woocommerce";
+    }
+    public function get_support_page_link(){
+      return "https://growcommerce.io/support?utm_source=Plugin+WordPress+Screen&utm_medium=Support+Page&m_campaign=Upsell+at+PixelTagManager+Plugin";
     }
     public function get_pmw_website_link(){
       return "https://growcommerce.io/";
@@ -183,9 +255,27 @@ if(!class_exists('PMW_AdminHelper')):
         $plan_id = isset($api_store->plan_id)?$api_store->plan_id:1;
       }
       if($plan_id == 1){
-        return false;
+        if( ! defined( 'pmw_is_pro_version' ) ){
+          define('pmw_is_pro_version', false);
+        }
+        return false;        
       }else{
+        if( ! defined( 'pmw_is_pro_version' ) ){
+          define('pmw_is_pro_version', true);
+        }
         return true;
+      }
+    }
+    public function is_disable_pro_featured(){
+      if(!pmw_is_pro_version){
+        return 'disabled data-action="pmw_upgrade_pro"';
+      }
+    }
+    public function display_proplan_with_link($btn_text = "PRO" ,$utm = "Pro+Button+Link"){
+      if(!pmw_is_pro_version){
+        if($btn_text ==""){$btn_text = "PRO";}
+        if($utm ==""){$utm = "Pro+Button+Link";}
+        echo "<a target='_blank' class='pmw_pro_paln_link' href='".esc_url_raw($this->get_price_plan_link()."&utm_source=Plugin+WordPress+Screen&utm_medium=".$utm."&m_campaign=Upsell+at+PixelTagManager+Plugin")."'>(".$btn_text.")</a>";
       }
     }
     public function get_plan_name($api_store = array()){
@@ -220,6 +310,7 @@ if(!class_exists('PMW_AdminHelper')):
     }
     public function validate_pixels_plan($pixels_option){
       $active_pixels = 0;
+      //print_r($pixels_option);
       if(!empty($pixels_option)){
         unset($pixels_option["user"]);
         unset($pixels_option["privecy_policy"]);
@@ -228,8 +319,8 @@ if(!class_exists('PMW_AdminHelper')):
         $plan_id = isset($api_store->plan_id)?$api_store->plan_id:1;
         if($plan_id == 1){
           foreach($pixels_option as $key => $val){
-            if(isset($api_store->pixels_allow->pixels->$key) && isset($val["is_enable"]) && $val["is_enable"] != null){
-              if(isset($val["is_enable"]) && !$api_store->pixels_allow->pixels->$key->is_free){
+            if( isset($val["is_enable"]) && $val["is_enable"] != null){
+              if(isset($api_store->pixels_allow->pixels->$key) && isset($val["is_enable"]) && !$api_store->pixels_allow->pixels->$key->is_free){
                 return array("error" => true, "message" => __("Free plan  ".str_replace("_"," ", $key)." not allow.", "pixel-manager-for-woocommerce"));
                 break;
               }else{
@@ -243,6 +334,106 @@ if(!class_exists('PMW_AdminHelper')):
           }
         }
       }
+    }
+
+    public function pmw_is_enable_ga3_or_ga4($pixels_option = array()){
+      if(!empty($pixels_option)){
+        if( isset($pixels_option['google_analytics_3_pixel']['is_enable']) && $pixels_option['google_analytics_3_pixel']['is_enable'] ){
+          return true;
+        }else if( isset($pixels_option['google_analytics_4_pixel']['is_enable']) && $pixels_option['google_analytics_4_pixel']['is_enable'] ){
+          return true;
+        }else{
+          return false;
+        }
+      }
+
+    }
+
+    public function pmw_display_admin_notices(){
+      $max_limite = 1; //max limite to display
+      $notices = $this->get_pmw_admin_notices();
+      $last_hide_notice_date = isset($notices["last_hide_notice_date"])?$notices["last_hide_notice_date"]:"";
+      //print_r($notices);
+      if(!empty($notices)){
+        $i = 1;
+         foreach($notices as $key => $notice){
+            if(isset($notice["is_active"]) && isset($notice["html"]) && $notice["is_active"] && $notice["html"] && $i <= $max_limite && ($last_hide_notice_date == "" || $last_hide_notice_date < date("Ymd")) ){
+              echo html_entity_decode(esc_html($notice["html"]));
+              $i++;
+            }
+         }
+        ?>
+        <script type="text/javascript">
+          (function( $ ) {
+            jQuery( function() {
+              jQuery(".pmw-admin-notice").on( 'click', '.notice-dismiss', function( event ) {
+                event.preventDefault();
+                var notice_id = jQuery(this).parent().attr("id");
+                jQuery.ajax({
+                  type: "POST",
+                  dataType: "json",
+                  url: pmw_ajax_url,
+                  data:{
+                    action: "pmw_notice_dismiss",
+                    notice_id:notice_id, 
+                    pmw_ajax_nonce : "<?php echo wp_create_nonce('pmw_ajax_nonce'); ?>"
+                  }
+                },function( response ){                            
+                });
+              });
+            });
+          })( jQuery );
+        </script>
+        <?php
+      }
+    }
+    public function pmw_notice_dismiss(){
+      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field($_POST["pmw_ajax_nonce"]):"";
+      if($this->admin_safe_ajax_call($ajax_nonce, 'pmw_ajax_nonce')){
+        $notice_id = isset($_POST["notice_id"])?sanitize_text_field($_POST["notice_id"]):"";
+        $notices = $this->get_pmw_admin_notices();
+        if(isset($notices[$notice_id])){
+          $notices[$notice_id]["is_active"] = false;
+          $notices["last_hide_notice_date"] = date("Ymd");
+          $this->save_pmw_admin_notices($notices);
+        }
+        echo wp_send_json( array("error" => false, 'message'=> "success") );
+        exit;
+      }else{
+        echo wp_send_json( array("error"=>true, 'message'=> __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
+        exit;
+      }
+    }
+
+    public function pmw_add_admin_notices(){
+      $notices = $this->get_pmw_admin_notices();
+      $pixels_option = $this->get_pmw_pixels_option();
+      /* GA4/GA3*/
+      $notice_id = "welcome_ga";
+      if( !isset($notices[$notice_id]) && !$this->pmw_is_enable_ga3_or_ga4($pixels_option) ){
+        $html = 'Enable Google Tag Manager Data Layer to start tracking for Google Analytics GA3 / GA4, Google Ads Conversion, Enhanced Conversions, Dynamic Remarketing and more.. <a href="admin.php?page=pixel-manager"><b><u>Enable</u></b></a>';
+        $notices[$notice_id] = array(
+          "is_active" => true,
+          "created_at" => "2023-02-11",
+          "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
+        );
+      }
+      $notice_id = "ga3_sunshine";
+      if(!isset($notices[$notice_id]) && isset($pixels_option['google_analytics_4_pixel']['is_enable']) && !$pixels_option['google_analytics_4_pixel']['is_enable'] ){
+        $html = 'Universal Analytics standard properties will stop processing data on July 1, 2023. To maximize historical data to enable the Google Analytics 4 (GA4). <a href="admin.php?page=pixel-manager"><b><u>Enable Google Analytics 4</u></b></a>';
+        $notices[$notice_id] = array(
+          "is_active" => true,
+          "created_at" => "2023-02-11",
+          "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
+        );
+      }
+      if(!empty($pixels_option)){
+        $this->save_pmw_admin_notices($notices);
+      }
+    }
+
+    public function pmw_add_admin_notice_html($type_class ,$html, $html_id){
+      return '<div id="'.$html_id.'" class="notice pmw-admin-notice is-dismissible '.$type_class.' '.$html_id.'"><p>'.$html.'</p></div>';
     }
     
   }

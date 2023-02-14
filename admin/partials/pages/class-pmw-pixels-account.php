@@ -101,7 +101,7 @@ if(!class_exists('PMW_PixelsAccount')){
           <div class="pmw_form-group">
           <?php esc_attr_e("You're using the FREE plan, no license is needed if use only two pixels. Enjoy! :)","pixel-manager-for-woocommerce");
           echo "<br>";
-          esc_attr_e("To unlock use use all pixels to complete eCommerce tracking using Google Tag Manager","pixel-manager-for-woocommerce"); ?>
+          esc_attr_e("To unlock use all pixels to complete eCommerce tracking using Google Tag Manager","pixel-manager-for-woocommerce"); ?>
           </div>
         </div>
       <?php
@@ -132,6 +132,32 @@ if(!class_exists('PMW_PixelsAccount')){
      * Page JS
      **/
     protected function page_js(){
+      ?>
+      <script type="text/javascript">
+        jQuery("#pmw-pixels-licensekey .pmw_form-control").on("focus", function () {
+          if( jQuery(this).attr("id") == "google_ads_conversion_id" || jQuery(this).attr("id") == "google_ads_conversion_label"){
+            jQuery(this).parent().parent().addClass("active");
+          }else{
+            jQuery(this).parent().parent().parent().addClass("active");
+          }
+        });
+        jQuery("#pmw-pixels-licensekey .pmw_form-control").on("focusout", function (event) {
+          if(jQuery(this).val() == ""){
+            jQuery(this).parent().parent().parent().removeClass("active");
+          }
+        });
+        jQuery("#pmw-pixels-licensekey .pmw_form-control").on("input", function (event) {
+          if(jQuery(this).val() == ""){
+            jQuery(this).parent().parent().parent().removeClass("active");
+          }
+        });
+        jQuery('#pmw-pixels-licensekey .pmw_form-control').each(function(){
+          if(jQuery(this).val() != ""){
+            jQuery(this).parent().parent().parent().addClass("active");
+          }
+        });
+      </script>
+      <?php
     }
 	}
 }

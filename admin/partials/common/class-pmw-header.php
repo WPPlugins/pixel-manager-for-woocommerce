@@ -48,27 +48,24 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 			?>
       <main>
       	<div class="pmw_container">
-	      	<section class="hero-section">					
-					  					    
-								<div class="hero-caption">
-								  <h1><?php echo esc_attr__('Complete eCommerce tracking using Google Tag Manager for Facebook(meta), TikTok, Pinterest, Microsoft Ads and more...', 'pixel-manager-for-woocommerce'); ?></h1>
-								  <?php if(!$this->is_pro_version){?>
-								  
-								<?php } ?>
-								</div>
+	      	<section class="hero-section">				  					    
+						<div class="hero-caption">
+						  <h1><?php echo esc_attr__(' Setup your ecommerce store using with Google Tag Manager Data Layer for GA3/GA4, Google Ads, Facebook, Tiktok and more pixels..', 'pixel-manager-for-woocommerce'); ?></h1>
+						  <?php if(!$this->is_pro_version){?>
+						  
+						<?php } ?>
+						</div>
 					    
-					    <div class="pmw-top-pro-btn">
-					    	<a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
-					    </div>
-					  				
-						</section>
-						<div class="pmw_rate_us_header">
-		        	<a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('add your review! ', 'pixel-manager-for-woocommerce'); ?><img src="<?php echo PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"; ?>" alt="rate-us" /></a>
-		        </div>
-					</div>
-					<section class="pmw_section-tabbing">
-	        	<div class="pmw_container">
-	            <div class="pmw_section-tab-box">
+				    <div class="pmw-top-pro-btn">
+				    	<a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
+				    </div>					  				
+					</section>
+					<div class="pmw_rate_us_header">
+	        	<a class="pmw-rate-us" href="https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/" target="_blank"><?php echo esc_attr__('add your review! ', 'pixel-manager-for-woocommerce'); ?><img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/rate-us.png"); ?>" alt="rate-us" /></a>
+	        </div>
+				</div>
+				<section class="pmw_section-tabbing">
+        	<div class="pmw_container">
 			<?php			
 		}
 
@@ -92,15 +89,15 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 	  			'icon'=>'',
 	  			'css-icon'=>'pmw_icon-setting',
 	  			'acitve_icon'=>''
-	  		),'pixel-manager-support'=>array(
-	  			'title'=>__('Support', 'pixel-manager-for-woocommerce'),
-	  			'icon'=>'im_icon im_icon-support',
-	  			'css-icon'=>'pmw_icon-support',
-	  			'acitve_icon'=>''
 	  		),'pixel-manager-account'=>array(
 	  			'title'=>__('Aaccount', 'pixel-manager-for-woocommerce'),
 	  			'css-icon'=>'pmw_icon-account',
 	  			'icon'=>'',
+	  			'acitve_icon'=>''
+	  		),'pixel-manager-support'=>array(
+	  			'title'=>__('Support', 'pixel-manager-for-woocommerce'),
+	  			'icon'=>'im_icon im_icon-support',
+	  			'css-icon'=>'pmw_icon-support',
 	  			'acitve_icon'=>''
 	  		)
 	  	);
@@ -129,7 +126,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 			$menu_list = $this->menu_list();
 			if(!empty($menu_list)){
 				?>				
-      	<div class="pmw_d-flex pmw_justify-content-beetween align-items-center">
+      	<div class="pmw_main-top-menu pmw_d-flex pmw_justify-content-beetween align-items-center">
       		<ul class="pmw_main-tab-list <?php echo ($this->is_pro_version)?'sm-pmw_main-tab-list':''; ?>">
 					<?php
 					foreach ($menu_list as $key => $value) {
@@ -178,6 +175,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 					}?>
 					</ul>
 				</div>
+				<div class="pmw_section-tab-box">
 				<?php
 			}			
 		}

@@ -25,7 +25,7 @@ if(!class_exists('PMW_PixelsUpgradePro')){
     }
     protected function load_html(){
       $this->page_html();
-      $this->page_js();
+      //$this->page_js();
     }
     /**
      * Page HTML

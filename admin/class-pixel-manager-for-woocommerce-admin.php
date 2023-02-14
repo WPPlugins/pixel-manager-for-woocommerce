@@ -41,6 +41,10 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 			$this->screen_id = isset($_GET['page'])?sanitize_text_field($_GET['page']):"";
 			add_action( 'admin_menu', array($this,'admin_menu'));
 			add_action( 'admin_enqueue_scripts', array( $this, 'pmw_page_scripts' ) );
+			if(strpos($this->screen_id, 'pixel-manager') !== true){
+				$this->pmw_add_admin_notices();
+				add_action( 'admin_notices', array( $this, 'pmw_display_admin_notices') );
+			}
 		}
 
 		/**
@@ -102,13 +106,12 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 			$discount_icon = PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/discount.png";
 			
 			add_menu_page(
-	      __('Pixel TM','pixel-manager-for-woocommerce'), __('Pixel TM','pixel-manager-for-woocommerce').'<img style="position: absolute; height: 21px;bottom: 7px; right: 10px;" src="'.$menu_icon.'">', 'manage_options', 'pixel-manager', array($this, 'show_page'), 'dashicons-networking', 56 );
+	      __('Pixel Tag M.','pixel-manager-for-woocommerce'), __('Pixel Tag M.','pixel-manager-for-woocommerce').'<img style="position: absolute; height: 21px;bottom: 7px; right: 10px;" src="'.$menu_icon.'">', 'manage_options', 'pixel-manager', array($this, 'show_page'), 'dashicons-networking', 56 );
 			add_submenu_page('pixel-manager', __('Pixel Settings','pixel-manager-for-woocommerce'), __('Pixel Settings','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager' );
 			add_submenu_page('pixel-manager', __('Account','pixel-manager-for-woocommerce'), __('Account','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager-account', array($this, 'show_page'));
 			add_submenu_page('pixel-manager', __('Support','pixel-manager-for-woocommerce'), __('Support','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager-support', array($this, 'show_page'));
-			add_submenu_page('pixel-manager', __('Rate Us','pixel-manager-for-woocommerce'), __('Rate Us','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager-rate-us', array($this, 'show_page'));
 			if(!$this->is_pro_version){
-				//add_submenu_page('pixel-manager', __('Upgrade to Pro','pixel-manager-for-woocommerce'), '<span style="background: #FF1616;padding: 1px 10px 3px 10px;color:#fff;">'.__('Upgrade to Pro','pixel-manager-for-woocommerce').'</span>', 'manage_options', 'pixel-manager-upgrade-pro', array($this, 'show_page'));
+				add_submenu_page('pixel-manager', __('Upgrade to Pro','pixel-manager-for-woocommerce'), '<span style="background: #FF1616;padding: 1px 10px 3px 10px;color:#fff;">'.__('Upgrade to Pro','pixel-manager-for-woocommerce').'</span>', 'manage_options', 'pixel-manager-upgrade-pro', array($this, 'show_page'));
 				add_submenu_page('pixel-manager', __('Free Vs Pro','pixel-manager-for-woocommerce'), __('Free Vs Pro','pixel-manager-for-woocommerce').'<img style="position: absolute; height: 28px;bottom: 5px; right: 10px;" src="'.$discount_icon.'">', 'manage_options', 'pixel-manager-freevspro', array($this, 'show_page'));				
 			}
 			
@@ -135,15 +138,6 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 	  	new PMW_Pixels();
 	  }
 
-	  public function pixel_manager_support(){
-	  	require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/partials/pages/class-pmw-pixels-support.php');
-	  	new PMW_PixelsSupport();
-	  }
-
-	  public function pixel_manager_rate_us(){
-	  	require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/partials/pages/class-pmw-pixels-rate-us.php');
-	  	new PMW_PixelsRateUS();
-	  }
 	  public function pixel_manager_upgrade_pro(){
 	    require_once(PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/partials/pages/class-pmw-pixels-upgrade-pro.php');
 	    new PMW_PixelsUpgradePro();

@@ -27,7 +27,7 @@ if(!class_exists('PMW_PixelItemFunction')):
 		/**
 		 * Product details data
 		 **/
-		public function get_product_details_for_datalayer($product){
+		public function get_product_details_for_datalayer($product , $additional_product_attributes = array() ){
 			global $woocommerce_wpml;
 			$dyn_r_ids = $this->get_dyn_r_ids($product);
 			$price = "";
@@ -47,7 +47,8 @@ if(!class_exists('PMW_PixelItemFunction')):
 				'quantity'    => 1,
 				'dyn_r_ids'   => $dyn_r_ids,
 				'isVariable'  => $product->get_type() == 'variable',
-				'isVariation' => false
+				'isVariation' => false,
+				'stocklevel' 	=> (string)$product->get_stock_quantity(),
 			];
 
 			if ($product->get_type() == 'variation') {
@@ -61,6 +62,9 @@ if(!class_exists('PMW_PixelItemFunction')):
 				}
 				$product_details['isVariation'] = true;
 				$product_details['variant']     = $this->get_formatted_variant_text($product);
+			}
+			if(!empty($additional_product_attributes)){
+				$product_details = array_merge( $product_details, $additional_product_attributes );
 			}
 			return $product_details;
 		}
@@ -128,13 +132,19 @@ if(!class_exists('PMW_PixelItemFunction')):
 		 * get an array with product categories
 		 **/
 		public function get_product_category($product_id){
-			$prod_cats        = get_the_terms($product_id, 'product_cat');
+			$prod_cats = wp_get_post_terms(
+	      $product_id,
+	      'product_cat',
+	      array(
+	        'orderby' => 'parent',
+	        'order'   => 'ASC',
+	      )
+	    );
 			$prod_cats_output = [];
 			if (!empty($prod_cats)) {
 				foreach ((array)$prod_cats as $key) {
-						array_push($prod_cats_output, $key->name);
+					array_push($prod_cats_output, $key->name);
 				}
-				$prod_cats_output = apply_filters_deprecated('wgact_filter', [$prod_cats_output], '1.10.2', '', 'This filter has been deprecated without replacement.');
 			}
 			return $prod_cats_output;
 		}
