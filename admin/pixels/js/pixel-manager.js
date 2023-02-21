@@ -85,14 +85,10 @@ class PMW_PixelManagerJS {
     }    
   }
   CheckoutEventBindings(){
-    var elements = document.querySelectorAll("#place_order");
-    if(elements.length > 0){
-      for (var i = 0; i < elements.length; i++) {
-        if(elements[i]){
-          elements[i].addEventListener("click", () => this.AddPaymentInfo());
-        }
-      }
-    }
+    var this_var = this;
+    jQuery( document ).on("click", "#place_order", function(event){
+      this_var.AddPaymentInfo();
+    }); 
     document.addEventListener( 'change', function( e ) {
       let event_target_element = e.target;
       if(!event_target_element){
@@ -101,7 +97,7 @@ class PMW_PixelManagerJS {
       if(!event_target_element.closest( 'input[name^=shipping_method]' )){
         return true;
       }
-      this.AddShippingInfo();
+      this_var.AddShippingInfo();
     });
   }
   ListSelectItemClick(){

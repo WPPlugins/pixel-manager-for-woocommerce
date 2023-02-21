@@ -5,12 +5,12 @@ Plugin URI:
 Author: GrowCommerce
 Author URI: https://growcommerce.io/
 Donate link:
-Tags: woocommerce, google analytics, google analytics 4, ga4, google analytics for woocommerce, google ads conversion tracking, google ads enhanced conversion tracking, google ads dynamic remarketing tags, ecommerce events, facebook, facebook pixel, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, dynamic retargeting, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel, google tag manager, gtm for woocommerce
+Tags: google analytics, google analytics 4, google ads conversion tracking, facebook, google analytics for woocommerce, google ads enhanced conversion tracking, google ads dynamic remarketing tags, ga4, ecommerce events, facebook pixel, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, dynamic retargeting, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel, google tag manager, woocommerce, gtm for woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.1.1
 Requires PHP: 5.2.4
-Stable tag: 1.3.1
-Version: 1.3.1
+Stable tag: 1.3.2
+Version: 1.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 2. Tracking settings
 
 == Changelog ==
+= 1.3.2 - 21/02/2022 =
+* Checkout Steps 1 and 2 implementation for Google Analytics GA3 and GA4
+
 = 1.3.1 - 14/02/2022 =
 * Hide the message at topbar for pro user after upgrade the plan.
 
