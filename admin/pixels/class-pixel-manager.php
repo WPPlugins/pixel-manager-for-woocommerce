@@ -25,7 +25,7 @@ if(!class_exists('PMW_PixelManager')):
     protected $is_ga4_data_layer_call;
     public function __construct( $options ){
       $this->version = PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION;
-      $this->options = $options;      
+      $this->options = $options;  
       $this->req_int();
       $this->PMW_AdminHelper = new PMW_AdminHelper();
       $this->api_store = (object)$this->PMW_AdminHelper->get_pmw_api_store();
@@ -216,7 +216,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         //var is_pro_version = <?php echo esc_js($this->is_pro_version); ?>;
         window.addEventListener('load', call_ga4_data_layer,true);
         function call_ga4_data_layer(){
-          var is_ga4_data_layer_call = <?php echo esc_js($this->is_ga4_data_layer_call); ?>; 
+          var is_ga4_data_layer_call = '<?php echo esc_js($this->is_ga4_data_layer_call); ?>'; 
           var PMW_JS = new PMW_PixelManagerJS();       
           if(is_ga4_data_layer_call && Object.keys(PixelManagerDataLayer[0]["data"]).length >0 ){
             PMW_JS.ManageEcommerceEvents(PixelManagerDataLayer[0]["data"]);
@@ -295,7 +295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if(is_cart()){
           ?>
           <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
-            var is_ga4_data_layer_call = <?php echo esc_js($this->is_ga4_data_layer_call); ?>;
+            var is_ga4_data_layer_call = '<?php echo esc_js($this->is_ga4_data_layer_call); ?>';
             window.addEventListener('load', call_view_cart,true);
             function call_view_cart(){
               if(is_ga4_data_layer_call && Object.keys(PixelManagerDataLayer[0]["data"]["checkout"]).length >0 ){
@@ -308,7 +308,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }else if(is_checkout() && !is_order_received_page()){
           ?>
           <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
-            var is_ga4_data_layer_call = <?php echo esc_js($this->is_ga4_data_layer_call); ?>;
+            var is_ga4_data_layer_call = '<?php echo esc_js($this->is_ga4_data_layer_call); ?>';
             window.addEventListener('load', call_view_checkout,true);
             function call_view_checkout(){
               if(is_ga4_data_layer_call && Object.keys(PixelManagerDataLayer[0]["data"]["checkout"]).length >0 ){
@@ -357,7 +357,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           }
           ?>
           <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
-            var is_ga4_data_layer_call = <?php echo esc_js($this->is_ga4_data_layer_call); ?>;
+            var is_ga4_data_layer_call = '<?php echo esc_js($this->is_ga4_data_layer_call); ?>';
             window.addEventListener('load', call_purchase,true);
             function call_purchase(){
               if(is_ga4_data_layer_call && Object.keys(PixelManagerDataLayer[0]["data"]["checkout"]).length >0 ){

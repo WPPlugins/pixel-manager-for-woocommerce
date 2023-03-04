@@ -9,8 +9,8 @@ Tags: google analytics, google analytics 4, google ads conversion tracking, face
 Requires at least: 3.5.0
 Tested up to: 6.1.1
 Requires PHP: 5.2.4
-Stable tag: 1.3.2
-Version: 1.3.2
+Stable tag: 1.3.3
+Version: 1.3.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 2. Tracking settings
 
 == Changelog ==
+= 1.3.3 - 22/02/2022 =
+* Minor bug fixe for tracking
+
 = 1.3.2 - 21/02/2022 =
 * Checkout Steps 1 and 2 implementation for Google Analytics GA3 and GA4
 
