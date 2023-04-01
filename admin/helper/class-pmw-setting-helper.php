@@ -53,6 +53,8 @@ if(!class_exists('PMW_SettingHelper')):
                   $this->add_multi_text_fiels($value);
                 }else if($value['type'] == "text_with_switch") {
                   $this->add_text_fiels_with_switch($value);
+                }else if($value['type'] == "textarea_with_switch") {
+                  $this->add_textarea_fiels_with_switch($value);
                 }else if($value['type'] == "switch_with_text") {
                   $this->add_switch_fiels_with_text($value);
                 }else if($value['type'] == "button") {
@@ -101,7 +103,7 @@ if(!class_exists('PMW_SettingHelper')):
           <?php if($label_img){
             echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
           }?>
-          <?php echo esc_attr($label); ?>
+          <span><?php echo esc_attr($label); ?></span>
           </h4>
       </div>
       <?php
@@ -120,7 +122,7 @@ if(!class_exists('PMW_SettingHelper')):
         <label class="pmw_row-title pmw_row-title-absolute ml-2"><?php echo esc_attr($label); ?></label>
         <div class="form-input-inline ml-2">
           <div class="pmw_input-col-lg">
-            <input type="text" name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php //echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+            <input type="text" name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
             <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
           </div>
           <div class="im_input-col-sm offspace-top-1">
@@ -219,15 +221,15 @@ if(!class_exists('PMW_SettingHelper')):
                   <?php if($label_img){
                     echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
                   }?>
-                  <?php echo esc_attr($label); 
+                  <span><?php echo esc_attr($label); 
                   ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
-                  ?>            
+                  ?></span>           
                 </label>
                 <?php 
               }
             ?>
             <div class="pmw_input-col-lg ml-2">
-              <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php //echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+              <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
               <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
             </div>
           </div>          
@@ -267,15 +269,15 @@ if(!class_exists('PMW_SettingHelper')):
                   <?php if($label_img){
                     echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
                   }?>
-                  <?php echo esc_attr($label); 
+                  <span><?php echo esc_attr($label); 
                   ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
-                  ?>            
+                  ?></span>           
                 </label>
                 <?php 
               }
             ?>
             <div class="pmw_input-col-lg ml-2">
-              <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php //echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+              <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
               <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
             </div>
           </div>          
@@ -304,13 +306,13 @@ if(!class_exists('PMW_SettingHelper')):
           <?php if($label_img){
             echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
           }?>
-          <?php echo esc_attr($label); 
+          <span><?php echo esc_attr($label); 
           ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
-          ?>            
+          ?></span>           
         </label>
         <div class="form-input-inline ml-2">
           <div class="pmw_input-col-lg">
-            <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php //echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+            <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
             <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
           </div>          
         <?php
@@ -350,6 +352,39 @@ if(!class_exists('PMW_SettingHelper')):
           </div>
         </div>
         </div>
+        <?php
+      }
+    }
+    public function add_textarea_fiels_with_switch(array $args){
+      $name = $this->get_array_val($args, "name");
+      if($name != ""){
+        $id = $this->get_array_val($args, "id");
+        $placeholder = $this->get_array_val($args, "placeholder");
+        $class = $this->get_array_val($args, "class");
+        $label = $this->get_array_val($args, "label");
+        $label_img = $this->get_array_val($args, "label_img");
+        $value = $this->get_array_val($args, "value");
+        $note = $this->get_array_val($args, "note");
+
+        $is_pro_featured = $this->get_array_val($args, "is_pro_featured");
+        $pro_text = $this->get_array_val($args, "is_pro_text");
+        $pro_utm_text = $this->get_array_val($args, "pro_utm_text");
+
+        $is_pro_only = $this->get_array_val($args, "is_pro_only");
+        ?>
+        <label class="pmw_row-title pmw_row-title-absolute ml-2 lbl-<?php echo esc_attr($id); ?>" for="<?php echo esc_attr($id); ?>">
+          <?php if($label_img){
+            echo "<img class='pmw-setting-icon' src='".esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/".$label_img)."'>";
+          }?>
+          <span><?php echo esc_attr($label); 
+          ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):"";
+          ?></span>           
+        </label>
+        <div class="form-input-inline ml-2">
+          <div class="pmw_input-col-lg">
+            <textarea <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>"><?php echo esc_attr($value); ?></textarea>
+            <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
+          </div>          
         <?php
       }
     }
@@ -453,7 +488,6 @@ if(!class_exists('PMW_SettingHelper')):
       $name = $this->get_array_val($args, "name");
       if($name != ""){
         $id = $this->get_array_val($args, "id");
-        $placeholder = $this->get_array_val($args, "placeholder");
         $class = $this->get_array_val($args, "class");
         $label = $this->get_array_val($args, "label", "Save");
         ?>

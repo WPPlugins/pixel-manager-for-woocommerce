@@ -18,7 +18,6 @@ if(!class_exists('PMW_Pixel')):
 		protected $options = array();
 		public function __construct(){
 			$this->req_int();
-			new PMW_PixelHelper();
 			$this->options = $this->get_option();
       add_action('after_setup_theme', array($this, 'inject_pixels'));
 		}
@@ -55,14 +54,14 @@ if(!class_exists('PMW_Pixel')):
         // inject pixels
         if($this->is_woocommerce_active()){
           new PMW_PixelManager($this->options);
+        } 
+        if($this->is_pixel_enable("facebook_pixel")){
+          new PMW_FBPixelManager($this->options);
         }
-        if($this->is_facebook_enable()){
-        	new PMW_FBPixelManager($this->options);
-        }   
-        if($this->is_pinterest_enable()){
-        	new PMW_PinterestPixelManager($this->options);
+        if($this->is_pixel_enable("pinterest_pixel")){
+          new PMW_PinterestPixelManager($this->options);
         }
-        if($this->is_snapchat_enable()){
+        if($this->is_pixel_enable("snapchat_pixel")){
           new PMW_SnapchatPixelManager($this->options);
         } 
         if($this->is_pixel_enable("bing_pixel")){

@@ -408,6 +408,16 @@ if(!class_exists('PMW_AdminHelper')):
     public function pmw_add_admin_notices(){
       $notices = $this->get_pmw_admin_notices();
       $pixels_option = $this->get_pmw_pixels_option();
+      //Facebook Conversion API
+      $notice_id = "fb_conversion_api";
+      if(!isset($notices[$notice_id]) && isset($pixels_option['fb_conversion_api']['is_enable']) && !$pixels_option['fb_conversion_api']['is_enable']  || !isset($pixels_option['fb_conversion_api']['is_enable'])){
+        $html = 'NEW FEATURE - Reduce your cost per action as a result of increased event matching, better measurement ad performance and attribution across your customer\'s full journey. <a href="admin.php?page=pixel-manager#facebook_pixel_id"><b><u>Enable Facebook Conversion API</u></b></a>';
+        $notices[$notice_id] = array(
+          "is_active" => true,
+          "created_at" => "2023-03-04",
+          "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
+        );
+      }
       /* GA4/GA3*/
       $notice_id = "welcome_ga";
       if( !isset($notices[$notice_id]) && !$this->pmw_is_enable_ga3_or_ga4($pixels_option) ){
@@ -419,7 +429,7 @@ if(!class_exists('PMW_AdminHelper')):
         );
       }
       $notice_id = "ga3_sunshine";
-      if(!isset($notices[$notice_id]) && isset($pixels_option['google_analytics_4_pixel']['is_enable']) && !$pixels_option['google_analytics_4_pixel']['is_enable'] ){
+      if(!isset($notices[$notice_id]) && isset($pixels_option['google_analytics_4_pixel']['is_enable']) && !$pixels_option['google_analytics_4_pixel']['is_enable'] || !isset($pixels_option['google_analytics_4_pixel']['is_enable']) ){
         $html = 'Universal Analytics standard properties will stop processing data on July 1, 2023. To maximize historical data to enable the Google Analytics 4 (GA4). <a href="admin.php?page=pixel-manager"><b><u>Enable Google Analytics 4</u></b></a>';
         $notices[$notice_id] = array(
           "is_active" => true,
@@ -427,9 +437,10 @@ if(!class_exists('PMW_AdminHelper')):
           "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
         );
       }
-      if(!empty($pixels_option)){
+      
+      //if(!empty($pixels_option)){
         $this->save_pmw_admin_notices($notices);
-      }
+      //}
     }
 
     public function pmw_add_admin_notice_html($type_class ,$html, $html_id){

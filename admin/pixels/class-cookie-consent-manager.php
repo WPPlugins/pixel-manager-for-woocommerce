@@ -100,7 +100,6 @@ class PMW_CookieConsentManagement {
       $cookie_consent_management_cookie = sanitize_text_field($_COOKIE['moove_gdpr_popup']);
       $cookie_consent_management_cookie = json_decode(stripslashes($cookie_consent_management_cookie), true);
       if (array_key_exists('thirdparty', $cookie_consent_management_cookie) && $cookie_consent_management_cookie['thirdparty'] == 0) {
-          // print_r( $cookie_consent_management_cookie );
           return true;
       } else {
           return false;

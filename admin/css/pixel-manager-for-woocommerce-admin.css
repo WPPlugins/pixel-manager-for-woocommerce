@@ -21,7 +21,8 @@ img {
 .pmw_btn-fill {
     background-color: #FF1616;
     border-color: #FF1616;
-    color: #fff
+    color: #fff;    display: block;
+    margin-top: 10px;
 }
 .pmw_btn-default {color: #FF1616;background-color: rgba(60,67,74,0);}
 .pmw_btn-default:hover {background-color:#FF1616;border-color: #FF1616; color: #fff;}
@@ -35,6 +36,12 @@ img {
     padding: 7px 10px; font-size: 14px;
     background: #f1f1f1;
 }
+.pmw-one-month-free{position: absolute;top: 4px;
+    margin: 0 auto;
+    right: 0;
+    text-align: center;
+    left: 0;}
+.pmw-one-month-free span:first-child{}
 .pmw_btn-light-default:hover {background-color: #fff;color: #3c434a;border-color: #fff}
 
 .pmw_page p,.pmw_page h1,.pmw_page h2,.pmw_page h3,.pmw_page h4,.pmw_page h5,.pmw_page h6 {margin-top: 0;}
@@ -46,6 +53,21 @@ img {
     line-height: 1.18;
     margin-bottom: 14px;
     font-weight: normal;
+}
+h4.pmw-sub-section img.pmw-setting-icon{margin-left: 2px; margin-top: 4px;}
+h4.pmw-sub-section span{vertical-align: text-top;}
+h4.pmw-sub-section {color: #202020; margin-left: 15px;}
+h4.pmw-sub-section:after {
+    content: "";
+    background: linear-gradient(90deg, #e1e2cd -12.5%, #96e595 103.95%);
+    width: 200px;
+    height: 30px;
+    position: absolute;
+    z-index: -1;
+    filter: url(#marker-shape);
+    left: 15px;
+    top:0;
+    padding: 0 0.25em;
 }
 .hero-caption {padding-left: 10px; width: calc(100% - 130px);}
 .pmw-top-pro-btn{width: 130px;}
@@ -363,7 +385,7 @@ img {
     font-weight: 700;
 }
 .pmw_page .pmw_form-control:disabled, .pmw_page input:disabled{
-  background-color: #CCCCCC;
+  background-color: #f0e0e0;
 }
 .pmw_page .pmw_form-control:focus{
     font-size: 20px;
@@ -470,18 +492,27 @@ img {
 
 .pmw_page .pmw_form-control::placeholder { 
     color: #4D4D4D;
-    opacity: 0.4;
+    opacity: 0.6;
     font-weight: 300;
+    position: absolute;
+    left: 5px;
+    bottom: 2px;
 }
 .pmw_form-control:-ms-input-placeholder {
     color: #4D4D4D;
     font-weight: 300;
+    position: absolute;
+    left: 5px;
+    bottom: 2px;
 }
 .pmw_form-control::-ms-input-placeholder { 
     color: #4D4D4D;
     font-weight: 300;
+    position: absolute;
+    left: 5px;
+    bottom: 2px;
 }
-.pmw_form-control:focus {border-color: #FF1616;box-shadow: none;outline: 0 !important}
+.pmw_form-control:focus {border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; outline: 0 !important}
 .custom-control.custom-switch {
     position: relative;
     min-height: 26px;
@@ -1061,15 +1092,16 @@ form#pmw-pixels{width: 80%;}
 
 
 .pmw_form-group{position: relative;}
-.pmw_page label.pmw_row-title-absolute{position: absolute;
+.pmw_page label.pmw_row-title-absolute{position: absolute;transition: top .1s;
     top: 5px;
     left: 14px; font-size: 13px;}
+.pmw_page label.pmw_row-title-absolute span{vertical-align: top;}
 .pmw_page .pmw_form-control{padding: 12px 15px 8px 15px; border-radius: 4px; }
 .pmw_page .pmw_form-control:focus{
     font-size: 14px;
 }
-.pmw_page .pmw_form-group.active label{top: -9px;font-size: 14px; padding: 0 5px; background: #fff;}
-.pmw_page .form-multi-input-inline.active label{top: -9px;font-size: 14px; padding: 0 5px; background: #fff;}
+.pmw_page .pmw_form-group.active label{top: -9px; transition: top .1s; font-size: 14px; padding: 0 5px; background: #fff;}
+.pmw_page .form-multi-input-inline.active label{top: -9px; font-size: 14px; padding: 0 5px; background: #fff;}
 .pmw_page .pmw_checkbox-with-title label{cursor: pointer;}
 
 /* SWITCH STYLES */

@@ -109,7 +109,6 @@ if(!class_exists('PMW_PixelsAccount')){
       $form = array("name" => "pmw-pixels-licensekey", "id" => "pmw-pixels-licensekey", "method" => "post", "class" => "pmw-pixels-licensekey-from");
       $this->add_form_fields($fields, $form);
       ?>
-
       <hr>
       <div class="pmw_form-wrapper pmw_form-row">
         <div class="pmw_form-group">
@@ -119,7 +118,7 @@ if(!class_exists('PMW_PixelsAccount')){
             <?php if($this->is_pro_version){?>
               <li><label><?php esc_attr_e('License Key','pixel-manager-for-woocommerce'); ?></label><span><?php echo esc_attr($this->disp_license_key); ?></span></li>
             <?php }else{?>
-              <li><label><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></label><span><a href="<?php echo esc_url_raw($this->get_price_plan_link());?>" target="_blank">Click here</a></span></li>
+              <li><label><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></label><span><?php echo $this->display_proplan_with_link('Click here', 'Upgrade+to+Pro+Account+Page');?></span></li>
             <?php } ?>
             
             </li>

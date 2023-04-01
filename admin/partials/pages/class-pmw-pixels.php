@@ -49,7 +49,6 @@ if(!class_exists('PMW_Pixels')){
       $current_user = wp_get_current_user();
       do_action("pmw_before_pixel_settings", $this->is_pro_version);
       $pixels_option = $this->get_pmw_pixels_option();
-      //echo "<pre>"; print_r($pixels_option); echo "</pre>";
       $email_id = isset($pixels_option['user']['email_id'])?$pixels_option['user']['email_id']:$current_user->user_email;
       //Google
       $google_analytics_4_pixel_id = isset($pixels_option['google_analytics_4_pixel']['pixel_id'])?$pixels_option['google_analytics_4_pixel']['pixel_id']:"";
@@ -68,6 +67,9 @@ if(!class_exists('PMW_Pixels')){
       //Pixels
       $facebook_pixel_id = isset($pixels_option['facebook_pixel']['pixel_id'])?$pixels_option['facebook_pixel']['pixel_id']:"";
       $facebook_pixel_is_enable = isset($pixels_option['facebook_pixel']['is_enable'])?$pixels_option['facebook_pixel']['is_enable']:"";
+
+      $fb_conversion_api_token = isset($pixels_option['fb_conversion_api']['api_token'])?$pixels_option['fb_conversion_api']['api_token']:"";
+      $fb_conversion_api_is_enable = isset($pixels_option['fb_conversion_api']['is_enable'])?$pixels_option['fb_conversion_api']['is_enable']:"";
 
       $pinterest_pixel_id = isset($pixels_option['pinterest_pixel']['pixel_id'])?$pixels_option['pinterest_pixel']['pixel_id']:"";
       $pinterest_pixel_is_enable = isset($pixels_option['pinterest_pixel']['is_enable'])?$pixels_option['pinterest_pixel']['is_enable']:"";
@@ -135,7 +137,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "google_analytics_3_pixel_id"
           ],[
             "type" => "switch_with_text",
-            "label" => __("Google Analytics status", "pixel-manager-for-woocommerce"),
             "name" => "google_analytics_3_pixel_is_enable",
             "id" => "google_analytics_3_pixel_is_enable",
             "value" => $google_analytics_3_pixel_is_enable,
@@ -164,7 +165,6 @@ if(!class_exists('PMW_Pixels')){
           ],[
             "type" => "switch_with_text",
             "is_pro_only" => true,
-            "label" => __("Google Analytics status", "pixel-manager-for-woocommerce"),
             "name" => "google_analytics_4_pixel_is_enable",
             "id" => "google_analytics_4_pixel_is_enable",
             "value" => $google_analytics_4_pixel_is_enable,
@@ -274,6 +274,14 @@ if(!class_exists('PMW_Pixels')){
             "class" => "pixel_section_setting",
           ]
         ],
+        "sub_section_facebook" => [    
+          [
+            "type" => "sub_section",
+            "label" => __("Facebook", "pixel-manager-for-woocommerce"),
+            "label_img" => "facebook_pixel.png",
+            "class" => "facebook_sub_section_setting",
+          ]
+        ],
         "facebook_pixel" => [    
           [
             "type" => "text_with_switch",
@@ -281,8 +289,8 @@ if(!class_exists('PMW_Pixels')){
             "is_pro_text" => "PRO - unlock all pixels",
             "pro_utm_text"=> "PRO+Facebook+Pixel+Settings",
             "label" => __("Facebook pixel ID", "pixel-manager-for-woocommerce"),
-            "label_img" => "facebook_pixel.png",
-            "note"  => __("Ex. Facebook pixel ID: 2885195855125459", "pixel-manager-for-woocommerce"),
+            //"label_img" => "facebook_pixel.png",
+            "note"  => __("Ex. Facebook pixel ID: 590022289301578", "pixel-manager-for-woocommerce"),
             "name" => "facebook_pixel_id",
             "id" => "facebook_pixel_id",
             "value" => $facebook_pixel_id,
@@ -290,7 +298,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "facebook_pixel_id"
           ],[
             "type" => "switch_with_text",
-            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
             "name" => "facebook_pixel_is_enable",
             "id" => "facebook_pixel_is_enable",
             "value" => $facebook_pixel_is_enable,
@@ -300,6 +307,43 @@ if(!class_exists('PMW_Pixels')){
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://www.facebook.com/business/help/952192354843755?id=1205376682832142"
             ]
+          ]
+        ],
+        "fb_conversion_api" => [    
+          [
+            "type" => "textarea_with_switch",
+            "is_pro_featured" => true,
+            "is_pro_only" => true,
+            "is_pro_text" => "Upgrade to Pro",
+            "pro_utm_text"=> "PRO+Enable+Facebook+Conversion+API+Settings",
+            "label" => __("Meta (Facebook) Conversion API token", "pixel-manager-for-woocommerce"),
+            //"label_img" => "facebook_pixel.png",
+            "note"  => __("Send events directly from your web server to Facebook through the Conversion API.", "pixel-manager-for-woocommerce"),
+            "name" => "fb_conversion_api_token",
+            "id" => "fb_conversion_api_token",
+            "value" => $fb_conversion_api_token,
+            "placeholder" => __("Conversion API token", "pixel-manager-for-woocommerce"),
+            "class" => "fb_conversion_api_token"
+          ],[
+            "type" => "switch_with_text",
+            "is_pro_only" => true,
+            "name" => "fb_conversion_api_is_enable",
+            "id" => "fb_conversion_api_is_enable",
+            "value" => $fb_conversion_api_is_enable,
+            "class" => "fb_conversion_api_is_enable",
+            "tooltip" =>[
+              "title" => __("How to find Meta (Facebook) Conversion API token?", "pixel-manager-for-woocommerce"),
+              "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
+              "link" => "https://developers.facebook.com/docs/marketing-api/conversions-api/get-started#access-token"
+            ]
+          ]
+        ],
+        "sub_section_other" => [    
+          [
+            "type" => "sub_section",
+            "label" => __("Other Pixels", "pixel-manager-for-woocommerce"),
+            "label_img" => "otherpixel.png",
+            "class" => "facebook_sub_section_setting",
           ]
         ],
         "tiktok_pixel" => [    
@@ -318,7 +362,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "twitter_pixel_id"
           ],[
             "type" => "switch_with_text",
-            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
             "name" => "tiktok_pixel_is_enable",
             "id" => "tiktok_pixel_is_enable",
             "value" => $tiktok_pixel_is_enable,
@@ -346,7 +389,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "bing_pixel_id"
           ],[
             "type" => "switch_with_text",
-            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
             "name" => "bing_pixel_is_enable",
             "id" => "bing_pixel_is_enable",
             "value" => $bing_pixel_is_enable,
@@ -371,7 +413,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "pinterest_pixel_id"
           ],[
             "type" => "switch_with_text",
-            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
             "name" => "pinterest_pixel_is_enable",
             "id" => "pinterest_pixel_enable",
             "value" => $pinterest_pixel_is_enable,
@@ -396,7 +437,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "snapchat_pixel_id"
           ],[
             "type" => "switch_with_text",
-            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
             "name" => "snapchat_pixel_is_enable",
             "id" => "snapchat_pixel_is_enable",
             "value" => $snapchat_pixel_is_enable,
@@ -421,7 +461,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "twitter_pixel_id"
           ],[
             "type" => "switch_with_text",
-            "label" => __("Pixel status", "pixel-manager-for-woocommerce"),
             "name" => "twitter_pixel_is_enable",
             "id" => "twitter_pixel_is_enable",
             "value" => $twitter_pixel_is_enable,
@@ -468,6 +507,13 @@ if(!class_exists('PMW_Pixels')){
       $exclude_tax_ordertotal = isset($pixels_option['integration']['exclude_tax_ordertotal'])?$pixels_option['integration']['exclude_tax_ordertotal']:"";
       $exclude_shipping_ordertotal = isset($pixels_option['integration']['exclude_shipping_ordertotal'])?$pixels_option['integration']['exclude_shipping_ordertotal']:"";
       $fields = [
+        "section_pixels" => [    
+          [
+            "type" => "section",
+            "label" => __("Advanced Options", "pixel-manager-for-woocommerce"),
+            "class" => "pixel_section_setting",
+          ]
+        ],
         "exclude_tax_ordertotal" => [    
           [
             "type" => "switch",
@@ -612,6 +658,14 @@ if(!class_exists('PMW_Pixels')){
           </div>
         </div>
       </div>
+      <svg version="1.1" class="svg-filters" style="display:none;">
+        <defs>
+          <filter id="marker-shape">
+            <feTurbulence type="fractalNoise" baseFrequency="0 0.15" numOctaves="1" result="warp" />
+            <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="30" in="SourceGraphic" in2="warp" />
+          </filter>
+        </defs>
+      </svg>
       <?php
     }
     /**
@@ -622,6 +676,12 @@ if(!class_exists('PMW_Pixels')){
       <script type="text/javascript">
         (function($){ 
           jQuery(document).ready(function(){
+            var hash = window.location.hash;
+            if(hash!= ""){
+              jQuery('html, body').animate({
+                  scrollTop: jQuery(hash).offset().top-200
+              }, 1000);
+            }
             jQuery(".pmw_side_menu_list li").on("click", function () {
               var id = jQuery(this).attr("data-id");
               jQuery(".pmw_side_menu_list li").removeClass("active");
@@ -648,10 +708,16 @@ if(!class_exists('PMW_Pixels')){
               event.preventDefault();
               if(jQuery(this).val() == "" && ( jQuery(this).attr("id") == "google_ads_conversion_id" || jQuery(this).attr("id") == "google_ads_conversion_label")){
                 jQuery(this).parent().parent().removeClass("active");
+              }else if(jQuery(this).val() == "" && ( jQuery(this).attr("id") == "fb_conversion_api_token")){
+                //var id = jQuery(this).attr("id").replace("id","is_enable");
+                jQuery("#fb_conversion_api_is_enable").prop('checked', false);                 
               }else if(jQuery(this).val() == ""){
                 jQuery(this).parent().parent().parent().removeClass("active");
                 var id = jQuery(this).attr("id").replace("id","is_enable");
                 jQuery("#"+id).prop('checked', false);
+              }else if(jQuery(this).val() != "" && ( jQuery(this).attr("id") == "fb_conversion_api_token")){
+                //var id = jQuery(this).attr("id").replace("id","is_enable");
+                jQuery("#fb_conversion_api_is_enable").prop('checked', true);                 
               }else if(jQuery(this).val() != ""){
                 var id = jQuery(this).attr("id").replace("id","is_enable");
                 jQuery("#"+id).prop('checked', true);                 

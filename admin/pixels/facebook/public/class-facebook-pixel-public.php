@@ -27,6 +27,18 @@ if(!class_exists('PMW_FBPixelManager')):
 		}
 
 		public function inject_general_data_layer(){
+			$event_id = $this->get_fb_event_id();
+			if(isset($this->options['fb_conversion_api']['is_enable']) && $this->options['fb_conversion_api']['is_enable'] ){
+				$args =  array(
+	        "event_name" => "PageView",
+	        "event_time" => time(),
+	        "event_id"   => sanitize_text_field($event_id),
+	        "event_source_url" => get_permalink(),
+	        "action_source" => "website",      
+	        "user_data" => $this->pmw_get_facebook_user_data()        
+	      );
+	      $this->pmw_call_fb_conversions_api_events($args, $this->options);
+	    }
 			?>
 <!-- Facebook Pixel Code (Pixel Tag Manager - GrowCommerce) -->
 <script>
@@ -39,7 +51,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '<?php echo esc_js($this->pixel_id); ?>');
-fbq('track', 'PageView');
+fbq('track', 'PageView', {}, {eventID:'<?php echo esc_js($event_id); ?>'});
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=<?php echo esc_js($this->pixel_id); ?>&ev=PageView&noscript=1"

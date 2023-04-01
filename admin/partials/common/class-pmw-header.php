@@ -51,7 +51,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
       		<?php if(!$this->is_pro_version){?>
 	      	<section class="hero-section">			  					    
 						<div class="hero-caption">
-						  <h1><?php echo esc_attr__(' Setup your ecommerce store using with Google Tag Manager Data Layer for GA3/GA4, Google Ads, Facebook, Tiktok and more pixels..', 'pixel-manager-for-woocommerce'); ?></h1>
+						  <h1><?php echo esc_attr__('Setup your ecommerce store using Google Tag Manager Data Layer for GA3/GA4, Google Ads, Facebook, Tiktok and more pixels.., Facebook Conversion API.', 'pixel-manager-for-woocommerce'); ?></h1>
 						  <?php if(!$this->is_pro_version){?>
 						  
 						<?php } ?>

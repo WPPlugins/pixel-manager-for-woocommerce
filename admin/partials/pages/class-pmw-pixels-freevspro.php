@@ -51,14 +51,17 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
               <!-- Pricing Table-->
               <div class="pmw_col-4">
                 <div class="bg-white p-5 rounded-lg shadow">
+                  <div class="pmw-one-month-free">
+                    <span style="background-color:#FF1616; color:#fff; margin-top:5px; padding:3px 12px;"><?php esc_attr_e('ONE MONTH FREE','pixel-manager-for-woocommerce'); ?></span><br>
+                    <span class="text-small font-weight-bold"><?php esc_attr_e('No payment required','pixel-manager-for-woocommerce'); ?></span>
+                  </div>
                   <h2 class="h6 text-uppercase font-weight-bold mb-4"><?php esc_attr_e('BUSINESS','pixel-manager-for-woocommerce'); ?></h2>
                   <div class="price_allow_site"><?php esc_attr_e('1 active website','pixel-manager-for-woocommerce'); ?></div>
                   <h2 class="h2 font-weight-bold"><?php esc_attr_e('$4.1','pixel-manager-for-woocommerce'); ?><span class="text-small font-weight-normal"> /<?php esc_attr_e('month','pixel-manager-for-woocommerce'); ?></span></h2>
                   <span><?php esc_attr_e('billed annually ($49 per year)','pixel-manager-for-woocommerce'); ?></span><br>
                   <span class="h5 per-site"><?php esc_attr_e('$4.1/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
-                  <span style="background-color:#FF1616; color:#fff; margin-top:5px; padding:3px 5px;"><?php esc_attr_e('ONE MONTH FREE','pixel-manager-for-woocommerce'); ?></span><br>
-                  <span class="text-small font-weight-normal"><?php esc_attr_e('No payment required','pixel-manager-for-woocommerce'); ?></span>
+                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=172&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+BUSINESS+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <ul>                    
                     <li><?php esc_attr_e('Use on 1 Site','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google analytics 3 tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -69,6 +72,7 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('Google Ads Dynamic Remarketing Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Microsoft Ads Pixel (Bing Ads Pixel)','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Remarketing and Dynamic remarketing tracking for Microsoft Ads','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Facebook Conversion API','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Facebook Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Pinterest Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Snapchat Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -76,7 +80,6 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('TikTok Ads Pixel tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Premium Support','pixel-manager-for-woocommerce'); ?></li>
                     </ul>
-                    <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=172&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+BUSINESS+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                     <a class="show-all-features" href="#"><?php esc_attr_e('See all features…','pixel-manager-for-woocommerce'); ?></a>
                   </div>
               </div>
@@ -89,6 +92,7 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <span><?php esc_attr_e('billed annually ($149 per year)','pixel-manager-for-woocommerce'); ?></span><br>
                   <span class="h5 per-site"><?php esc_attr_e('$2.5/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
+                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=174&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISE+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <ul>                    
                     <li><?php esc_attr_e('Use on 5 Sites','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google analytics 3 tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -99,6 +103,7 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('Google Ads Dynamic Remarketing Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Microsoft Ads Pixel (Bing Ads Pixel)','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Remarketing and Dynamic remarketing tracking for Microsoft Ads','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Facebook Conversion API','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Facebook Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Pinterest Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Snapchat Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -106,7 +111,6 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('TikTok Ads Pixel tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Premium Support','pixel-manager-for-woocommerce'); ?></li>
                     </ul>
-                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=174&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISE+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <a class="show-all-features" href="#"><?php esc_attr_e('See all features…','pixel-manager-for-woocommerce'); ?></a>
                 </div>
               </div>
@@ -119,6 +123,7 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <span><?php esc_attr_e('billed annually ($239 per year)','pixel-manager-for-woocommerce'); ?></span><br>
                   <span class="h5 per-site"><?php esc_attr_e('$1.0/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
+                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=183&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISEPLUS+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <ul>                    
                     <li><?php esc_attr_e('Use on 20 Sites','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google analytics 3 tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -129,6 +134,7 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('Google Ads Dynamic Remarketing Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Microsoft Ads Pixel (Bing Ads Pixel)','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Remarketing and Dynamic remarketing tracking for Microsoft Ads','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Facebook Conversion API','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Facebook Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Pinterest Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Snapchat Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -136,7 +142,6 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('TikTok Ads Pixel tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Premium Support','pixel-manager-for-woocommerce'); ?></li>
                     </ul>
-                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=183&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISEPLUS+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <a class="show-all-features" href="#"><?php esc_attr_e('See all features…','pixel-manager-for-woocommerce'); ?></a>
                 </div>
               </div>
@@ -145,13 +150,16 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
             <div class="pmw_row text-center monthly">
               <div class="pmw_col-4">
                 <div class="bg-white p-5 rounded-lg shadow">
+                  <div class="pmw-one-month-free">
+                    <span style="background-color:#FF1616; color:#fff; margin-top:5px; padding:3px 12px;"><?php esc_attr_e('ONE MONTH FREE','pixel-manager-for-woocommerce'); ?></span><br>
+                    <span class="text-small font-weight-bold"><?php esc_attr_e('No payment required','pixel-manager-for-woocommerce'); ?></span>
+                  </div>
                   <h2 class="h6 text-uppercase font-weight-bold mb-4"><?php esc_attr_e('BUSINESS','pixel-manager-for-woocommerce'); ?></h2>
                   <div class="price_allow_site"><?php esc_attr_e('1 active website','pixel-manager-for-woocommerce'); ?></div>
                   <h2 class="h2 font-weight-bold"><?php esc_attr_e('$9','pixel-manager-for-woocommerce'); ?><span class="text-small font-weight-normal"> /<?php esc_attr_e('month','pixel-manager-for-woocommerce'); ?></span></h2>
                   <span class="h5 per-site"><?php esc_attr_e('$9/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
-                  <span style="background-color:#FF1616; color:#fff; margin-top:5px; padding:3px 5px;"><?php esc_attr_e('ONE MONTH FREE','pixel-manager-for-woocommerce'); ?></span><br>
-                  <span class="text-small font-weight-normal"><?php esc_attr_e('No payment required','pixel-manager-for-woocommerce'); ?></span>
+                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=95&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+BUSINESS+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <ul>                    
                     <li><?php esc_attr_e('Use on 1 Site','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google analytics 3 tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -162,6 +170,7 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('Google Ads Dynamic Remarketing Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Microsoft Ads Pixel (Bing Ads Pixel)','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Remarketing and Dynamic remarketing tracking for Microsoft Ads','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Facebook Conversion API','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Facebook Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Pinterest Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Snapchat Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -169,7 +178,6 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('TikTok Ads Pixel tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Premium Support','pixel-manager-for-woocommerce'); ?></li>
                     </ul>
-                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=95&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+BUSINESS+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <a class="show-all-features" href="#"><?php esc_attr_e('See all features…','pixel-manager-for-woocommerce'); ?></a>
                 </div>
               </div>
@@ -181,6 +189,7 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <h2 class="h2 font-weight-bold"><?php esc_attr_e('$25','pixel-manager-for-woocommerce'); ?><span class="text-small font-weight-normal"> /<?php esc_attr_e('month','pixel-manager-for-woocommerce'); ?></span></h2>
                   <span class="h5 per-site"><?php esc_attr_e('$5/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
+                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=96&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISE+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <ul>                    
                     <li><?php esc_attr_e('Use on 5 Sites','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google analytics 3 tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -191,14 +200,14 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('Google Ads Dynamic Remarketing Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Microsoft Ads Pixel (Bing Ads Pixel)','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Remarketing and Dynamic remarketing tracking for Microsoft Ads','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Facebook Conversion API','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Facebook Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Pinterest Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Snapchat Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Twitter Ads Pixel tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('TikTok Ads Pixel tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Premium Support','pixel-manager-for-woocommerce'); ?></li>
-                    </ul>
-                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=96&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISE+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
+                  </ul>
                   <a class="show-all-features" href="#"><?php esc_attr_e('See all features…','pixel-manager-for-woocommerce'); ?></a>
                 </div>
               </div>
@@ -210,6 +219,7 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <h2 class="h2 font-weight-bold"><?php esc_attr_e('$38','pixel-manager-for-woocommerce'); ?><span class="text-small font-weight-normal"> /<?php esc_attr_e('month','pixel-manager-for-woocommerce'); ?></span></h2>
                   <span class="h5 per-site"><?php esc_attr_e('$1.9/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
+                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=185&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISEPLUS+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
                   <ul>                    
                     <li><?php esc_attr_e('Use on 20 Sites','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google analytics 3 tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -220,21 +230,21 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                     <li><?php esc_attr_e('Google Ads Dynamic Remarketing Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Microsoft Ads Pixel (Bing Ads Pixel)','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Remarketing and Dynamic remarketing tracking for Microsoft Ads','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Facebook Conversion API','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Facebook Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Pinterest Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Snapchat Pixel Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Twitter Ads Pixel tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('TikTok Ads Pixel tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Premium Support','pixel-manager-for-woocommerce'); ?></li>
-                    </ul>
-                  <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=185&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISEPLUS+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
+                  </ul>
                   <a class="show-all-features" href="#"><?php esc_attr_e('See all features…','pixel-manager-for-woocommerce'); ?></a>
                 </div>
               </div>
               <!-- END -->
             </div>
           </div>
-          <div class=""><?php esc_attr_e('Reach out to us for any questions about pricings and support"','pixel-manager-for-woocommerce'); ?><a target="_blank" href="<?php echo esc_url_raw($this->get_support_page_link()); ?>"></a></div>
+          <div class=""><?php esc_attr_e('Reach out to us for any questions about pricings and support ','pixel-manager-for-woocommerce'); ?><a target="_blank" href="<?php echo esc_url_raw($this->get_support_page_link()); ?>">Click here.</a></div>
           <header class="mb-5 text-white">
             <div class="row">
               <div class="col-lg-10 p-2 mx-auto pmw_site-color-bg">
@@ -243,7 +253,6 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
               </div>
             </div>
           </header>
-          <?php //echo "<pre>"; print_r($price_list); echo "</pre>"; ?>
           <div id="show-all-features" class="mb-5 pmw_price-table-wrapper">
             <table>
               <thead>

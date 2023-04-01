@@ -97,6 +97,10 @@ if(!class_exists('PMW_AjaxHelper')):
           "label" => isset($_POST["google_ads_conversion_label"])?sanitize_text_field($_POST["google_ads_conversion_label"]):"",
           "is_enable" => isset($_POST["google_ads_conversion_is_enable"])?sanitize_text_field($_POST["google_ads_conversion_is_enable"]):false
         ),
+        "fb_conversion_api" => array(
+          "api_token" => isset($_POST["fb_conversion_api_token"])?sanitize_text_field($_POST["fb_conversion_api_token"]):"",
+          "is_enable" => isset($_POST["fb_conversion_api_is_enable"])?sanitize_text_field($_POST["fb_conversion_api_is_enable"]):false
+        ),
         "google_ads_enhanced_conversion" => array(
           "is_enable" => isset($_POST["google_ads_enhanced_conversion_is_enable"])?sanitize_text_field($_POST["google_ads_enhanced_conversion_is_enable"]):false
         ),
@@ -275,20 +279,7 @@ if(!class_exists('PMW_AjaxHelper')):
       }
       return $return;
     }
-    /**
-     * validate the value of support
-     **/
-    /*public function validate_pixels_support(array $pixels_option){
-      $return = array();      
-      if(!isset($pixels_option["user_support"]["name"]) || $pixels_option["user_support"]["name"] == "" ){
-        $return = array("error" => true, "message" => __("Enter your full name.", "pixel-manager-for-woocommerce"));
-      }else if(!isset($pixels_option["user_support"]["email"]) || $pixels_option["user_support"]["email"] == "" || !is_email($pixels_option["user_support"]["email"]) ){
-        $return = array("error" => true, "message" => __("check your email ID.", "pixel-manager-for-woocommerce"));
-      }else if(!isset($pixels_option["user_support"]["issue"]) || $pixels_option["user_support"]["issue"] =="" ){
-        $return = array("error" => true, "message" => __("Describe your Issue.", "pixel-manager-for-woocommerce"));
-      }
-      return $return;
-    }*/
+    
     /**
      * validate the value of license
      **/
@@ -304,47 +295,22 @@ if(!class_exists('PMW_AjaxHelper')):
      **/
     public function filter_pixels_option(array $pixels_option){
       $return = array();
-      if(!isset($pixels_option["google_analytics_4_pixel"]["pixel_id"]) || $pixels_option["google_analytics_4_pixel"]["pixel_id"] ==""){
-        $pixels_option["google_analytics_4_pixel"]["is_enable"] = false;
+      $pixels = array("google_analytics_4_pixel","google_analytics_3_pixel","facebook_pixel","pinterest_pixel","snapchat_pixel","bing_pixel","twitter_pixel","tiktok_pixel");
+      if(!empty($pixels)){
+        foreach($pixels as $val){
+          if(!isset($pixels_option[$val]["pixel_id"]) || $pixels_option[$val]["pixel_id"] ==""){
+            $pixels_option[$val]["is_enable"] = false;
+          }
+          if(!isset($pixels_option[$val]["is_enable"]) || $pixels_option[$val]["is_enable"] == null){
+            $pixels_option[$val]["is_enable"] = false;
+          }
+        }
       }
-      if(!isset($pixels_option["google_analytics_4_pixel"]["is_enable"]) || $pixels_option["google_analytics_4_pixel"]["is_enable"] == null){
-        $pixels_option["google_analytics_4_pixel"]["is_enable"] = false;
+      if(!isset($pixels_option["fb_conversion_api"]["api_token"]) || $pixels_option["fb_conversion_api"]["api_token"] ==""){
+        $pixels_option["fb_conversion_api"]["is_enable"] = false;
       }
-      if(!isset($pixels_option["facebook_pixel"]["pixel_id"]) || $pixels_option["facebook_pixel"]["pixel_id"] ==""){
-        $pixels_option["facebook_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["facebook_pixel"]["is_enable"]) || $pixels_option["facebook_pixel"]["is_enable"] == null){
-        $pixels_option["facebook_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["pinterest_pixel"]["pixel_id"]) || $pixels_option["pinterest_pixel"]["pixel_id"] == ""){
-        $pixels_option["pinterest_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["pinterest_pixel"]["is_enable"]) || $pixels_option["pinterest_pixel"]["is_enable"] == null){
-        $pixels_option["pinterest_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["snapchat_pixel"]["pixel_id"]) || $pixels_option["snapchat_pixel"]["pixel_id"] ==""){
-        $pixels_option["snapchat_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["snapchat_pixel"]["is_enable"]) || $pixels_option["snapchat_pixel"]["is_enable"] == null){
-        $pixels_option["snapchat_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["bing_pixel"]["pixel_id"]) || $pixels_option["bing_pixel"]["pixel_id"] ==""){
-        $pixels_option["bing_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["bing_pixel"]["is_enable"]) || $pixels_option["bing_pixel"]["is_enable"] == null){
-        $pixels_option["bing_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["twitter_pixel"]["pixel_id"]) || $pixels_option["twitter_pixel"]["pixel_id"] ==""){
-        $pixels_option["twitter_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["twitter_pixel"]["is_enable"]) || $pixels_option["twitter_pixel"]["is_enable"] == null){
-        $pixels_option["twitter_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["tiktok_pixel"]["pixel_id"]) || $pixels_option["tiktok_pixel"]["pixel_id"] ==""){
-        $pixels_option["tiktok_pixel"]["is_enable"] = false;
-      }
-      if(!isset($pixels_option["tiktok_pixel"]["is_enable"]) || $pixels_option["tiktok_pixel"]["is_enable"] == null){
-        $pixels_option["tiktok_pixel"]["is_enable"] = false;
+      if(!isset($pixels_option["fb_conversion_api"]["is_enable"]) || $pixels_option["fb_conversion_api"]["is_enable"] ==""){
+        $pixels_option["fb_conversion_api"]["is_enable"] = false;
       }
       return $pixels_option;
     }

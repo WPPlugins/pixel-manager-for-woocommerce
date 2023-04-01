@@ -15,6 +15,7 @@ if (!defined('ABSPATH')) {
 if(!class_exists('PMW_PixelHelper')):	
 	class PMW_PixelHelper{
 		protected $options;
+		protected $user_data;
 		public function __construct(){
 			$this->req_int();
 			$this->options = $this->get_option();
@@ -23,6 +24,9 @@ if(!class_exists('PMW_PixelHelper')):
 			if (!function_exists('is_plugin_active')) {
 			  include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 			}
+			if (!class_exists('PMW_PixelItemFunction')) {
+        require_once('class-pixel-item-function.php');
+      }
 		}
 
 		public function get_option(){
@@ -31,36 +35,6 @@ if(!class_exists('PMW_PixelHelper')):
 		/**
 		 * ceck pixel active 
 		 */
-		public function is_facebook_enable(){
-			if(isset($this->options['facebook_pixel']) && isset($this->options['facebook_pixel']['pixel_id'])){
-				$pixel = $this->options['facebook_pixel'];
-				if(isset($pixel['pixel_id']) && isset($pixel['is_enable']) && $pixel['pixel_id'] && $pixel['is_enable']){
-					return true;
-				}
-			}
-			return false;
-		}
-
-		public function is_pinterest_enable(){
-			if(isset($this->options['pinterest_pixel']) && isset($this->options['pinterest_pixel']['pixel_id'])){
-				$pixel = $this->options['pinterest_pixel'];
-				if(isset($pixel['pixel_id']) && isset($pixel['is_enable']) && $pixel['pixel_id'] && $pixel['is_enable']){
-					return true;
-				}
-			}
-			return false;
-		}
-
-		public function is_snapchat_enable(){
-			if(isset($this->options['snapchat_pixel']) && isset($this->options['snapchat_pixel']['pixel_id'])){
-				$pixel = $this->options['snapchat_pixel'];
-				if(isset($pixel['pixel_id']) && isset($pixel['is_enable']) && $pixel['pixel_id'] && $pixel['is_enable']){
-					return true;
-				}
-			}
-			return false;
-		}
-
 		public function is_google_ads_conversion_enable(){
 			if(isset($this->options['google_ads_conversion']) && isset($this->options['google_ads_conversion']['id'])){
 				$pixel = $this->options['google_ads_conversion'];
@@ -156,6 +130,12 @@ if(!class_exists('PMW_PixelHelper')):
 			
     }
     public function get_user_data(){
+    	if(empty($this->user_data)){
+    		$this->user_data = $this->set_user_data();
+    	}
+    	return $this->user_data;
+    }
+    public function set_user_data(){
 	    $enhanced_conversion = array();
 	    if ( is_user_logged_in() ) {
 	      global $current_user;      
@@ -203,7 +183,8 @@ if(!class_exists('PMW_PixelHelper')):
 	      $order = "";
 	      $order_id = "";
 	      if( $order_id == null && is_order_received_page() ){
-	        $order = $this->tvc_get_order_from_order_received_page();
+	      	$PixelItemFunction = new PMW_PixelItemFunction();
+	        $order = $PixelItemFunction->get_order_from_order_received_page(); 
 	        $order_id = $order->get_id();
 	      }
 	      if($order_id){
@@ -251,24 +232,109 @@ if(!class_exists('PMW_PixelHelper')):
 	    }
 	    return $enhanced_conversion;
 	  }
+
+	  public function pmw_get_facebook_user_data($enhanced_conversion = array()){
+	  	if(empty($enhanced_conversion)){
+	  		$enhanced_conversion = $this->get_user_data();
+	  	}
+	    $user_data = array(
+	      "client_ip_address" => $this->get_user_ip(),
+	      "client_user_agent" => $_SERVER['HTTP_USER_AGENT']/*,
+	      "fbc" => "",
+	      "fbp" => ""*/
+	    );
+	    if(isset($enhanced_conversion["email"]) && $enhanced_conversion["email"] != ""){
+	      $user_data["em"] =[hash("sha256", esc_js($enhanced_conversion["email"]))];
+	    }
+	    if(isset($enhanced_conversion["address"]["first_name"]) && $enhanced_conversion["address"]["first_name"] != ""){
+	      $user_data["fn"] =[hash("sha256", esc_js($enhanced_conversion["address"]["first_name"]))];
+	    }
+	    if(isset($enhanced_conversion["address"]["last_name"]) && $enhanced_conversion["address"]["last_name"] != ""){
+	      $user_data["ln"] =[hash("sha256", esc_js($enhanced_conversion["address"]["last_name"]))];
+	    }
+	    if(isset($enhanced_conversion["phone_number"]) && $enhanced_conversion["phone_number"] != ""){
+	      $user_data["ph"] =[hash("sha256", esc_js($enhanced_conversion["phone_number"]))];
+	    }
+	    if(isset($enhanced_conversion["address"]["city"]) && $enhanced_conversion["address"]["city"] != ""){
+	      $user_data["ct"] =[hash("sha256", esc_js($enhanced_conversion["address"]["city"]))];
+	    }
+	    if(isset($enhanced_conversion["address"]["street"]) && $enhanced_conversion["address"]["street"] != ""){
+	      $user_data["st"] =[hash("sha256", esc_js($enhanced_conversion["address"]["street"]))];
+	    }
+	    if(isset($enhanced_conversion["address"]["region"]) && $enhanced_conversion["address"]["region"] != ""){
+	      $user_data["country"] =[hash("sha256", esc_js($enhanced_conversion["address"]["region"]))];
+	    }
+	    if(isset($enhanced_conversion["address"]["postal_code"]) && $enhanced_conversion["address"]["postal_code"] != ""){
+	      $user_data["zp"] =[hash("sha256", esc_js($enhanced_conversion["address"]["postal_code"]))];
+	    }
+	    return $user_data;
+	  }
+
+	  /**
+	   * Call Facebook API
+	   **/
+	  public function pmw_call_fb_conversions_api_events($args, $options){
+	    try {
+	      if(!empty($args) && isset($options['fb_conversion_api']['is_enable']) && $options['fb_conversion_api']['is_enable'] ){
+	      	$fb_api_version = "v15.0";
+			
+				$fb_pixel_id = (isset($options['facebook_pixel']['pixel_id']))?$options['facebook_pixel']['pixel_id']:"";
+				$fb_conversion_api_token = (isset($options['fb_conversion_api']['api_token']))?$options['fb_conversion_api']['api_token']:"";
+
+	        $header = array(
+	          "cache-control" => "no-cache",     
+	          "Accept" => "application/json"
+	        );
+	        $url = "https://graph.facebook.com/".$fb_api_version."/".$fb_pixel_id."/events";
+	        // Send remote request
+	        $args_req = array();
+	        $args_req["data"] = json_encode(array($args));
+	        $args_req["access_token"] = $fb_conversion_api_token;
+	        $args_req["partner_agent"] = "GrowCommerce";        
+	        //$args_req["test_event_code"] ="TEST96768";
+	        //$args['timeout']= "1000";
+	        $args_api = array(
+	          'headers' =>$header,
+	          'method' => 'POST',
+	          'body' => $args_req
+	        );    
+	        wp_remote_post($url, $args_api);
+	        // Retrieve information
+	        //$request =
+	        /*$response_code = wp_remote_retrieve_response_code($request);
+	        $response_message = wp_remote_retrieve_response_message($request);
+	        $response_body = json_decode(wp_remote_retrieve_body($request));*/       
+	      }
+	    } catch (Exception $e) {
+	        return $e->getMessage();
+	    }
+	  }
     /**
      * get user IP
      **/
     public function get_user_ip() {
 	    $ipaddress = '';
-	    if (getenv('HTTP_CLIENT_IP'))
-	        $ipaddress = getenv('HTTP_CLIENT_IP');
-	    else if(getenv('HTTP_X_FORWARDED_FOR'))
-	        $ipaddress = getenv('HTTP_X_FORWARDED_FOR');
-	    else if(getenv('HTTP_X_FORWARDED'))
-	        $ipaddress = getenv('HTTP_X_FORWARDED');
-	    else if(getenv('HTTP_FORWARDED_FOR'))
-	        $ipaddress = getenv('HTTP_FORWARDED_FOR');
-	    else if(getenv('HTTP_FORWARDED'))
-	       $ipaddress = getenv('HTTP_FORWARDED');
-	    else if(getenv('REMOTE_ADDR'))
-	        $ipaddress = getenv('REMOTE_ADDR');
+	    if (getenv('HTTP_CLIENT_IP')){
+	      $ipaddress = getenv('HTTP_CLIENT_IP');
+	    }else if(getenv('HTTP_X_FORWARDED_FOR')){
+	      $ipaddress = getenv('HTTP_X_FORWARDED_FOR');
+	    }else if(getenv('HTTP_X_FORWARDED')){
+	      $ipaddress = getenv('HTTP_X_FORWARDED');
+	    }else if(getenv('HTTP_FORWARDED_FOR')){
+	      $ipaddress = getenv('HTTP_FORWARDED_FOR');
+	    }else if(getenv('HTTP_FORWARDED')){
+	      $ipaddress = getenv('HTTP_FORWARDED');
+	    }else if(getenv('REMOTE_ADDR')){
+	      $ipaddress = getenv('REMOTE_ADDR');
+	    }
 	    return $ipaddress;
 		}
+
+		public function get_fb_event_id() {
+	    $data = openssl_random_pseudo_bytes(16);
+	    $data[6] = chr(ord($data[6]) & 0x0f | 0x40);
+	    $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
+	    return vsprintf('%s%s%s%s%s%s%s%s', str_split(bin2hex($data), 4));
+	  }
 	}
 endif;

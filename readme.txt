@@ -5,12 +5,12 @@ Plugin URI:
 Author: GrowCommerce
 Author URI: https://growcommerce.io/
 Donate link:
-Tags: google analytics, google analytics 4, google ads conversion tracking, facebook, google analytics for woocommerce, google ads enhanced conversion tracking, google ads dynamic remarketing tags, ga4, ecommerce events, facebook pixel, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, dynamic retargeting, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel, google tag manager, woocommerce, gtm for woocommerce
+Tags: google analytics, google ads conversion, facebook pixel, dynamic retargeting, facebook conversion API, google analytics 4, google analytics for woocommerce, google ads enhanced conversion tracking, google ads dynamic remarketing tags, ga4, ecommerce events, facebook, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel, google tag manager, woocommerce, gtm for woocommerce
 Requires at least: 3.5.0
 Tested up to: 6.1.1
 Requires PHP: 5.2.4
-Stable tag: 1.3.3
-Version: 1.3.3
+Stable tag: 1.3.4
+Version: 1.3.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,8 @@ Pixel Tag Manager for WooCommerce (PTM), Tracks all important eCommerce events w
 == Description ==
 
 Pixel Tag Manager for WooCommerce (PTM) plugin helps to automate eCommerce event tracking. The plugin has the capability to start all pixel tracking in 2 minutes and no coding is required. The plugin tracks eCommerce events with Google Analytics GA3 and GA4, Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads(Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel and Twitter Pixel. The Pixel Tag Manager plugin helps track all important eCommerce events with respect to the Pixel. eCommerce business stores are able to track the users' events and it helps to understand the customer behavior and create audiences for the run Ads campaign.
+
+Enable Facebook Conversion API and reduce your cost per action as a result of increased event matching, better measurement ad performance and attribution across your customer's full journey.
 
 The WooCommerce store owner gets a smooth experience with eCommerce events tracking because the plugin tracks all events by using the Google Tag Manager. 
 
@@ -32,6 +34,7 @@ This Pixel Tag Manager plugin tracks eCommerce events like Page View, View Item,
 * Create Remarketing and Dynamic Remarketing visitors list for retail by Enabling Google Ads Dynamic Remarketing Tracking.  
 * Microsoft Ads Pixel (Bing Ads Pixel) is an Ads service that provides pay per click advertising on the Bing, Yahoo!, and DuckDuckGo search engines.
 * Remarketing and Dynamic remarketing tracking for Microsoft Ads Pixel (Bing Ads Pixel)
+* Facebook Conversion API
 * Meta Ads Pixel (Facebook Ads Pixel) tracking with all eCommerce Events
 * Pinterest Ads Pixel tracking
 * Snapchat Ads Pixel tracking
@@ -51,6 +54,7 @@ To unlock more pixels [Upgrade to our Pro version.](https://growcommerce.io/pric
 * Our plugin's pixels tracking is supported to All eCommerce events
 * Microsoft Ads Pixel (Bing Ads Pixel)
 * Remarketing and Dynamic remarketing tracking for Microsoft Ads Pixel (Bing Ads Pixel)
+* Facebook Conversion API [(PRO)](https://growcommerce.io/pricings/)
 * Facebook Ads Pixel tracking
 * Pinterest Ads Pixel tracking
 * Snapchat Pixel Ads tracking
@@ -116,21 +120,28 @@ To create Twitter pixel id, see the article - https://business.twitter.com/en/he
 To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article?aid=10021
 
 == Screenshots ==
-
-1. User onboard and pixel settings screen.
-2. Tracking settings
+1. Google Analytics GA3/ GA4 and Google Ads Settings
+2. Facebook Conversion API and Facebook Pixel Settings
+3. Shows web events received through the Meta pixel and Conversions API on Business Facebook Account
+4. Other Pixes
+5. User onboard and pixel settings screen.
+6. Tracking settings
 
 == Changelog ==
-= 1.3.3 - 22/02/2022 =
-* Minor bug fixe for tracking
+= 1.3.4 - 04/03/2023 =
+* NEW FEATURE - Facebook Conversion API which one increased event matching, better measurement ad performance and attribution across your customer's full journey.
+* We have added the field event id for Facebook pixel tracking. 
 
-= 1.3.2 - 21/02/2022 =
-* Checkout Steps 1 and 2 implementation for Google Analytics GA3 and GA4
+= 1.3.3 - 22/02/2023 =
+* Minor bug fixe for tracking.
 
-= 1.3.1 - 14/02/2022 =
+= 1.3.2 - 21/02/2023 =
+* Checkout Steps 1 and 2 implementation for Google Analytics GA3 and GA4.
+
+= 1.3.1 - 14/02/2023 =
 * Hide the message at topbar for pro user after upgrade the plan.
 
-= 1.3.0 - 12/02/2022 =
+= 1.3.0 - 12/02/2023 =
 * GrowCommerce has been working on a major release for the last Two Months. We are happy to announce that we have given the integration with Google Tracking. Now our customers can use the feature of Google Analytics GA3 and GA4, Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking.
 * ecommerce businesses can start tracking with both Google Analytics GA3 and GA4.
 * Improve the plugin UI design for a better view of pixel setting and pricing page.

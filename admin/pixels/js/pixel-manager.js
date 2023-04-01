@@ -6,18 +6,22 @@ class PMW_PixelManagerJS {
     };
     if(options){
       Object.assign(this.options, options);
-    } 
+    }
+    this.PixelManagerDataLayer = PixelManagerDataLayer[0]["data"];
+    this.PMWEventID = this.PixelManagerDataLayer.event_id;
+    this.PixelManagerOptions = PixelManagerOptions;
     if(is_Bindings == true){
       //console.log(this.options);
       this.addEventBindings();
       //GA4
-      this.ListProductSelectItemEventBindings();
-      this.ListProductaddToCartEventBindings(); 
-      this.singleProductaddToCartEventBindings();
-      this.RemoveToCartClickEventBindings();
-      this.CheckoutEventBindings();
+      if(this.isGA3ORGA4Enable()){
+        this.ListProductSelectItemEventBindings();
+        this.ListProductaddToCartEventBindings(); 
+        this.singleProductaddToCartEventBindings();
+        this.RemoveToCartClickEventBindings();
+        this.CheckoutEventBindings();
+      }
     }
-    this.PixelManagerDataLayer = PixelManagerDataLayer[0]["data"];
     this.LineItemReq = {    
       item_id       : 'id',
       item_name     : 'name',
@@ -144,6 +148,33 @@ class PMW_PixelManagerJS {
         }
       };
       dataLayer.push(PMWEvent);
+      //Facebook Conversio API
+      if(this.isFacebookConversionAPIEnable()){
+        var data = {
+          action: "pmw_call_facebook_converstion_api",
+          fb_event:"AddToCart",
+          event_id:this.PMWEventID+ProductId,
+          prodct_data:[{id:Product.id,quantity:Product.quantity, price:Product.price}],
+          custom_data :{
+            value: Product.price,
+            //currency: this.PixelManagerDataLayer.currency,
+            content_ids: [ProductId],
+            content_type: "product"
+          }
+        };
+        jQuery.ajax({
+          type: "POST",
+          dataType: "json",
+          url:  pmw_f_ajax_url,
+          data: data,
+          beforeSend: function () {        
+          },
+          success: function (response) {
+            //console.log(response);
+          }
+        });
+      }
+      //End Facebook Conversio API
     }
   }
   ListAddToCartClick(){
@@ -159,6 +190,33 @@ class PMW_PixelManagerJS {
       }
     };
     dataLayer.push(PMWEvent);
+    //Facebook Conversio API
+    if(this.isFacebookConversionAPIEnable()){
+      var data = {
+        action: "pmw_call_facebook_converstion_api",
+        fb_event:"AddToCart",
+        event_id:this.PMWEventID+product_id,
+        prodct_data:[{id:product_id,quantity:Item.quantity, price:Item.price}],
+        custom_data :{
+          value: Item.price,
+          //currency: this.PixelManagerDataLayer.currency,
+          content_ids: [product_id],
+          content_type: "product"
+        }
+      };
+      jQuery.ajax({
+        type: "POST",
+        dataType: "json",
+        url:  pmw_f_ajax_url,
+        data: data,
+        beforeSend: function () {        
+        },
+        success: function (response) {
+          //console.log(response);
+        }
+      });
+    }
+    //End Facebook Conversio API
   }
   RemoveToCartClick(){
     var anchor = event.target.closest("a");
@@ -207,6 +265,47 @@ class PMW_PixelManagerJS {
       };
       dataLayer.push(PMWEvent);
       this.is_begin_checkout_fired = true;
+    }
+  }
+  BeginCheckoutFB(){
+    if( this.PixelManagerDataLayer.hasOwnProperty('checkout') && this.PixelManagerDataLayer.checkout.hasOwnProperty('cart_product_list')){
+     // var Items = this.GetLineItems(this.PixelManagerDataLayer.checkout.cart_product_list, this.LineItemReq);
+      var fb_contents = [];
+      var fb_content_ids = [], num_items = 0;
+      var Items = this.PixelManagerDataLayer.checkout.cart_product_list;
+      for(var i_key in Items){
+        //console.log(Items[i_key]);
+        num_items+=parseInt(Items[i_key].quantity);
+        fb_content_ids.push(Items[i_key].id);
+        fb_contents.push({"id":Items[i_key].id, "quantity":Items[i_key].quantity, "item_price":Items[i_key].price});
+      }
+      //Facebook Conversio API
+      if(this.isFacebookConversionAPIEnable()){
+        var data = {
+          action: "pmw_call_facebook_converstion_api",
+          fb_event:"InitiateCheckout",
+          event_id:this.PMWEventID,
+          prodct_data:fb_contents,
+          custom_data :{
+            value: this.PixelManagerDataLayer.checkout.cart_total,
+            //currency: this.PixelManagerDataLayer.currency,
+            content_ids: fb_content_ids,
+            content_type: "product_group"
+          }
+        };
+        jQuery.ajax({
+          type: "POST",
+          dataType: "json",
+          url:  pmw_f_ajax_url,
+          data: data,
+          beforeSend: function () {        
+          },
+          success: function (response) {
+            //console.log(response);
+          }
+        });
+      }
+      //End Facebook Conversio API
     }
   }
   AddShippingInfo(){
@@ -280,6 +379,47 @@ class PMW_PixelManagerJS {
       dataLayer.push(PMWEvent);
     }
   }
+  PurchaseFB(){
+    if(this.PixelManagerDataLayer.hasOwnProperty('checkout') && this.PixelManagerDataLayer.checkout.hasOwnProperty('cart_product_list')){
+     // var Items = this.GetLineItems(this.PixelManagerDataLayer.checkout.cart_product_list, this.LineItemReq);
+      var fb_contents = [];
+      var fb_content_ids = [], num_items = 0;
+      var Items = this.PixelManagerDataLayer.checkout.cart_product_list;
+      for(var i_key in Items){
+        num_items+=parseInt(Items[i_key].quantity);
+        fb_content_ids.push(Items[i_key].id);
+        fb_contents.push({"id":Items[i_key].id, "quantity":Items[i_key].quantity, "item_price":Items[i_key].price});
+      }
+      //Facebook Conversio API
+      if(this.isFacebookConversionAPIEnable()){
+        var data = {
+          action: "pmw_call_facebook_converstion_api",
+          fb_event:"Purchase",
+          event_id:this.PMWEventID,
+          order_id:this.PixelManagerDataLayer.checkout.id,
+          prodct_data:fb_contents,
+          custom_data :{
+            value: this.PixelManagerDataLayer.checkout.total,
+            //currency: this.PixelManagerDataLayer.currency,
+            content_ids: fb_content_ids,
+            content_type: "product_group"
+          }
+        };
+        jQuery.ajax({
+          type: "POST",
+          dataType: "json",
+          url:  pmw_f_ajax_url,
+          data: data,
+          beforeSend: function () {        
+          },
+          success: function (response) {
+            //console.log(response);
+          }
+        });
+      }
+      //End Facebook Conversio API
+    }
+  }
   ManageEcommerceEvents(PixelManagerDataLayer){
     //view_item_list
     if(PixelManagerDataLayer.hasOwnProperty('product_list')){
@@ -332,6 +472,48 @@ class PMW_PixelManagerJS {
       }
     };
     dataLayer.push(PMWEvent);
+  }
+  ViewItemFB(product_single){    
+    //Facebook Conversio API
+    if(this.isFacebookConversionAPIEnable() && this.PixelManagerDataLayer.PageType == "ProductDetailView"){
+      var ProductType = this.PixelManagerDataLayer.PoductType;
+      var ProductId = "";
+      if(ProductType == "variable"){      
+        var VariationObj = document.getElementsByName("variation_id");
+        if (VariationObj.length > 0 && VariationObj[0].value > 0) {        
+          var ProductId = VariationObj[0].value;        
+        }          
+      }
+      if(ProductId != "" && product_single.hasOwnProperty(ProductId)){
+        product_single = product_single[ProductId];
+      }else{
+        product_single = product_single[Object.keys(product_single)[0]];;
+      }
+      var data = {
+        action: "pmw_call_facebook_converstion_api",
+        fb_event:"ViewContent",
+        event_id:this.PMWEventID,
+        prodct_data:[{id:product_single.id,quantity:product_single.quantity, price:product_single.price}],
+        custom_data :{
+          value: product_single.price,
+          //currency: this.PixelManagerDataLayer.currency,
+          content_ids: [product_single.id],
+          content_type: "product"
+        }
+      };
+      jQuery.ajax({
+        type: "POST",
+        dataType: "json",
+        url:  pmw_f_ajax_url,
+        data: data,
+        beforeSend: function () {        
+        },
+        success: function (response) {
+         // console.log(response);
+        }
+      });
+    }
+    //End Facebook Conversio API
   }
   IsEmpty(List){
     if(typeof List !== undefined && Object.keys(List).length > 0 ){
@@ -478,5 +660,21 @@ class PMW_PixelManagerJS {
     if (!results) return null;
     if (!results[2]) return '';
     return decodeURIComponent(results[2].replace(/\+/g, ' '));
+  }
+  isFacebookConversionAPIEnable(){
+    if(this.PixelManagerOptions.hasOwnProperty("fb_conversion_api") && this.PixelManagerOptions.fb_conversion_api.is_enable && this.PixelManagerOptions.fb_conversion_api.api_token != ""){
+      return true;
+    }else{
+      return false;
+    }
+  }
+  isGA3ORGA4Enable(){
+    if(this.PixelManagerOptions.hasOwnProperty("google_analytics_3_pixel") && this.PixelManagerOptions.google_analytics_3_pixel.is_enable ){
+      return true;
+    }else if(this.PixelManagerOptions.hasOwnProperty("google_analytics_4_pixel") && this.PixelManagerOptions.google_analytics_4_pixel.is_enable ){
+      return true;
+    }else{
+      return false;
+    }
   }
 }
