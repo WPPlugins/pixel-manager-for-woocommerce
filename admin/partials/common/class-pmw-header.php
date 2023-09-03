@@ -6,6 +6,8 @@
 if ( ! class_exists( 'PMW_Header' ) ) {
 	class PMW_Header extends PMW_AdminHelper{
 		protected $is_pro_version;
+		protected $api_store;
+		protected $site_url;
 		public function __construct( ){
 			$this->api_store = (object)$this->get_pmw_api_store();
       $this->is_pro_version = $this->pmw_is_pro_version($this->api_store);

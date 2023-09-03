@@ -31,7 +31,16 @@ if(!class_exists('PMW_PixelsUpgradePro')){
      * Page HTML
      **/
     protected function page_html(){
-      wp_redirect($this->price_plan_link);
+      //wp_redirect($this->price_plan_link);
+      ?>
+      <script type="text/javascript">          
+       var a = document.createElement("a");
+        a.href = "<?php echo $this->price_plan_link; ?>";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();        
+      </script>
+      <?php
       exit;
     }
     /**

@@ -919,11 +919,13 @@ form#pmw-pixels{width: 80%;}
     font-weight: 400;
     margin-left: 2px;
     vertical-align: top;
-    margin-top: -5px;
+    border-radius: 11px;
+    margin-top: -9px;
     display: inline-block;
     line-height: 1.2;
+    padding: 3px 5px;
 }
-.pmw_new_features_menu_item{min-width: 250px;}
+.pmw_new_features_menu_item{min-width: 270px;}
 @media(min-width:576px) {
     .modal-dialog {max-width: 580px;margin: 25px auto;}
     .modal-dialog-centered {min-height: calc(100% - (25px * 2));}

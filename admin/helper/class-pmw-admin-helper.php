@@ -410,6 +410,9 @@ if(!class_exists('PMW_AdminHelper')):
       $pixels_option = $this->get_pmw_pixels_option();
       //Facebook Conversion API
       $notice_id = "fb_conversion_api";
+      if(!is_array($notices)){
+        $notices = array();
+      }
       if(!isset($notices[$notice_id]) && isset($pixels_option['fb_conversion_api']['is_enable']) && !$pixels_option['fb_conversion_api']['is_enable']  || !isset($pixels_option['fb_conversion_api']['is_enable'])){
         $html = 'NEW FEATURE - Reduce your cost per action as a result of increased event matching, better measurement ad performance and attribution across your customer\'s full journey. <a href="admin.php?page=pixel-manager#facebook_pixel_id"><b><u>Enable Facebook Conversion API</u></b></a>';
         $notices[$notice_id] = array(
@@ -437,10 +440,7 @@ if(!class_exists('PMW_AdminHelper')):
           "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
         );
       }
-      
-      //if(!empty($pixels_option)){
         $this->save_pmw_admin_notices($notices);
-      //}
     }
 
     public function pmw_add_admin_notice_html($type_class ,$html, $html_id){

@@ -29,7 +29,16 @@ if(!class_exists('PMW_PixelsSupport')){
      * Page HTML
      **/
     protected function page_html(){
-      wp_redirect($this->get_support_page_link());
+      //wp_redirect($this->get_support_page_link());
+      ?>
+      <script type="text/javascript">          
+       var a = document.createElement("a");
+        a.href = "<?php echo $this->get_support_page_link(); ?>";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();        
+      </script>
+      <?php
       exit;
     }
     /**

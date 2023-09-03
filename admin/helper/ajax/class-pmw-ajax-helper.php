@@ -42,11 +42,16 @@ if(!class_exists('PMW_AjaxHelper')):
           "license_key" => $license_key
         );
         $validate = $this->validate_pixels_license($fields);
+        $store_id = $this->get_store_id();
         if(isset($validate["error"]) && $validate["error"] == true){
           echo wp_send_json( $validate );
           exit;
+        }else if($store_id == ""){
+          $validate = array("error" => true, "message" => __("First save your ", "pixel-manager-for-woocommerce").'<a href="admin.php?page=pixel-manager"><b><u>Pixel Settings</u></b></a>');
+          echo wp_send_json( $validate );
+          exit;
         }else{
-          $store_id = $this->get_store_id();
+          
           $data = array(
             "store_id" => sanitize_text_field($store_id),
             "website" => esc_url_raw(get_site_url()),

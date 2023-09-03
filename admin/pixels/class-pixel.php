@@ -44,7 +44,11 @@ if(!class_exists('PMW_Pixel')):
         $this->options['user_email'] = (isset($current_user->data->user_email))?$current_user->data->user_email:"";
       }*/
       // set user ip
-      $this->options['user_ip'] = $this->get_user_ip();
+      if(!is_array($this->options)){
+        $this->options = array('user_ip' => $this->get_user_ip());
+      }else{
+        $this->options['user_ip'] = $this->get_user_ip();
+      }
       // check if cookie prevention has been activated
       // load the cookie consent management functions
       $cookie_consent = new PMW_CookieConsentManagement();
