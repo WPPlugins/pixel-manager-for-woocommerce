@@ -9,7 +9,7 @@
  */
 
 if(!defined('ABSPATH')){
-	exit; //Exit if accessed directly
+  exit; //Exit if accessed directly
 }
 if(!class_exists('PMW_AjaxHelper')):
   class PMW_AjaxHelper extends PMW_AdminHelper{
@@ -73,7 +73,7 @@ if(!class_exists('PMW_AjaxHelper')):
               if(isset($api_rs->data->status) && $api_rs->data->status == 1){
                 echo wp_send_json( array("error" => false, 'message'=> "Your license key is activated.") );
               }else{
-                $this->update_plan_paid_to_free();
+                //$this->update_plan_paid_to_free();
                 echo wp_send_json( array("error" => false, 'message'=> "Your license key is dseactivated.") );
               }
             }else{
@@ -97,6 +97,7 @@ if(!class_exists('PMW_AjaxHelper')):
         "user" => array(
           "email_id" => isset($_POST["email_id"])?sanitize_email($_POST["email_id"]):""
         ),
+        "generate_lead_from" => isset($_POST["generate_lead_from"])?sanitize_text_field($_POST["generate_lead_from"]):"",
         "google_ads_conversion" => array(
           "id" => isset($_POST["google_ads_conversion_id"])?sanitize_text_field($_POST["google_ads_conversion_id"]):"",
           "label" => isset($_POST["google_ads_conversion_label"])?sanitize_text_field($_POST["google_ads_conversion_label"]):"",
@@ -117,7 +118,7 @@ if(!class_exists('PMW_AjaxHelper')):
           "privecy_policy" => 1
         )
       );
-      $pixels = array("google_analytics_4_pixel","google_analytics_3_pixel","facebook_pixel","pinterest_pixel","snapchat_pixel","bing_pixel","twitter_pixel","tiktok_pixel");
+      $pixels = array("google_analytics_4_pixel","facebook_pixel","pinterest_pixel","snapchat_pixel","bing_pixel","twitter_pixel","tiktok_pixel");
       if(!empty($pixels)){
         foreach($pixels as $val){
           $return[$val] = array(
@@ -156,6 +157,7 @@ if(!class_exists('PMW_AjaxHelper')):
           }
           $this->save_pmw_pixels_option($pixels_option);
           $api_rs = $this->PMW_API->save_product_store($pixels_option, 1);
+          //print_r($api_rs);
           if (!empty($api_rs) && isset($api_rs->error) && $api_rs->error == '' && isset($api_rs->data) ) {
             $this->save_pmw_api_store((array)$api_rs->data);
           }                
@@ -199,7 +201,8 @@ if(!class_exists('PMW_AjaxHelper')):
     public function get_post_pmw_pixels_integration_option_sanitize(){
       return array(           
         "exclude_tax_ordertotal" => isset($_POST["exclude_tax_ordertotal"])?sanitize_text_field($_POST["exclude_tax_ordertotal"]):false,
-        "exclude_shipping_ordertotal" => isset($_POST["exclude_shipping_ordertotal"])?sanitize_text_field($_POST["exclude_shipping_ordertotal"]):false        
+        "exclude_shipping_ordertotal" => isset($_POST["exclude_shipping_ordertotal"])?sanitize_text_field($_POST["exclude_shipping_ordertotal"]):false,
+        "send_product_sku" => isset($_POST["send_product_sku"])?sanitize_text_field($_POST["send_product_sku"]):false
       );
     }
     /**
@@ -255,8 +258,6 @@ if(!class_exists('PMW_AjaxHelper')):
         $return = array("error" => true, "message" => __("Check your email ID.", "pixel-manager-for-woocommerce"));
       }else if(isset($pixels_option["google_analytics_4_pixel"]["pixel_id"]) && $pixels_option["google_analytics_4_pixel"]["pixel_id"] && !$this->is_google_analytics_4_measurement_id($pixels_option["google_analytics_4_pixel"]["pixel_id"])){
         $return = array("error" => true, "message" => __("Check your Google Analytics 4 Measurement ID.", "pixel-manager-for-woocommerce"));
-      }else if(isset($pixels_option["google_analytics_3_pixel"]["pixel_id"]) && $pixels_option["google_analytics_3_pixel"]["pixel_id"] && !$this->is_google_analytics_3_property_id($pixels_option["google_analytics_3_pixel"]["pixel_id"])){
-        $return = array("error" => true, "message" => __("Check your Google Analytics 3 Property ID.", "pixel-manager-for-woocommerce"));
       }else if(isset($pixels_option["google_ads_conversion"]["id"]) && $pixels_option["google_ads_conversion"]["id"] && !$this->is_gads_conversion_id($pixels_option["google_ads_conversion"]["id"])){
         $return = array("error" => true, "message" => __("Check your Google Conversion ID.", "pixel-manager-for-woocommerce"));
       }else if(isset($pixels_option["google_ads_conversion"]["label"]) && $pixels_option["google_ads_conversion"]["label"] && !$this->is_gads_conversion_label($pixels_option["google_ads_conversion"]["label"])){
@@ -300,7 +301,7 @@ if(!class_exists('PMW_AjaxHelper')):
      **/
     public function filter_pixels_option(array $pixels_option){
       $return = array();
-      $pixels = array("google_analytics_4_pixel","google_analytics_3_pixel","facebook_pixel","pinterest_pixel","snapchat_pixel","bing_pixel","twitter_pixel","tiktok_pixel");
+      $pixels = array("google_analytics_4_pixel","facebook_pixel","pinterest_pixel","snapchat_pixel","bing_pixel","twitter_pixel","tiktok_pixel");
       if(!empty($pixels)){
         foreach($pixels as $val){
           if(!isset($pixels_option[$val]["pixel_id"]) || $pixels_option[$val]["pixel_id"] ==""){

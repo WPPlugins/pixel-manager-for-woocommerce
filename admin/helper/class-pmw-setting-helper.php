@@ -61,6 +61,8 @@ if(!class_exists('PMW_SettingHelper')):
                   $this->add_button($value);
                 }else if($value['type'] == "hidden") {
                   $this->add_hidden_fiels($value);
+                }else if($value['type'] == "freevspro_features") {
+                  $this->add_freevspro_features($value);
                 }
               }
             } 
@@ -108,6 +110,80 @@ if(!class_exists('PMW_SettingHelper')):
       </div>
       <?php
     }
+    public function add_freevspro_features(array $args){      
+      $class = $this->get_array_val($args, "class");
+      ?>
+      <div class="pmw_row-title pmw_row-title-absolute ml-2"></div>
+      <div class="plan-list">
+        <span class="pmw_show"><?php esc_attr_e('show comparison >>','pixel-manager-for-woocommerce'); ?></span>
+        <div id="show-all-features" class="pmw_price-table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>
+                  <div class="heading"><?php esc_attr_e('FREE','pixel-manager-for-woocommerce'); ?></div>
+                </th>
+                <th>
+                  <div class="heading"><?php esc_attr_e('PRO','pixel-manager-for-woocommerce'); ?></div>
+                </th>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('All Pixes','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-yes"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('Page Views','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-yes"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('Item Views','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-no"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('Select Item','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-no"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('Item List Views','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-no"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('Add to Cart','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-no"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('View Cart','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-no"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('Remove from Cart','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-no"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('Checkout Steps','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-no"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+              <tr>
+                <td><?php esc_attr_e('Purchases','pixel-manager-for-woocommerce'); ?></td>
+                <td><span class="free plan-yes"></span></td>
+                <td><span class="paid1-plan-yes"></span></td>
+              </tr>
+            </thead>
+          </table>
+        </div>                
+      </div>         
+      <?php      
+    }
     public function add_text_fiels(array $args){
       $name = $this->get_array_val($args, "name");
       if($name != ""){
@@ -118,11 +194,16 @@ if(!class_exists('PMW_SettingHelper')):
         $value = $this->get_array_val($args, "value");
         $note = $this->get_array_val($args, "note");
         $tooltip = $this->get_array_val($args, "tooltip");
+
+        $is_pro_featured = $this->get_array_val($args, "is_pro_featured");
+        $pro_text = $this->get_array_val($args, "is_pro_text");
+        $pro_utm_text = $this->get_array_val($args, "pro_utm_text");
+        $is_pro_only = $this->get_array_val($args, "is_pro_only");
         ?>
-        <label class="pmw_row-title pmw_row-title-absolute ml-2"><?php echo esc_attr($label); ?></label>
+        <label class="pmw_row-title pmw_row-title-absolute ml-2"><?php echo esc_attr($label); ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):""; ?></label>
         <div class="form-input-inline ml-2">
           <div class="pmw_input-col-lg">
-            <input type="text" name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+            <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
             <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
           </div>
           <div class="im_input-col-sm offspace-top-1">

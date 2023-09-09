@@ -14,29 +14,24 @@ if (!defined('ABSPATH')) {
 }
 require_once( 'class-pixel-helper.php');
 if(!class_exists('PMW_Pixel')):
-	class PMW_Pixel extends PMW_PixelHelper{
-		protected $options = array();
-		public function __construct(){
-			$this->req_int();
-			$this->options = $this->get_option();
-      add_action('after_setup_theme', array($this, 'inject_pixels'));
-		}
+  class PMW_Pixel extends PMW_PixelHelper{
+    protected $options = array();
+    public function __construct(){
+      $this->req_int();
+      $this->options = $this->get_option();
+      //add_action('after_setup_theme', array($this, 'inject_pixels'));
+      $this->inject_pixels();
+    }
 
-		public function req_int(){
+    public function req_int(){
       if (!function_exists('is_plugin_active')) {
         include_once(ABSPATH . 'wp-admin/includes/plugin.php');
       }
-			require_once( 'class-cookie-consent-manager.php');
-			require_once( 'class-pixel-manager.php');	
-			require_once( 'facebook/public/class-facebook-pixel-public.php');
-			require_once( 'pinterest/public/class-pinterest-pixel-public.php');
-      require_once( 'snapchat/public/class-snapchat-pixel-public.php');
-      require_once( 'bing/public/class-bing-pixel-public.php');
-      require_once( 'twitter/public/class-twitter-pixel-public.php');
-      require_once( 'tiktok/public/class-tiktok-pixel-public.php');
-		}
+      require_once( 'class-cookie-consent-manager.php');
+      require_once( 'class-pixel-manager.php');
+    }
 
-		public function inject_pixels(){
+    public function inject_pixels(){
       // set current user
       /*$current_user = wp_get_current_user();
       if( isset($current_user->ID) && $current_user->ID != 0 ){
@@ -55,30 +50,10 @@ if(!class_exists('PMW_Pixel')):
       $cookie_consent->set_plugin_prefix(PIXEL_MANAGER_FOR_WOOCOMMERCE_PREFIX);
 
       if ($cookie_consent->is_cookie_prevention_active() == false) {
-        // inject pixels
-        if($this->is_woocommerce_active()){
-          new PMW_PixelManager($this->options);
-        } 
-        if($this->is_pixel_enable("facebook_pixel")){
-          new PMW_FBPixelManager($this->options);
-        }
-        if($this->is_pixel_enable("pinterest_pixel")){
-          new PMW_PinterestPixelManager($this->options);
-        }
-        if($this->is_pixel_enable("snapchat_pixel")){
-          new PMW_SnapchatPixelManager($this->options);
-        } 
-        if($this->is_pixel_enable("bing_pixel")){
-          new PMW_BingPixelManager($this->options);
-        }
-        if($this->is_pixel_enable("twitter_pixel")){
-          new PMW_TwitterPixelManager($this->options);
-        }
-        if($this->is_pixel_enable("tiktok_pixel")){
-          new PMW_TiktokPixelManager($this->options);
-        }   
+        // inject pixels        
+        new PMW_PixelManager($this->options);         
       }
     }
-	}
+  }
 endif;
 new PMW_Pixel();

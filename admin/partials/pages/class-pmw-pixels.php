@@ -54,8 +54,7 @@ if(!class_exists('PMW_Pixels')){
       $google_analytics_4_pixel_id = isset($pixels_option['google_analytics_4_pixel']['pixel_id'])?$pixels_option['google_analytics_4_pixel']['pixel_id']:"";
       $google_analytics_4_pixel_is_enable = isset($pixels_option['google_analytics_4_pixel']['is_enable'])?$pixels_option['google_analytics_4_pixel']['is_enable']:"";
 
-      $google_analytics_3_pixel_id = isset($pixels_option['google_analytics_3_pixel']['pixel_id'])?$pixels_option['google_analytics_3_pixel']['pixel_id']:"";
-      $google_analytics_3_pixel_is_enable = isset($pixels_option['google_analytics_3_pixel']['is_enable'])?$pixels_option['google_analytics_3_pixel']['is_enable']:"";
+      $generate_lead_from = isset($pixels_option['generate_lead_from'])?$pixels_option['generate_lead_from']:"";
 
       $google_ads_conversion_id = isset($pixels_option['google_ads_conversion']['id'])?$pixels_option['google_ads_conversion']['id']:"";
       $google_ads_conversion_label = isset($pixels_option['google_ads_conversion']['label'])?$pixels_option['google_ads_conversion']['label']:"";
@@ -110,6 +109,19 @@ if(!class_exists('PMW_Pixels')){
             ]
           ]
         ],
+        "section_freevspro" => [    
+          [
+            "type" => "section",
+            "label" => __("Comparison between free and pro events tracking ", "pixel-manager-for-woocommerce"),
+            "class" => "freevspro_section_setting",
+          ]
+        ],
+        "section_freevspro_features" => [    
+          [
+            "type" => "freevspro_features",
+            "class" => "freevspro_features_setting",
+          ]
+        ],
         "section_google" => [    
           [
             "type" => "section",
@@ -125,34 +137,10 @@ if(!class_exists('PMW_Pixels')){
             "class" => "google_analytics_sub_section_setting",
           ]
         ],
-        "google_analytics_3_pixel" => [    
-          [
-            "type" => "text_with_switch",
-            "label" => __("GA3- (UA) Property ID", "pixel-manager-for-woocommerce"),
-            "note"  => __("Ex. Property ID: UA-54516992-1", "pixel-manager-for-woocommerce"),
-            "name" => "google_analytics_3_pixel_id",
-            "id" => "google_analytics_3_pixel_id",
-            "value" => $google_analytics_3_pixel_id,
-            "placeholder" => __("Property Tracking ID", "pixel-manager-for-woocommerce"),
-            "class" => "google_analytics_3_pixel_id"
-          ],[
-            "type" => "switch_with_text",
-            "name" => "google_analytics_3_pixel_is_enable",
-            "id" => "google_analytics_3_pixel_is_enable",
-            "value" => $google_analytics_3_pixel_is_enable,
-            "class" => "google_analytics_3_pixel_is_enable",
-            "tooltip" =>[
-              "title" => __("How do I create a Google Analytics 3 Property Id?", "pixel-manager-for-woocommerce"),
-              "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
-              "link" => "https://support.google.com/analytics/answer/10269537"
-            ]
-          ]
-        ],
         "google_analytics_4_pixel" => [    
           [
             "type" => "text_with_switch",
             "is_pro_featured" => true,
-            "is_pro_only" => true,
             "is_pro_text" => "Upgrade to Pro",
             "pro_utm_text"=> "PRO+Enable+Google+Analytics4+Pixel+Settings",
             "label" => __("GA4- Measurement ID", "pixel-manager-for-woocommerce"),            
@@ -164,7 +152,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "google_analytics_4_pixel_id"
           ],[
             "type" => "switch_with_text",
-            "is_pro_only" => true,
             "name" => "google_analytics_4_pixel_is_enable",
             "id" => "google_analytics_4_pixel_is_enable",
             "value" => $google_analytics_4_pixel_is_enable,
@@ -173,6 +160,24 @@ if(!class_exists('PMW_Pixels')){
               "title" => __("How do I create a Google Analytics 4 Measurement ID?", "pixel-manager-for-woocommerce"),
               "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
               "link" => "https://support.google.com/analytics/answer/9539598?hl=en"
+            ]
+          ]
+        ],
+        "generate_lead_from" => [    
+          [
+            "type" => "text",
+            "label" => __("Form Submission Tracking", "pixel-manager-for-woocommerce"),
+            "note"  => __("Enter Form IDs or Class - Ex. .user,#registration,.contact_form", "pixel-manager-for-woocommerce"),
+            "name" => "generate_lead_from",
+            "id" => "generate_lead_from",
+            "value" => $generate_lead_from,
+            "is_pro_featured" => true,
+            "is_pro_text" => "Upgrade to Pro",
+            "pro_utm_text"=> "PRO+Enable+Form+Submission+Tracking+Pixel+Settings",
+            "placeholder" => __(".user,#registration,.contact_form", "pixel-manager-for-woocommerce"),
+            "class" => "generate_lead_from",
+            "tooltip" =>[
+              "title" => __("Specify the form elements you want to track by entering their IDs or classes. You can track multiple forms by separating their selectors with commas. Ex. .user,#registration,.contact_form", "pixel-manager-for-woocommerce")
             ]
           ]
         ],
@@ -190,8 +195,7 @@ if(!class_exists('PMW_Pixels')){
             "text_fields" =>[
               [
                 "is_pro_featured" => true,
-                "is_pro_only" => true,
-                "is_pro_text" => "Upgrade to Pro",
+                "is_pro_text" => "PRO",
                 "pro_utm_text"=> "PRO+Enable+Google+Ads+Conversion+Pixel+Settings",
                 "label" => __("Google Ads Conversion ID", "pixel-manager-for-woocommerce"),           
                 "note"  => __("Ex. Conversion ID: 11074736289", "pixel-manager-for-woocommerce"),
@@ -202,7 +206,6 @@ if(!class_exists('PMW_Pixels')){
                 "class" => "google_ads_conversion_id"
               ],
               [ 
-                "is_pro_only" => true, 
                 "label" => __("Conversion Label", "pixel-manager-for-woocommerce"),          
                 "note"  => __("Ex. Conversion Label: C3znCNLp84gYEKGh7KAp", "pixel-manager-for-woocommerce"),
                 "name" => "google_ads_conversion_label",
@@ -218,7 +221,6 @@ if(!class_exists('PMW_Pixels')){
           [
             "type" => "checkbox",
             "is_pro_featured" => true,
-            "is_pro_only" => true,
             "is_pro_text" => "PRO",
             "pro_utm_text"=> "PRO+Enable+Google+Ads+Conversion+Pixel+Settings",
             "label" => __("Enable Google Ads Conversion tracking", "pixel-manager-for-woocommerce"),
@@ -237,7 +239,6 @@ if(!class_exists('PMW_Pixels')){
           [
             "type" => "checkbox",
             "is_pro_featured" => true,
-            "is_pro_only" => true,
             "is_pro_text" => "PRO",
             "pro_utm_text"=> "PRO+Enable+Google+Ads+Enhanced+Conversion+Pixel+Settings",
             "label" => __("Enable Google Ads Enhanced Conversions tracking", "pixel-manager-for-woocommerce"),
@@ -254,7 +255,6 @@ if(!class_exists('PMW_Pixels')){
           [
             "type" => "checkbox",
             "is_pro_featured" => true,
-            "is_pro_only" => true,
             "is_pro_text" => "PRO",
             "pro_utm_text"=> "PRO+Enable+Google+Ads+Dynamic+Remarketing+Pixel+Settings",
             "label" => __("Enable Google Ads dynamic remarketing tracking", "pixel-manager-for-woocommerce"),
@@ -286,7 +286,7 @@ if(!class_exists('PMW_Pixels')){
           [
             "type" => "text_with_switch",
             "is_pro_featured" => true,
-            "is_pro_text" => "PRO - unlock all pixels",
+            "is_pro_text" => "Upgrade to Pro",
             "pro_utm_text"=> "PRO+Facebook+Pixel+Settings",
             "label" => __("Facebook pixel ID", "pixel-manager-for-woocommerce"),
             //"label_img" => "facebook_pixel.png",
@@ -313,7 +313,6 @@ if(!class_exists('PMW_Pixels')){
           [
             "type" => "textarea_with_switch",
             "is_pro_featured" => true,
-            "is_pro_only" => true,
             "is_pro_text" => "Upgrade to Pro",
             "pro_utm_text"=> "PRO+Enable+Facebook+Conversion+API+Settings",
             "label" => __("Meta (Facebook) Conversion API token", "pixel-manager-for-woocommerce"),
@@ -326,7 +325,6 @@ if(!class_exists('PMW_Pixels')){
             "class" => "fb_conversion_api_token"
           ],[
             "type" => "switch_with_text",
-            "is_pro_only" => true,
             "name" => "fb_conversion_api_is_enable",
             "id" => "fb_conversion_api_is_enable",
             "value" => $fb_conversion_api_is_enable,
@@ -350,7 +348,7 @@ if(!class_exists('PMW_Pixels')){
           [
             "type" => "text_with_switch",
             "is_pro_featured" => true,
-            "is_pro_text" => "PRO - unlock all pixels",
+            "is_pro_text" => "Upgrade to Pro",
             "pro_utm_text"=> "PRO+Tiktok+Pixel+Settings",
             "label" => __("Tiktok pixel ID", "pixel-manager-for-woocommerce"),
             "label_img" => "tiktok_pixel.png",
@@ -377,7 +375,7 @@ if(!class_exists('PMW_Pixels')){
           [
             "type" => "text_with_switch",
             "is_pro_featured" => true,
-            "is_pro_text" => "PRO - unlock all pixels",
+            "is_pro_text" => "Upgrade to Pro",
             "pro_utm_text"=> "PRO+Bing+Ads+Pixel+Settings",
             "label" => __("Bing Ads pixel ID", "pixel-manager-for-woocommerce"),
             "label_img" => "bing_pixel.png",
@@ -405,6 +403,9 @@ if(!class_exists('PMW_Pixels')){
             "type" => "text_with_switch",
             "label" => __("Pinterest Pixel ID", "pixel-manager-for-woocommerce"),
             "label_img" => "pinterest_pixel.png",
+            "is_pro_featured" => true,
+            "is_pro_text" => "Upgrade to Pro",
+            "pro_utm_text"=> "PRO+Pinterest+Ads+Pixel+Settings",
             "note"  => __("Ex. Pinterest pixel ID: 2613257208392", "pixel-manager-for-woocommerce"),
             "name" => "pinterest_pixel_id",
             "id" => "pinterest_pixel_id",
@@ -429,6 +430,9 @@ if(!class_exists('PMW_Pixels')){
             "type" => "text_with_switch",
             "label" => __("Snapchat Pixel ID", "pixel-manager-for-woocommerce"),
             "label_img" => "snapchat_pixel.png",
+            "is_pro_featured" => true,
+            "is_pro_text" => "Upgrade to Pro",
+            "pro_utm_text"=> "PRO+Snapchat+Ads+Pixel+Settings",
             "note"  => __("Ex. Snapchat pixel ID: 12e1ec0a-91aa-4267-b1a3-182c355710e7", "pixel-manager-for-woocommerce"),
             "name" => "snapchat_pixel_id",
             "id" => "snapchat_pixel_id",
@@ -453,6 +457,9 @@ if(!class_exists('PMW_Pixels')){
             "type" => "text_with_switch",
             "label" => __("Twitter pixel ID", "pixel-manager-for-woocommerce"),
             "label_img" => "twitter_pixel.png",
+            "is_pro_featured" => true,
+            "is_pro_text" => "Upgrade to Pro",
+            "pro_utm_text"=> "PRO+Twitter+Ads+Pixel+Settings",
             "note"  => __("Ex. Twitter pixel ID: o9e1c", "pixel-manager-for-woocommerce"),
             "name" => "twitter_pixel_id",
             "id" => "twitter_pixel_id",
@@ -499,6 +506,10 @@ if(!class_exists('PMW_Pixels')){
           ]
         ]
       ];
+      if($this->is_pro_version){
+        unset($fields["section_freevspro"]);
+        unset($fields["section_freevspro_features"]);
+      }
       $form = array("name" => "pmw-pixels", "id" => "pmw-pixels", "method" => "post", "class" => "pmw-pixels-from");
       $this->add_form_fields($fields, $form);
       /**
@@ -506,12 +517,26 @@ if(!class_exists('PMW_Pixels')){
        **/
       $exclude_tax_ordertotal = isset($pixels_option['integration']['exclude_tax_ordertotal'])?$pixels_option['integration']['exclude_tax_ordertotal']:"";
       $exclude_shipping_ordertotal = isset($pixels_option['integration']['exclude_shipping_ordertotal'])?$pixels_option['integration']['exclude_shipping_ordertotal']:"";
+      $send_product_sku = isset($pixels_option['integration']['send_product_sku'])?$pixels_option['integration']['send_product_sku']:"";
       $fields = [
         "section_pixels" => [    
           [
             "type" => "section",
             "label" => __("Advanced Options", "pixel-manager-for-woocommerce"),
             "class" => "pixel_section_setting",
+          ]
+        ],
+        "send_product_sku" => [    
+          [
+            "type" => "switch",
+            "label" => __("Send Product SKU instead of ID", "pixel-manager-for-woocommerce"),
+            "name" => "send_product_sku",
+            "id" => "send_product_sku",
+            "value" => $send_product_sku,
+            "class" => "send_product_sku",
+            "tooltip" =>[
+              "title" => __("Activate this feature to send product SKU information for remarketing and eCommerce tracking.", "pixel-manager-for-woocommerce")
+            ]
           ]
         ],
         "exclude_tax_ordertotal" => [    
@@ -523,7 +548,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $exclude_tax_ordertotal,
             "class" => "exclude_tax_ordertotal",
             "tooltip" =>[
-              "title" => __("Enable this to exclude tax from the order total variable.", "pixel-manager-for-woocommerce")
+              "title" => __("Activate this feature to exclude tax from the order total variable.", "pixel-manager-for-woocommerce")
             ]
           ]
         ],
@@ -536,7 +561,7 @@ if(!class_exists('PMW_Pixels')){
             "value" => $exclude_shipping_ordertotal,
             "class" => "exclude_shipping_ordertotal",
             "tooltip" =>[
-              "title" => __("Enable this to exclude shipping from the order total variable.", "pixel-manager-for-woocommerce")
+              "title" => __("Activate this feature to exclude shipping from the order total variable.", "pixel-manager-for-woocommerce")
             ]
           ]
         ],
@@ -557,34 +582,10 @@ if(!class_exists('PMW_Pixels')){
         ]
       ];
       $form = array("name" => "pmw-pixels-advance-setting", "id" => "pmw-pixels-integration", "method" => "post", "class" => "pmw-pixels-from");
-      $this->add_form_fields($fields, $form); 
+      $this->add_form_fields($fields, $form);
+      echo $this->get_sidebar_html($this->is_pro_version, $this->plan_name);
       ?>
-      <div class="pmw_right_sidebar <?php echo (!$this->is_pro_version)?"pmw_right_sidebar-bg":""; ?>" id="pmw_right_sidebar">
-        <div>
-          <div class="pmw-sec-1 pmw-pro-plan-sell-box">
-            <ul>
-              <?php
-              if($this->is_pro_version){
-                ?>
-                <li><?php esc_attr_e("You're current paln ",'pixel-manager-for-woocommerce'); ?><a class="pmw-pro-bg" href="<?php echo esc_url_raw("admin.php?page=pixel-manager-account"); ?>"><?php echo esc_attr($this->plan_name); ?></a></li>
-                <?php
-              }else{ ?>
-                <li><?php esc_attr_e("You're using the FREE plan, no license is needed if use only two pixels. Enjoy! :)","pixel-manager-for-woocommerce"); ?></li>
-                <li><strong><?php esc_attr_e('To unlock more eCommerce pixels tracking using Google Tag Manager','pixel-manager-for-woocommerce'); ?></strong>
-                  <a class="pmw-plan_link-btn" href="<?php echo esc_url_raw($this->get_price_plan_link());?>" target="_blank"><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></a>
-                  <a class="pmw-trywithfree" href="<?php echo esc_url_raw($this->get_pmw_website_link().'checkout/?product=pixel-tag-manager-for-woocommerce&plan=172');?>" target="_blank"><?php esc_attr_e('Start with 1 Month FREE','pixel-manager-for-woocommerce'); ?></a>
-                </li>
-              <?php } ?>
-            </ul>
-          </div>
-          <div class="pmw-sec-2">
-            <ul>
-              <li><a target="_blank" href="https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf" class="pmw_link-list-link"><?php echo esc_attr__('Installation Manual', 'pixel-manager-for-woocommerce'); ?></a></li>
-              <li><?php echo esc_attr__('( Help?, mail to support@growcommerce.io )', 'pixel-manager-for-woocommerce'); ?></li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      
       <div id="pmw_privacy_popup" class="modal fade">
         <div class="modal-dialog modal-dialog-centered">
           <!-- Modal content -->
@@ -682,6 +683,15 @@ if(!class_exists('PMW_Pixels')){
                   scrollTop: jQuery(hash).offset().top-200
               }, 1000);
             }
+            jQuery(".pmw_show").on("click", function () {
+              jQuery("#show-all-features").toggleClass("active");
+              if(jQuery("#show-all-features").hasClass('active')){
+                jQuery(".pmw_show").html("<< hide comparison");
+              }else{
+                jQuery(".pmw_show").html("show comparison >>");
+              }
+            });
+
             jQuery(".pmw_side_menu_list li").on("click", function () {
               var id = jQuery(this).attr("data-id");
               jQuery(".pmw_side_menu_list li").removeClass("active");

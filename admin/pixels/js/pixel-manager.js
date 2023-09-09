@@ -1,368 +1,75 @@
 window.dataLayer = window.dataLayer || [];
 class PMW_PixelManagerJS {
-  constructor(options = {}, is_Bindings = true){    
+  constructor(options = {}, is_Bindings = true, is_woocomerce = true){    
     this.options = {
       esc_tracking: true
     };
     if(options){
       Object.assign(this.options, options);
     }
-    this.PixelManagerDataLayer = PixelManagerDataLayer[0]["data"];
-    this.PMWEventID = this.PixelManagerDataLayer.event_id;
-    this.PixelManagerOptions = PixelManagerOptions;
-    if(is_Bindings == true){
-      //console.log(this.options);
-      this.addEventBindings();
-      //GA4
-      if(this.isGA3ORGA4Enable()){
-        this.ListProductSelectItemEventBindings();
-        this.ListProductaddToCartEventBindings(); 
-        this.singleProductaddToCartEventBindings();
-        this.RemoveToCartClickEventBindings();
-        this.CheckoutEventBindings();
-      }
+    if(is_woocomerce){
+      this.PixelManagerDataLayer = PixelManagerDataLayer[0]["data"];
+      this.PMWEventID = PixelManagerEventOptions.time;
+      this.PixelManagerOptions = PixelManagerOptions;
+      this.TrackFormSubmissionsBindings();    
+
+      this.LineItemReq = {    
+        item_id       : 'item_id',
+        item_name     : 'item_name',
+        item_category : 'item_category',
+        index         : 'index',
+        item_brand    : 'item_brand',
+        item_variant  : 'item_variant',
+        price         : 'price',
+        //currency      : "currency",
+        //quantity      : 'quantity',
+        item_list_name: 'item_list_name'
+      };
+      this.is_begin_checkout_fired = false;
+      this.is_shipping_fired = false;
+    }else{
+      this.PixelManagerOptions = PixelManagerOptions;
+      this.TrackFormSubmissionsBindings();
     }
-    this.LineItemReq = {    
-      item_id       : 'id',
-      item_name     : 'name',
-      item_category : 'category',
-      index         : 'listposition',
-      //item_brand:'brand',
-      item_variant  : 'variant',
-      price         : 'price',
-      currency      : "currency",
-      quantity      : 'quantity',
-      item_list_name: 'listname'
-    };
-    this.is_begin_checkout_fired = false;
-    this.is_shipping_fired = false;
     /*var variations = jQuery('.variations_form').data( 'product_variations' );
     var variation = this.get_item_form_items_by_key_val(variations, 'variation_id', 132);*/
   }
-  addEventBindings(){
-    var add_to_cart_btn = document.querySelectorAll(".add_to_cart_button:not(.product_type_variable), .ajax_add_to_cart, .single_add_to_cart_button");    
-    if(add_to_cart_btn.length > 0){
-      for (let i = 0; i < add_to_cart_btn.length; i++) {
-        add_to_cart_btn[i].addEventListener("click", () => Datahelper.AddToCartClick(event));
-      }
-    }
-    //Remove Cart
-    jQuery(document).on("click",".remove", function(event){
-      Datahelper.RemoveToCartClick(event);
-    });   
-  }
-  //GA4
-  RemoveToCartClickEventBindings(){
-    var elements  = document.querySelectorAll("a[href*=\"?remove_item\"]");
-    if(elements.length > 0){
-      for (var i = 0; i < elements.length; i++) {
-        if(elements[i]){
-          elements[i].addEventListener("click", () => this.RemoveToCartClick());
-        }
-      }
-    }
-  }
-  singleProductaddToCartEventBindings(){
-    var single_btn = document.querySelectorAll("button[class*='btn-buy-shop'],button[class*='single_add_to_cart_button'], button[class*='add_to_cart']");
-    if(single_btn.length > 0){
-      single_btn[0].addEventListener("click", () => this.AddToCartClick(event));
-    }    
-  }
-  ListProductaddToCartEventBindings(){
-    var elements = document.querySelectorAll("a[href*=add-to-cart]");
-    if(elements.length > 0){
-      for (var i = 0; i < elements.length; i++) {
-        if(elements[i]){
-          elements[i].addEventListener("click", () => this.ListAddToCartClick());
-        }
-      }
-    }    
-  }
-  ListProductSelectItemEventBindings(){
-    var elements = document.querySelectorAll("a:not([href*=add-to-cart],.product_type_variable, .product_type_grouped");
-    if(elements.length > 0){
-      for (var i = 0; i < elements.length; i++) {
-        if(elements[i]){
-          elements[i].addEventListener("click", () => this.ListSelectItemClick());
-        }
-      }
-    }    
-  }
-  CheckoutEventBindings(){
-    var this_var = this;
-    jQuery( document ).on("click", "#place_order", function(event){
-      this_var.AddPaymentInfo();
-    }); 
-    document.addEventListener( 'change', function( e ) {
-      let event_target_element = e.target;
-      if(!event_target_element){
-        return true;
-      }
-      if(!event_target_element.closest( 'input[name^=shipping_method]' )){
-        return true;
-      }
-      this_var.AddShippingInfo();
-    });
-  }
-  ListSelectItemClick(){
-    var this_var =  event.currentTarget;
-    var href = this_var.getAttribute( 'href' );
-    //console.log(href);
-    if(this.PixelManagerDataLayer.hasOwnProperty('product_list')){
-      var Item = this.GetProductFromProductListByURL(this.PixelManagerDataLayer.product_list, 'productlink', href);
-      var Items = this.GetLineItem(Item, this.LineItemReq);
-      var PMWEvent = {
-        event: "select_item",
-        ecommerce: {
-          items: [Items]
-        }
-      };
-      dataLayer.push(PMWEvent);
-    }
-  }
-  AddToCartClick(event){
-    if(this.PixelManagerDataLayer.PageType == "ProductDetailView"){
-      var ProductType = this.PixelManagerDataLayer.PoductType;
-      var Items = [], ProductId = "";
-      var Quantity = Number(jQuery('.input-text.qty').val());
-      if (!Quantity && Quantity !== 0) Quantity = 1;
-      if(ProductType == "simple"){
-        ProductId = event.target.getAttribute('value');  
-      }else if(ProductType == "variable"){
-        /*var variations = jQuery('.variations_form').data( 'product_variations' );*/
-        var VariationObj = document.getElementsByName("variation_id");
-        if (VariationObj.length > 0) {
-          ProductId = VariationObj[0].value;
-        }        
-      }
-      var Product = this.PixelManagerDataLayer.product_single;
-      if(Product.hasOwnProperty(ProductId)){
-        Product = Product[ProductId];
-      }
-      Product["quantity"] = Quantity;
-      Items = this.GetLineItem(Product, this.LineItemReq);
-      var PMWEvent = {
-        event: "add_to_cart",
-        ecommerce: {
-          items: [Items]
-        }
-      };
-      dataLayer.push(PMWEvent);
-      //Facebook Conversio API
-      if(this.isFacebookConversionAPIEnable()){
-        var data = {
-          action: "pmw_call_facebook_converstion_api",
-          fb_event:"AddToCart",
-          event_id:this.PMWEventID+ProductId,
-          prodct_data:[{id:Product.id,quantity:Product.quantity, price:Product.price}],
-          custom_data :{
-            value: Product.price,
-            //currency: this.PixelManagerDataLayer.currency,
-            content_ids: [ProductId],
-            content_type: "product"
+  TrackFormSubmissionsBindings(){
+    if(this.PixelManagerOptions.hasOwnProperty('generate_lead_from') && this.PixelManagerOptions.generate_lead_from != ""){
+      let generate_lead_from = this.PixelManagerOptions.generate_lead_from;
+      generate_lead_from = generate_lead_from.replace(/,([^ ])/g, ', $1');     
+      //var selector_elements = generate_lead_from.split(', ').map(selector => selector.trim());      
+      var elements  = document.querySelectorAll(generate_lead_from);
+      if(elements.length > 0){ 
+        for (var i = 0; i < elements.length; i++) {
+          if(elements[i]){
+            elements[i].addEventListener("submit", () => this.TrackFormSubmissions(event));
           }
-        };
-        jQuery.ajax({
-          type: "POST",
-          dataType: "json",
-          url:  pmw_f_ajax_url,
-          data: data,
-          beforeSend: function () {        
-          },
-          success: function (response) {
-            //console.log(response);
-          }
-        });
+        }
       }
-      //End Facebook Conversio API
     }
   }
-  ListAddToCartClick(){
+  TrackFormSubmissions(event){
+    event.preventDefault();
     var this_var =  event.currentTarget;
-    var href = this_var.getAttribute( 'href' );
-    var product_id = this.getParameterByName("add-to-cart",href);
-    var Item = this.GetProductFromProductList(product_id);
-    var Items = this.GetLineItem(Item, this.LineItemReq);
+    var form_name = this_var.getAttribute('aria-label') || this_var.getAttribute('name') || this_var.getAttribute('id');
+    var form_id = this_var.getAttribute('id');
+    var action_url = this_var.getAttribute('action');
+    var page_url = window.location.href;
+    var page_title = document.title;
     var PMWEvent = {
-      event: "add_to_cart",
-      ecommerce: {
-        items: [Items]
-      }
-    };
-    dataLayer.push(PMWEvent);
-    //Facebook Conversio API
-    if(this.isFacebookConversionAPIEnable()){
-      var data = {
-        action: "pmw_call_facebook_converstion_api",
-        fb_event:"AddToCart",
-        event_id:this.PMWEventID+product_id,
-        prodct_data:[{id:product_id,quantity:Item.quantity, price:Item.price}],
-        custom_data :{
-          value: Item.price,
-          //currency: this.PixelManagerDataLayer.currency,
-          content_ids: [product_id],
-          content_type: "product"
-        }
-      };
-      jQuery.ajax({
-        type: "POST",
-        dataType: "json",
-        url:  pmw_f_ajax_url,
-        data: data,
-        beforeSend: function () {        
-        },
-        success: function (response) {
-          //console.log(response);
-        }
-      });
-    }
-    //End Facebook Conversio API
-  }
-  RemoveToCartClick(){
-    var anchor = event.target.closest("a");
-    if (anchor){
-      var href = anchor.getAttribute('href');
-      if(href.includes('remove_item')){  
-        var product_id = event.target.getAttribute('data-product_id');             
-        var Item = this.GetProductFromCartProductList(product_id);
-        var Items = this.GetLineItem(Item, this.LineItemReq);
-        var PMWEvent = {
-          event: "remove_from_cart",
-          ecommerce: {
-            currency: this.PixelManagerDataLayer.currency,
-            value: parseFloat(Items.price*Items.quantity).toFixed(2),
-            items: [Items]
-          }
-        };
-        dataLayer.push(PMWEvent);        
-      }
-    }
-  }
-  ViewCart(){
-    if(this.PixelManagerDataLayer.hasOwnProperty('checkout') && this.PixelManagerDataLayer.checkout.hasOwnProperty('cart_product_list')){
-      var Items = this.GetLineItems(this.PixelManagerDataLayer.checkout.cart_product_list, this.LineItemReq);
-      var PMWEvent = {
-        event: "view_cart",
-        ecommerce: {
-          currency: this.PixelManagerDataLayer.currency,
-          value: this.PixelManagerDataLayer.checkout.cart_total,
-          items: Items
-        }
+        event: "form_submit",
+        page_title : page_title,
+        form_id: (form_id)?form_id:"",
+        form_name: (form_name)?form_name:"",
+        action_url: (action_url)?action_url:"",
+        page_url: page_url
       };
       dataLayer.push(PMWEvent);
-    }
-  }
-  BeginCheckout(){
-    if(this.is_begin_checkout_fired == false && this.PixelManagerDataLayer.hasOwnProperty('checkout') && this.PixelManagerDataLayer.checkout.hasOwnProperty('cart_product_list')){
-      var Items = this.GetLineItems(this.PixelManagerDataLayer.checkout.cart_product_list, this.LineItemReq);
-      var PMWEvent = {
-        event: "begin_checkout",
-        ecommerce: {
-          currency: this.PixelManagerDataLayer.currency,
-          value: this.PixelManagerDataLayer.checkout.cart_total,
-          items: Items
-        }
-      };
-      dataLayer.push(PMWEvent);
-      this.is_begin_checkout_fired = true;
-    }
-  }
-  BeginCheckoutFB(){
-    if( this.PixelManagerDataLayer.hasOwnProperty('checkout') && this.PixelManagerDataLayer.checkout.hasOwnProperty('cart_product_list')){
-     // var Items = this.GetLineItems(this.PixelManagerDataLayer.checkout.cart_product_list, this.LineItemReq);
-      var fb_contents = [];
-      var fb_content_ids = [], num_items = 0;
-      var Items = this.PixelManagerDataLayer.checkout.cart_product_list;
-      for(var i_key in Items){
-        //console.log(Items[i_key]);
-        num_items+=parseInt(Items[i_key].quantity);
-        fb_content_ids.push(Items[i_key].id);
-        fb_contents.push({"id":Items[i_key].id, "quantity":Items[i_key].quantity, "item_price":Items[i_key].price});
-      }
-      //Facebook Conversio API
-      if(this.isFacebookConversionAPIEnable()){
-        var data = {
-          action: "pmw_call_facebook_converstion_api",
-          fb_event:"InitiateCheckout",
-          event_id:this.PMWEventID,
-          prodct_data:fb_contents,
-          custom_data :{
-            value: this.PixelManagerDataLayer.checkout.cart_total,
-            //currency: this.PixelManagerDataLayer.currency,
-            content_ids: fb_content_ids,
-            content_type: "product_group"
-          }
-        };
-        jQuery.ajax({
-          type: "POST",
-          dataType: "json",
-          url:  pmw_f_ajax_url,
-          data: data,
-          beforeSend: function () {        
-          },
-          success: function (response) {
-            //console.log(response);
-          }
-        });
-      }
-      //End Facebook Conversio API
-    }
-  }
-  AddShippingInfo(){
-    if(this.is_shipping_fired == false && this.PixelManagerDataLayer.hasOwnProperty('checkout') && this.PixelManagerDataLayer.checkout.hasOwnProperty('cart_product_list')){
-      let shipping_tier = '(shipping not found)';
-      let shipping_el = document.querySelector( 'input[name^=shipping_method]:checked' );
-      if ( !shipping_el ) {
-        shipping_el = document.querySelector( 'input[name^=shipping_method]' ); // select the first input element
-      }
-      if ( shipping_el ) {
-        shipping_tier = shipping_el.value;
-      }
-      var Items = this.GetLineItems(this.PixelManagerDataLayer.checkout.cart_product_list, this.LineItemReq);
-      var PMWEvent = {
-        event: "add_shipping_info",
-        ecommerce: {
-          currency: this.PixelManagerDataLayer.currency,
-          value: this.PixelManagerDataLayer.checkout.cart_total,
-          'shipping_tier': shipping_tier,
-          items: Items
-        }
-      };
-      dataLayer.push(PMWEvent);
-      this.is_shipping_fired = true;
-    }
-  }
-  AddPaymentInfo(){
-    this.BeginCheckout();
-    this.AddShippingInfo();
-    if(this.PixelManagerDataLayer.hasOwnProperty('checkout') && this.PixelManagerDataLayer.checkout.hasOwnProperty('cart_product_list')){
-      var Items = this.GetLineItems(this.PixelManagerDataLayer.checkout.cart_product_list, this.LineItemReq);
-      let payment_type = '(payment type not found)';
-      let payment_el = document.querySelector( '.payment_methods input:checked' );
-      if ( !payment_el ) {
-        payment_el = document.querySelector( 'input[name^=payment_method]' ); // select the first input element
-      }
-      if ( payment_el ) {
-        payment_type = payment_el.value;
-      }
-      var PMWEvent = {
-        event: "add_payment_info",
-        ecommerce: {
-          currency: this.PixelManagerDataLayer.currency,
-          value: this.PixelManagerDataLayer.checkout.cart_total,
-          payment_type: payment_type,
-          items: Items
-        }
-      };
-      dataLayer.push(PMWEvent);
-    }
   }
   Purchase(){
     if(this.PixelManagerDataLayer.hasOwnProperty('checkout') && this.PixelManagerDataLayer.checkout.hasOwnProperty('cart_product_list')){
-      /*if(this.PixelManagerDataLayer.checkout.hasOwnProperty('enhance_Conversion_user_data')){
-        var user_data = this.PixelManagerDataLayer.checkout.enhance_Conversion_user_data;
-
-      }*/
+      this.LineItemReq["quantity"]="quantity";
       var Items = this.GetLineItems(this.PixelManagerDataLayer.checkout.cart_product_list, this.LineItemReq);
       var PMWEvent = {
         event: "purchase",
@@ -410,113 +117,15 @@ class PMW_PixelManagerJS {
           dataType: "json",
           url:  pmw_f_ajax_url,
           data: data,
-          beforeSend: function () {        
-          },
           success: function (response) {
-            //console.log(response);
           }
         });
       }
       //End Facebook Conversio API
     }
   }
-  ManageEcommerceEvents(PixelManagerDataLayer){
-    //view_item_list
-    if(PixelManagerDataLayer.hasOwnProperty('product_list')){
-      this.ViewItemList(PixelManagerDataLayer.product_list);
-    }
-    //view_item
-    if(PixelManagerDataLayer.hasOwnProperty('product_single')){
-      this.ViewItem(PixelManagerDataLayer.product_single);
-    }
-  }
-  ViewItemList(product_list){
-    var Items = this.GetLineItems(product_list, this.LineItemReq);
-    var temp_item = [];
-    if(Object.keys(Items).length > 0){
-      Object.keys(Items).forEach(function(KeyVal, index){
-        temp_item.push(Items[index]);
-        if((index+1) % 6 == 0 || (index+1) >= Object.keys(Items).length){
-          var PMWEvent = {
-            event: "view_item_list",
-            ecommerce: {
-              items: temp_item
-            }
-          };
-          temp_item = [];
-          dataLayer.push(PMWEvent);
-        }
-      });
-    }
-  }
-  ViewItem(product_single){
-    var ProductType = this.PixelManagerDataLayer.PoductType;
-    var ProductId = "";
-    //console.log(product_single[Object.keys(product_single)[0]]);
-    if(ProductType == "variable"){      
-      var VariationObj = document.getElementsByName("variation_id");
-      if (VariationObj.length > 0 && VariationObj[0].value > 0) {        
-        var ProductId = VariationObj[0].value;        
-      }          
-    }
-    if(ProductId != "" && product_single.hasOwnProperty(ProductId)){
-      product_single = product_single[ProductId];
-    }else{
-      product_single = product_single[Object.keys(product_single)[0]];
-    }
-    var Items = this.GetLineItem(product_single, this.LineItemReq);
-    var PMWEvent = {
-      event: "view_item",
-      ecommerce: {
-        items: [Items]
-      }
-    };
-    dataLayer.push(PMWEvent);
-  }
-  ViewItemFB(product_single){    
-    //Facebook Conversio API
-    if(this.isFacebookConversionAPIEnable() && this.PixelManagerDataLayer.PageType == "ProductDetailView"){
-      var ProductType = this.PixelManagerDataLayer.PoductType;
-      var ProductId = "";
-      if(ProductType == "variable"){      
-        var VariationObj = document.getElementsByName("variation_id");
-        if (VariationObj.length > 0 && VariationObj[0].value > 0) {        
-          var ProductId = VariationObj[0].value;        
-        }          
-      }
-      if(ProductId != "" && product_single.hasOwnProperty(ProductId)){
-        product_single = product_single[ProductId];
-      }else{
-        product_single = product_single[Object.keys(product_single)[0]];;
-      }
-      var data = {
-        action: "pmw_call_facebook_converstion_api",
-        fb_event:"ViewContent",
-        event_id:this.PMWEventID,
-        prodct_data:[{id:product_single.id,quantity:product_single.quantity, price:product_single.price}],
-        custom_data :{
-          value: product_single.price,
-          //currency: this.PixelManagerDataLayer.currency,
-          content_ids: [product_single.id],
-          content_type: "product"
-        }
-      };
-      jQuery.ajax({
-        type: "POST",
-        dataType: "json",
-        url:  pmw_f_ajax_url,
-        data: data,
-        beforeSend: function () {        
-        },
-        success: function (response) {
-         // console.log(response);
-        }
-      });
-    }
-    //End Facebook Conversio API
-  }
   IsEmpty(List){
-    if(typeof List !== undefined && Object.keys(List).length > 0 ){
+    if(List != undefined && Object.keys(List).length > 0 ){
       return false;
     }
     return true;
@@ -668,10 +277,8 @@ class PMW_PixelManagerJS {
       return false;
     }
   }
-  isGA3ORGA4Enable(){
-    if(this.PixelManagerOptions.hasOwnProperty("google_analytics_3_pixel") && this.PixelManagerOptions.google_analytics_3_pixel.is_enable ){
-      return true;
-    }else if(this.PixelManagerOptions.hasOwnProperty("google_analytics_4_pixel") && this.PixelManagerOptions.google_analytics_4_pixel.is_enable ){
+  isGA4Enable(){
+    if(this.PixelManagerOptions.hasOwnProperty("google_analytics_4_pixel") && this.PixelManagerOptions.google_analytics_4_pixel.is_enable ){
       return true;
     }else{
       return false;

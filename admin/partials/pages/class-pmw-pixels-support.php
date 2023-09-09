@@ -11,10 +11,10 @@
  */
 
 if(!defined('ABSPATH')){
-	exit; // Exit if accessed directly
+  exit; // Exit if accessed directly
 }
 if(!class_exists('PMW_PixelsSupport')){
-	class PMW_PixelsSupport extends PMW_AdminHelper{
+  class PMW_PixelsSupport extends PMW_AdminHelper{
     public function __construct( ) {
       $this->req_int();
       $this->load_html();
@@ -23,7 +23,6 @@ if(!class_exists('PMW_PixelsSupport')){
     }
     protected function load_html(){
       $this->page_html();
-      //$this->page_js();
     }
     /**
      * Page HTML
@@ -33,7 +32,7 @@ if(!class_exists('PMW_PixelsSupport')){
       ?>
       <script type="text/javascript">          
        var a = document.createElement("a");
-        a.href = "<?php echo $this->get_support_page_link(); ?>";
+        a.href = "<?php echo esc_url_raw($this->get_support_page_link()); ?>";
         document.body.appendChild(a);
         a.click();
         a.remove();        
@@ -41,10 +40,6 @@ if(!class_exists('PMW_PixelsSupport')){
       <?php
       exit;
     }
-    /**
-     * Page JS
-     **/
-    protected function page_js(){
-    }
-	}
+
+  }
 }

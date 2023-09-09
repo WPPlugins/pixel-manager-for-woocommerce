@@ -104,8 +104,6 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 		public function admin_menu(){
 			$menu_icon = PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/pixel-tag-manager.png";
 			$discount_icon = PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/discount.png";
-			//.'<img style="position: absolute; height: 21px;bottom: 7px; right: 10px;" src="'.$menu_icon.'">'
-			// 'dashicons-networking'
 			add_menu_page(
 	      __('Pixel Tag Manager','pixel-manager-for-woocommerce'), __('Pixel Tag Manager','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager', array($this, 'show_page'),esc_url_raw($menu_icon), 56 );
 			add_submenu_page('pixel-manager', __('Pixel Settings','pixel-manager-for-woocommerce'), __('Pixel Settings','pixel-manager-for-woocommerce'), 'manage_options', 'pixel-manager' );

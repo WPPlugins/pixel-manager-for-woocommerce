@@ -11,10 +11,10 @@
  */
 
 if(!defined('ABSPATH')){
-	exit; // Exit if accessed directly
+  exit; // Exit if accessed directly
 }
 if(!class_exists('PMW_PixelsAccount')){
-	class PMW_PixelsAccount extends PMW_AdminHelper{
+  class PMW_PixelsAccount extends PMW_AdminHelper{
     protected $is_pro_version;
     protected $license_key;
     protected $disp_license_key;
@@ -46,71 +46,46 @@ if(!class_exists('PMW_PixelsAccount')){
      **/
     protected function page_html(){
       //echo $this->get_store_id();
-      $fields = [  
-       "license_key"=>[
-          [
-            "type" => "text",
-            "label" => __("License Key", "pixel-manager-for-woocommerce"),
-            "name" => "license_key",
-            "id" => "name",
-            "placeholder" => __("Enter your license key", "pixel-manager-for-woocommerce"),
-            "class" => "license_key",
-            "tooltip" =>[
-              "title" => __("Enter your license key.", "pixel-manager-for-woocommerce")
-            ]
-          ]
-        ],
-        "hidden" => [
-          [
-            "type" => "hidden",
-            "name" => "status",
-            "value" => ($this->is_pro_version)?"0":"1",
-          ]
-        ],
-        "hidden_2" => [
-          [
-            "type" => "hidden",
-            "name" => "action",
-            "value" => "pmw_pixels_license_key_save"
-          ]
-        ],       
-        "button" => [
-          [
-            "type" => "button",
-            "name" => "license_key_save",
-            "id" => "license_key_save",
-            "label" => ($this->is_pro_version)?"Deactivate":"Activate",
-            "class" => "license_key_save"
-          ]
-        ]
-      ];
-      if($this->is_pro_version){
-        ?>
-        <div class="pmw_form-wrapper pmw_form-row rm-b">
-          <div class="pmw_form-group">
-            <label class="pmw_row-title"><?php esc_attr_e('License Key:','pixel-manager-for-woocommerce'); ?> 
-            <?php echo esc_attr($this->disp_license_key); ?>
-            </label>
-          </div>
-        </div>
-        <?php
-        $fields["license_key"][0] = array("type" => "hidden", "name" => "license_key", "value" => $this->license_key);
-      }else{
-        ?>
-        <div class="pmw_form-wrapper pmw_form-row rm-b">
-          <div class="pmw_form-group">
-          <?php esc_attr_e("You're using the FREE plan, no license is needed if use only two pixels. Enjoy! :)","pixel-manager-for-woocommerce");
-          echo "<br>";
-          esc_attr_e("To unlock use all pixels to complete eCommerce tracking using Google Tag Manager","pixel-manager-for-woocommerce"); ?>
-          </div>
-        </div>
-      <?php
-      }
-      $form = array("name" => "pmw-pixels-licensekey", "id" => "pmw-pixels-licensekey", "method" => "post", "class" => "pmw-pixels-licensekey-from");
-      $this->add_form_fields($fields, $form);
       ?>
-      <hr>
-      <div class="pmw_form-wrapper pmw_form-row">
+      <div class="pmw_form-wrapper active pmw_form-row rm-b" id="sec-pmw-pixels">
+        <?php
+        if($this->is_pro_version){
+          ?>        
+          <div class="pmw_form-group">
+            <div class="frrtopro">
+              <h3><?php esc_attr_e('Action Required: Here are the simple steps to install the Pro plugin:','pixel-manager-for-woocommerce'); ?></h3>
+              <ul>
+                <li><strong>Step 1:</strong> <?php esc_attr_e('Deactivate the current FREE plugin, "Pixel Tag Manager for WooCommerce."','pixel-manager-for-woocommerce'); ?></li>
+                <li><strong>Step 2:</strong> <a href="<?php echo esc_url_raw("https://growcommerce.io/docs/wp-pro-plugins/pixel-tag-manager-for-woocommerce/trunk/pro-pixel-manager-for-woocommerce.zip"); ?>" download><?php esc_attr_e('Download','pixel-manager-for-woocommerce'); ?></a> <?php esc_attr_e('and activate the "Pro - Pixel Tag Manager for WooCommerce" plugin, Use the following link if click is not work.','pixel-manager-for-woocommerce'); ?><br><br>
+                <?php esc_attr_e('Download URL:','pixel-manager-for-woocommerce'); ?>  <a href="<?php echo esc_url_raw("https://growcommerce.io/docs/wp-pro-plugins/pixel-tag-manager-for-woocommerce/trunk/pro-pixel-manager-for-woocommerce.zip"); ?>" download>https://growcommerce.io/docs/wp-pro-plugins/pixel-tag-manager-for-woocommerce/trunk/pro-pixel-manager-for-woocommerce.zip</a></li>
+                <li><strong>Step 3:</strong> <?php esc_attr_e('The plugin menu and pages will remain the same. Ensure that the plugin settings and functionality are working seamlessly.','pixel-manager-for-woocommerce'); ?></li>
+              </ul>
+            </div>
+          </div>
+          <?php          
+        }else{
+          ?>       
+          <div class="pmw_form-group">
+            <h3><?php esc_attr_e('Super savings!!','pixel-manager-for-woocommerce'); ?></h3> 
+            <section class="hero-section">                      
+            <div class="hero-caption">
+              <h1><?php echo esc_attr__('Enjoy up to a 45% discount on monthly plans!, Now, Use on 1 site JUST $5 NOT $9', 'pixel-manager-for-woocommerce'); ?></h1>             
+            </div>
+              
+            <div class="pmw-top-pro-btn">
+              <a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_pmw_website_link().'checkout/?product=pixel-tag-manager-for-woocommerce&plan=95&utm_source=Plugin+WordPress+Screen&utm_medium=Account+Page+Buy+Now&m_campaign=Upsell+at+PixelTagManager+Plugin');?>"><?php echo esc_attr__('Buy Now', 'pixel-manager-for-woocommerce'); ?></a>
+            </div>                    
+          </section> 
+            <div class="frrtopro">
+              <h3><?php esc_attr_e('Pro plugin:','pixel-manager-for-woocommerce'); ?></h3>              
+              <p><?php esc_attr_e("Your current plan is the FREE version. To unlock full eCommerce tracking and access enhanced features, consider upgrading to the PRO plan, which one integrated using Google Tag Manager.","pixel-manager-for-woocommerce"); ?></p>
+              <a class="pmw-plan_link-btn" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Account+Page+Upgrade+to+Pro&m_campaign=Upsell+at+PixelTagManager+Plugin" target="_blank"><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></a>
+            </div>
+          </div>        
+        <?php
+        }
+        ?>      
+        <hr>      
         <div class="pmw_form-group">
           <h3><?php esc_attr_e('Your plan details','pixel-manager-for-woocommerce'); ?></h3>
           <ul class="pmw_order-info">
@@ -126,37 +101,13 @@ if(!class_exists('PMW_PixelsAccount')){
         </div>
       </div>
       <?php
+      echo $this->get_sidebar_html($this->is_pro_version, $this->plan_name);
     }
     /**
      * Page JS
      **/
     protected function page_js(){
-      ?>
-      <script type="text/javascript">
-        jQuery("#pmw-pixels-licensekey .pmw_form-control").on("focus", function () {
-          if( jQuery(this).attr("id") == "google_ads_conversion_id" || jQuery(this).attr("id") == "google_ads_conversion_label"){
-            jQuery(this).parent().parent().addClass("active");
-          }else{
-            jQuery(this).parent().parent().parent().addClass("active");
-          }
-        });
-        jQuery("#pmw-pixels-licensekey .pmw_form-control").on("focusout", function (event) {
-          if(jQuery(this).val() == ""){
-            jQuery(this).parent().parent().parent().removeClass("active");
-          }
-        });
-        jQuery("#pmw-pixels-licensekey .pmw_form-control").on("input", function (event) {
-          if(jQuery(this).val() == ""){
-            jQuery(this).parent().parent().parent().removeClass("active");
-          }
-        });
-        jQuery('#pmw-pixels-licensekey .pmw_form-control').each(function(){
-          if(jQuery(this).val() != ""){
-            jQuery(this).parent().parent().parent().addClass("active");
-          }
-        });
-      </script>
-      <?php
+      
     }
-	}
+  }
 }

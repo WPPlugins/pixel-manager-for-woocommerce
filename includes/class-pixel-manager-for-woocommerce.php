@@ -17,6 +17,9 @@ class Pixel_Manager_For_Woocommerce {
 	protected $plugin_name;
 	protected $version;
 	public function __construct() {
+		if(class_exists( 'PRO_Pixel_Manager_For_Woocommerce' )){
+			return;
+		}
 		if ( defined( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION' ) ) {
 			$this->version = PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION;
 		} else {

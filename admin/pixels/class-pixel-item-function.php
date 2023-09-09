@@ -27,58 +27,45 @@ if(!class_exists('PMW_PixelItemFunction')):
 		/**
 		 * Product details data
 		 **/
-		public function get_product_details_for_datalayer($product , $additional_product_attributes = array() ){
+		public function get_product_details_for_datalayer($product , $additional_product_attributes = array(), $is_send_sku = false ){
 			global $woocommerce_wpml;
-			$dyn_r_ids = $this->get_dyn_r_ids($product);
 			$price = "";
 			if ($this->PixelHelper->is_wpml_woocommerce_multi_currency_active()) {
 				$price = $woocommerce_wpml->multi_currency->prices->get_product_price_in_currency($product->get_id(), get_woocommerce_currency());
 			} else {
 				$price = $product->get_price();
 			}
+			$product_id = $product->get_id();
 			$product_details = [
-				'id'          => (string)$product->get_id(),
-				'sku'         => (string)$product->get_sku(),
-				'name'        => (string)$product->get_name(),
-				'price'       => (float)$price,
-				'currency'		=> get_woocommerce_currency(),
-				'brand'       => $this->get_brand_name($product->get_id()),
-				'category'    => $this->get_product_category($product->get_id()),
-				'quantity'    => 1,
-				'dyn_r_ids'   => $dyn_r_ids,
-				'isVariable'  => $product->get_type() == 'variable',
-				'isVariation' => false,
-				'stocklevel' 	=> (string)$product->get_stock_quantity()
+				"id"					=> (string)$product_id,
+				'item_id'     => ($is_send_sku)?(string)$product->get_sku():(string)$product_id,
+				'item_name'   => (string)$product->get_name(),
+				'price'       => number_format((float)$price,2,'.',''),
+				//'currency'		=> get_woocommerce_currency(),
+				'item_brand'       => $this->get_brand_name($product->get_id()),
+				'item_category'    => $this->get_product_category($product->get_id()),
+				//'isVariable'  => $product->get_type() == 'variable',
+				//'isVariation' => false,
+				//'stocklevel' 	=> (string)$product->get_stock_quantity()
 			];
 
 			if ($product->get_type() == 'variation') {
 				$parent_product = wc_get_product($product->get_parent_id());
 				if ($parent_product) {
-					$product_details['name']               = $parent_product->get_name();
-					$product_details['parentId_dyn_r_ids'] = $this->get_dyn_r_ids($parent_product);
-					$product_details['parentId']           = $parent_product->get_id();
+					$product_details['item_name']               = $parent_product->get_name();
+					//$product_details['parentId']           = $parent_product->get_id();
 				} else {
 					wc_get_logger()->debug('Variation ' . esc_attr($product->get_id()). ' doesn\'t link to a valid parent product.', ['source' => 'pixel_manager_for_woocommerce']);
 				}
-				$product_details['isVariation'] = true;
-				$product_details['variant']     = $this->get_formatted_variant_text($product);
+				//$product_details['isVariation'] = true;
+				$product_details['item_variant']     = $this->get_formatted_variant_text($product);
 			}
 			if(!empty($additional_product_attributes)){
 				$product_details = array_merge( $product_details, $additional_product_attributes );
 			}
 			return $product_details;
 		}
-
-		protected function get_dyn_r_ids($product){
-			$dyn_r_ids = [
-				'post_id' => (string)$product->get_id(),
-				'sku'     => (string)$product->get_sku() ? $product->get_sku() : $product->get_id(),
-				'gpf'     => 'woocommerce_gpf_' . (string)$product->get_id()
-			];
-			// if you want to add a custom dyn_r_id for each product
-			$dyn_r_ids = apply_filters('pixel_manager_for_woocommerce_product_ids', $dyn_r_ids, $product);
-			return $dyn_r_ids;
-		}
+		
 		/**
 		 * Product variant text
 		 **/
@@ -182,10 +169,7 @@ if(!class_exists('PMW_PixelItemFunction')):
             'WooCommerce error the order ID from $wp->query_vars[\'order-received\']',
             ['source' => 'pixel_manager_for_woocommerce']
         );
-        wc_get_logger()->debug(
-            ['source' => 'pixel_manager_for_woocommerce']
-        );*/
-        return false;
+        return false;*/
       }
     }
 
@@ -194,11 +178,11 @@ if(!class_exists('PMW_PixelItemFunction')):
         $order_key = sanitize_text_field($_GET['key']);
         return new WC_Order(wc_get_order_id_by_order_key($order_key));
       } else {
-        wc_get_logger()->debug(
+        /*wc_get_logger()->debug(
             'WooCommerce couldn\'t retrieve the order ID from order key in the URL',
             ['source' => 'pixel_manager_for_woocommerce']
         );
-        return false;
+        return false;*/
       }
     }
 

@@ -61,7 +61,8 @@ if(!class_exists('PMW_AdminAPIHelper')):
         )
       );
       if(isset($pixels_option["privecy_policy"]["is_theme_plugin_list"]) && $pixels_option["privecy_policy"]["is_theme_plugin_list"]){
-        $store_data['active_plugins'] = get_plugins();
+        //$store_data['active_plugins'] = get_plugins();
+        $store_data['active_plugins'] = get_option('active_plugins');
       }
 
       $data = array(

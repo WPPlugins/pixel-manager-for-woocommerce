@@ -75,16 +75,11 @@ if(!class_exists('PMW_PixelHelper')):
 			return false;
 		}
 
-		public function is_ga4_data_layer_call(){
-			if($this->is_pixel_enable("google_analytics_3_pixel") || $this->is_pixel_enable("google_analytics_4_pixel")){
+		public function is_send_sku(){
+			if(isset($this->options['integration']['send_product_sku']) && $this->options['integration']['send_product_sku'] ){
 				return true;
-      }else if($this->is_google_ads_conversion_enable()){
-      	return true;
-      }else if($this->is_google_ads_dynamic_remarketing_enable()){
-      	return true;
-      }else{
-      	return false;
-      }
+			}
+			return false;
 		}
 
 		/*check other plugin active */
@@ -329,12 +324,11 @@ if(!class_exists('PMW_PixelHelper')):
 	    }
 	    return $ipaddress;
 		}
-
-		public function get_fb_event_id() {
+		/*public function get_fb_event_id() {
 	    $data = openssl_random_pseudo_bytes(16);
 	    $data[6] = chr(ord($data[6]) & 0x0f | 0x40);
 	    $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
 	    return vsprintf('%s%s%s%s%s%s%s%s', str_split(bin2hex($data), 4));
-	  }
+	  }*/
 	}
 endif;
