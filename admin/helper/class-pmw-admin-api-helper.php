@@ -13,8 +13,12 @@ if(!defined('ABSPATH')){
   exit; // Exit if accessed directly
 }
 if(!class_exists('PMW_AdminAPIHelper')):
-  class PMW_AdminAPIHelper extends PMW_AdminHelper{
+  class PMW_AdminAPIHelper{
+    protected $PMW_AdminHelper;
     public function __construct() {
+      if(class_exists( 'PMW_AdminHelper' )){
+        $this->PMW_AdminHelper = new PMW_AdminHelper();
+      }
       //$this->includes();
       //add_action('admin_init',array($this, 'init'));
     }
@@ -38,13 +42,32 @@ if(!class_exists('PMW_AdminAPIHelper')):
       }
     }
 
-    public function save_product_store( $pixels_option = array() , $product_status = "1"){
-      if(empty($pixels_option)){
-        $pixels_option = $this->get_pmw_pixels_option();
+    public function get_product_data(array $pixels_option= array(), $product_status = "1"){
+      $product_data = array();
+      if(empty($pixels_option) && class_exists( 'PMW_AdminHelper' ) ){
+        $pixels_option = $this->PMW_AdminHelper->get_pmw_pixels_option();
+      }else if(!class_exists( 'PMW_AdminHelper' )){
+        $pixels_option =  unserialize( get_option("pmw_pixels_option"));
+      }
+      return array(
+        "settings" => $pixels_option,
+        "status" => $product_status,
+        "version" => PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION,
+        "domain" => esc_url_raw(get_site_url()),
+        "update_date" => date("Y-m-d")
+      );
+    }
+
+    public function save_product_store( $pixels_option = array(), $product_status = "1"){
+      if(empty($pixels_option) && class_exists( 'PMW_AdminHelper' ) ){
+        $pixels_option = $this->PMW_AdminHelper->get_pmw_pixels_option();
+      }else if(!class_exists( 'PMW_AdminHelper' )){
+        $pixels_option =  unserialize( get_option("pmw_pixels_option"));
       }
       if(empty($pixels_option)){
         return;
       }
+
       //$current_user = wp_get_current_user();
       $country_data = get_option('woocommerce_default_country');
       $country_data_array = array();
@@ -70,7 +93,7 @@ if(!class_exists('PMW_AdminAPIHelper')):
         //"first_name" => "",
         //"last_name" => "",
         "website" => esc_url_raw(get_site_url()),            
-        "product_id" => PMW_PRODUCT_ID,
+        "product_id" => ( defined( 'PMW_PRODUCT_ID' ) )?PMW_PRODUCT_ID:2,
         "store_data" => $store_data,
         "product_data" => $this->get_product_data($pixels_option, $product_status)
       );
@@ -86,7 +109,7 @@ if(!class_exists('PMW_AdminAPIHelper')):
       return $this->pmw_api_call("store/save", $args);
     }
     public function update_store_api_data(){
-      $store_id = $this->get_store_id();
+      $store_id = $this->PMW_AdminHelper->get_store_id();
       if($store_id != ""){
         $data = array(
           "store_id" => sanitize_text_field($store_id),
@@ -102,7 +125,7 @@ if(!class_exists('PMW_AdminAPIHelper')):
         );
         $api_rs = $this->pmw_api_call("store/get", $args);
         if (isset($api_rs->error) && $api_rs->error == '' ) {
-          $this->save_pmw_api_store((array)$api_rs->data);
+          $this->PMW_AdminHelper->save_pmw_api_store((array)$api_rs->data);
         }
       }
     }

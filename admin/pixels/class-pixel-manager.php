@@ -21,15 +21,13 @@ if(!class_exists('PMW_PixelManager')):
     protected $version;
     protected $PMW_AdminHelper;
     protected $api_store;
-    protected $is_pro_version;
+    protected $is_send_sku;
     public function __construct( $options ){
       $this->version = PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION;
       $this->options = $options;
       $this->req_int();
       $this->PMW_AdminHelper = new PMW_AdminHelper();
       $this->api_store = (object)$this->PMW_AdminHelper->get_pmw_api_store();
-      $this->is_pro_version = $this->PMW_AdminHelper->pmw_is_pro_version($this->api_store);
-      $this->is_pro_version = true;
       $this->PixelItemFunction = new PMW_PixelItemFunction();
       $this->is_send_sku = $this->is_send_sku();
       add_action( 'wp_head', array( $this, 'init_in_wp_head') , 120);

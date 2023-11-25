@@ -12,10 +12,10 @@
  * @package           Pixel_Manager_For_Woocommerce
  *
  * @wordpress-plugin
- * Plugin Name:       Pixel Tag Manager for WooCommerce (PTM) - All-in-One Tracking Solution for Google Analytics 4.. and More
+ * Plugin Name:       Pixel Tag Manager for WooCommerce (PTM) - All-in-One Tracking Solution for Google Analytics 4 and More
  * Plugin URI:        https://wordpress.org/plugins/pixel-manager-for-woocommerce/
  * Description:       Pixel Tag Manager for WooCommerce (PTM) is a powerful tool designed to monitor crucial eCommerce events. It seamlessly integrates with various tracking platforms such as Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel. This integration enables efficient data collection, providing valuable insights into customer behavior. These insights can be leveraged to create targeted audiences for your advertising campaigns, ensuring the success of your ad campaigns.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Author:            GrowCommerce
  * Author URI:        https://growcommerce.io/
  * License:           GPL-2.0+
@@ -39,10 +39,14 @@ if ( ! defined( 'WPINC' ) ) {
 /**
  * First check the PRO plugin and need to remove it
  **/
-
+if( ! defined( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION' ) ){
+	define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.4.1' );
+}
+if( ! defined( 'PMW_API_URL' ) ){
+  define( 'PMW_API_URL', 'https://growcommerceapi.com/api/' );
+}
 function PMW_Check_Pro() {
   if( ! defined( 'PRO_PIXEL_MANAGER_FOR_WOOCOMMERCE' )  && !class_exists( 'PRO_Pixel_Manager_For_Woocommerce' ) ){
-		define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.4.0' );
 		define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_PREFIX', 'pixel-manager-for-woocommerce' );
 		if( ! defined( 'PIXEL_MANAGER_FOR_WOOCOMMERCE' ) ){
 		  define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE', basename(__DIR__) );
@@ -53,22 +57,11 @@ function PMW_Check_Pro() {
 		if( ! defined( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_URL' ) ) {
 		  define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_URL', plugins_url() . '/'.PIXEL_MANAGER_FOR_WOOCOMMERCE );
 		}
-		if( ! defined( 'PMW_API_URL' ) ){
-		  define( 'PMW_API_URL', 'https://growcommerceapi.com/api/' );
-		}
 		if( ! defined( 'PMW_PRODUCT_ID' ) ){
 		  define( 'PMW_PRODUCT_ID', '1' );
 		}
 		if ( ! class_exists( 'PMW_AdminHelper' ) ) {
 		  require_once( PIXEL_MANAGER_FOR_WOOCOMMERCE_DIR . 'admin/helper/class-pmw-admin-helper.php');
-		}
-		/**
-		 * The code that runs during plugin activation.
-		 * This action is documented in includes/class-pixel-manager-for-woocommerce-activator.php
-		 */
-		function activate_pixel_manager_for_woocommerce() {
-			require_once plugin_dir_path( __FILE__ ) . 'includes/class-pixel-manager-for-woocommerce-activator.php';
-			Pixel_Manager_For_Woocommerce_Activator::activate();
 		}
 
 		/**
@@ -79,8 +72,6 @@ function PMW_Check_Pro() {
 			require_once plugin_dir_path( __FILE__ ) . 'includes/class-pixel-manager-for-woocommerce-deactivator.php';
 			Pixel_Manager_For_Woocommerce_Deactivator::deactivate();
 		}
-
-		register_activation_hook( __FILE__, 'activate_pixel_manager_for_woocommerce' );
 		register_deactivation_hook( __FILE__, 'deactivate_pixel_manager_for_woocommerce' );
 
 		/**
@@ -99,13 +90,23 @@ function PMW_Check_Pro() {
 			$plugin->run();
 		}
 		run_pixel_manager_for_woocommerce();
-
-		function pixel_manager_for_woocommerce_activation_redirect( $plugin ) {
-		  if( $plugin == plugin_basename( __FILE__ ) ) {
-		    exit( wp_redirect( admin_url( 'admin.php?page=pixel-manager' ) ) );
-		  }
-		}
-		add_action( 'activated_plugin', 'pixel_manager_for_woocommerce_activation_redirect' );
 	}
 }
 add_action( 'init', 'PMW_Check_Pro' );
+/**
+ * The code that runs during plugin activation.
+ * This action is documented in includes/class-pixel-manager-for-woocommerce-activator.php
+ */
+function activate_pixel_manager_for_woocommerce() {
+	require_once plugin_dir_path( __FILE__ ) . 'admin/helper/class-pmw-admin-api-helper.php';
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-pixel-manager-for-woocommerce-activator.php';
+	Pixel_Manager_For_Woocommerce_Activator::activate();
+}
+register_activation_hook( __FILE__, 'activate_pixel_manager_for_woocommerce' );
+
+function pixel_manager_for_woocommerce_activation_redirect( $plugin ) {
+  if( $plugin == plugin_basename( __FILE__ ) ) {
+    exit( wp_redirect( admin_url( 'admin.php?page=pixel-manager' ) ) );
+  }
+}
+add_action( 'activated_plugin', 'pixel_manager_for_woocommerce_activation_redirect' );

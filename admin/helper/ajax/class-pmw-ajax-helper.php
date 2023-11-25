@@ -157,7 +157,6 @@ if(!class_exists('PMW_AjaxHelper')):
           }
           $this->save_pmw_pixels_option($pixels_option);
           $api_rs = $this->PMW_API->save_product_store($pixels_option, 1);
-          //print_r($api_rs);
           if (!empty($api_rs) && isset($api_rs->error) && $api_rs->error == '' && isset($api_rs->data) ) {
             $this->save_pmw_api_store((array)$api_rs->data);
           }                

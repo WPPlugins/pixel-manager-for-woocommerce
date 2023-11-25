@@ -376,7 +376,7 @@ if(!class_exists('PMW_Pixels')){
             "type" => "text_with_switch",
             "is_pro_featured" => true,
             "is_pro_text" => "Upgrade to Pro",
-            "pro_utm_text"=> "PRO+Bing+Ads+Pixel+Settings",
+            "pro_utm_text"=> "PRO+Bing+Pixel+Settings",
             "label" => __("Bing Ads pixel ID", "pixel-manager-for-woocommerce"),
             "label_img" => "bing_pixel.png",
             "note"  => __("Ex. Microsoft Ads - The Bing Ads pixel ID (UET tag ID): 136018753", "pixel-manager-for-woocommerce"),
@@ -401,11 +401,11 @@ if(!class_exists('PMW_Pixels')){
         "pinterest_pixel" => [
           [
             "type" => "text_with_switch",
-            "label" => __("Pinterest Pixel ID", "pixel-manager-for-woocommerce"),
-            "label_img" => "pinterest_pixel.png",
             "is_pro_featured" => true,
             "is_pro_text" => "Upgrade to Pro",
-            "pro_utm_text"=> "PRO+Pinterest+Ads+Pixel+Settings",
+            "pro_utm_text"=> "PRO+Pinterest+Pixel+Settings",
+            "label" => __("Pinterest Pixel ID", "pixel-manager-for-woocommerce"),
+            "label_img" => "pinterest_pixel.png",
             "note"  => __("Ex. Pinterest pixel ID: 2613257208392", "pixel-manager-for-woocommerce"),
             "name" => "pinterest_pixel_id",
             "id" => "pinterest_pixel_id",
@@ -428,11 +428,11 @@ if(!class_exists('PMW_Pixels')){
         "snapchat_pixel" => [
           [
             "type" => "text_with_switch",
-            "label" => __("Snapchat Pixel ID", "pixel-manager-for-woocommerce"),
-            "label_img" => "snapchat_pixel.png",
             "is_pro_featured" => true,
             "is_pro_text" => "Upgrade to Pro",
-            "pro_utm_text"=> "PRO+Snapchat+Ads+Pixel+Settings",
+            "pro_utm_text"=> "PRO+Snapchat+Pixel+Settings",
+            "label" => __("Snapchat Pixel ID", "pixel-manager-for-woocommerce"),
+            "label_img" => "snapchat_pixel.png",
             "note"  => __("Ex. Snapchat pixel ID: 12e1ec0a-91aa-4267-b1a3-182c355710e7", "pixel-manager-for-woocommerce"),
             "name" => "snapchat_pixel_id",
             "id" => "snapchat_pixel_id",
@@ -455,11 +455,11 @@ if(!class_exists('PMW_Pixels')){
         "twitter_pixel" => [    
           [
             "type" => "text_with_switch",
-            "label" => __("Twitter pixel ID", "pixel-manager-for-woocommerce"),
-            "label_img" => "twitter_pixel.png",
             "is_pro_featured" => true,
             "is_pro_text" => "Upgrade to Pro",
-            "pro_utm_text"=> "PRO+Twitter+Ads+Pixel+Settings",
+            "pro_utm_text"=> "PRO+Twitter+Pixel+Settings",
+            "label" => __("Twitter pixel ID", "pixel-manager-for-woocommerce"),
+            "label_img" => "twitter_pixel.png",
             "note"  => __("Ex. Twitter pixel ID: o9e1c", "pixel-manager-for-woocommerce"),
             "name" => "twitter_pixel_id",
             "id" => "twitter_pixel_id",

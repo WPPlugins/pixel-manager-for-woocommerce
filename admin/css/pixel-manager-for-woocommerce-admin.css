@@ -920,11 +920,11 @@ form#pmw-pixels{width: 80%;}
 .pmw_order-info li span{margin-bottom: 16px; display: inline-block; vertical-align: middle;}
 .rm-b {margin-bottom: 0;}
 .pmw_rate_us_footer{box-shadow: 0 .2rem 0.2rem rgba(0,0,0,.15); text-align: center;
-    margin: 10px 200px 10px;
+    margin: 10px 0px 10px 370px;
     display: block;
-    padding: 7px 0px;
-    background-color: #f1f1f1; }
-.pmw_rate_us_footer a {color: #31404f; font-size: 15px; }
+    padding: 10px 20px;
+    background-color: #ff6366; border-radius:30px 9px 50px 9px; }
+.pmw_rate_us_footer a {color: #f1f1f1; font-size: 15px; }
 .pmw_new_features {
     background-color: #f71a1a;
     padding: 0 2px;
@@ -1457,6 +1457,7 @@ form#pmw-pixels{width: 80%;}
     background-color: var(--professional) !important;
 }
 .pmw_form-wrapper_freevsprow .pmw-hide{display: none;}
+.pmw-hide{display: none;}
 .pmw_site-color-bg  {
     background: #FF1616;
     color: #fff!important;
@@ -1471,7 +1472,7 @@ form#pmw-pixels{width: 80%;}
 }
 .sidebar-img{ padding-top: 30px; margin-left: 10px;}
 .pmw_form-wrapper hr{width: 100%}
-#pmw-pixels-licensekey{min-width: 600px;}
+#pmw-pixels-licensekey, .plan_details{min-width: 600px; margin-top: 20px;}
 .frrtopro{    padding: 20px;
     background: #f1f1f1;
     margin-top: 20px;

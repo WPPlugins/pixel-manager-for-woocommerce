@@ -190,19 +190,6 @@ if(!class_exists('PMW_AdminHelper')):
       }    
     }
 
-    public function get_product_data(array $pixels_option= array(), $product_status = "1"){
-      $product_data = array();
-      if(empty($pixels_option)){
-        $pixels_option = $this->get_pmw_pixels_option();
-      }
-      return array(
-        "settings" => $pixels_option,
-        "status" => $product_status,
-        "version" => PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION,
-        "domain" => esc_url_raw(get_site_url()),
-        "update_date" => date("Y-m-d")
-      );
-    }
     /* API store ID */
     public function get_store_id(){
       if($this->store_id != ""){

@@ -63,7 +63,10 @@ if(!class_exists('PMW_SettingHelper')):
                   $this->add_hidden_fiels($value);
                 }else if($value['type'] == "freevspro_features") {
                   $this->add_freevspro_features($value);
-                }
+                }/*else if($value['type'] == "line_item") {
+                  $this->add_line_item($value);
+                }*/
+
               }
             } 
           if(isset($pixel_fields[0]["type"]) && $pixel_fields[0]["type"] != "hidden") {?>
@@ -184,7 +187,7 @@ if(!class_exists('PMW_SettingHelper')):
       </div>         
       <?php      
     }
-    public function add_text_fiels(array $args){
+    /*public function add_line_item(array $args){
       $name = $this->get_array_val($args, "name");
       if($name != ""){
         $id = $this->get_array_val($args, "id");
@@ -203,7 +206,50 @@ if(!class_exists('PMW_SettingHelper')):
         <label class="pmw_row-title pmw_row-title-absolute ml-2"><?php echo esc_attr($label); ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):""; ?></label>
         <div class="form-input-inline ml-2">
           <div class="pmw_input-col-lg">
-            <input type="text" <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
+            <span <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>"><?php echo esc_attr($value); ?></span>
+            <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
+          </div>
+          <div class="im_input-col-sm offspace-top-1">
+            <div class="alert-wrapper">
+            <?php if( !empty($tooltip) && isset($tooltip['title']) ){
+              $title = $this->get_array_val($tooltip, "title");
+              $link_title = $this->get_array_val($tooltip, "link_title", "Installation Manual");
+              $link = $this->get_array_val($tooltip, "link");
+              ?>
+              <div class="pmw-alert-btn"><i class="alert-icon"></i></div>
+              <div class="pmw-alert-text"><p><?php echo esc_attr($title); ?></p>
+                <?php if($link){?>
+                  <a target="_blank" href="<?php echo esc_url_raw($link); ?>"><?php echo esc_attr($link_title); ?></a>
+                <?php } ?>
+              </div>            
+            <?php }?>
+            </div>
+          </div>
+        </div>         
+        <?php
+      }
+    }*/
+    public function add_text_fiels(array $args){
+      $name = $this->get_array_val($args, "name");
+      if($name != ""){
+        $id = $this->get_array_val($args, "id");
+        $placeholder = $this->get_array_val($args, "placeholder");
+        $class = $this->get_array_val($args, "class");
+        $label = $this->get_array_val($args, "label");
+        $value = $this->get_array_val($args, "value");
+        $note = $this->get_array_val($args, "note");
+        $tooltip = $this->get_array_val($args, "tooltip");
+
+        $is_pro_featured = $this->get_array_val($args, "is_pro_featured");
+        $pro_text = $this->get_array_val($args, "is_pro_text");
+        $pro_utm_text = $this->get_array_val($args, "pro_utm_text");
+        $is_pro_only = $this->get_array_val($args, "is_pro_only");
+        $is_disable = $this->get_array_val($args, "is_disable");
+        ?>
+        <label class="pmw_row-title pmw_row-title-absolute ml-2"><?php echo esc_attr($label); ($is_pro_featured)?$this->display_proplan_with_link($pro_text, $pro_utm_text):""; ?></label>
+        <div class="form-input-inline ml-2">
+          <div class="pmw_input-col-lg">
+            <input type="text" <?php echo ($is_disable)?"disabled":""; ?> <?php echo ($is_pro_only)?esc_attr($this->is_disable_pro_featured()):"";?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" placeholder="<?php echo esc_attr($placeholder); ?>" value="<?php echo esc_attr($value); ?>" class="pmw_form-control <?php echo esc_attr($class); ?>">
             <span class="form-input-highlite-text"><?php echo esc_attr($note); ?></span>
           </div>
           <div class="im_input-col-sm offspace-top-1">

@@ -9,8 +9,8 @@ Tags: google analytics 4, google ads conversion, facebook pixel, dynamic retarge
 Requires at least: 3.5.0
 Tested up to: 6.3.1
 Requires PHP: 5.2.4
-Stable tag: 1.4.0
-Version: 1.4.0
+Stable tag: 1.4.1
+Version: 1.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Pixel Tag Manager for WooCommerce (PTM) is a powerful tool designed to monitor c
 
 == Description ==
 
-The Pixel Tag Manager for WooCommerce (PTM) plugin offers automated eCommerce event tracking, eliminating the need for coding. This user-friendly tool enables you to initiate pixel tracking within just 2 minutes. PTM seamlessly tracks eCommerce events across various platforms, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads (Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel.
+The Pixel Tag Manager for WooCommerce (PTM) plugin offers automated eCommerce event tracking, No need to any coding. This user-friendly tool enables you to initiate pixel tracking within just 2 minutes. PTM seamlessly tracks eCommerce events across various platforms, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads (Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel.
 
 This plugin empowers eCommerce businesses to monitor crucial user events, providing valuable insights into customer behavior. By harnessing this data, you can effectively create targeted audiences for your advertising campaigns, enhancing the overall success of your ad campaigns.
 
@@ -26,6 +26,7 @@ By enabling the Facebook Conversion API, you can significantly lower your cost p
 
 For WooCommerce store owners, the experience of tracking eCommerce events is made seamless by the Pixel Tag Manager plugin. This tool effectively tracks all events through the utilization of Google Tag Manager. The Pixel Tag Manager plugin is proficient in monitoring a wide range of eCommerce events, including Page Views, Item Views, Item List Views, Add to Cart (both on product listings and individual product pages), Remove from Cart, Checkout Initiation, Checkout Steps, Order Conversions (such as Purchases and Thank You page visits), Customer Searches, and other customizable events. This ensures support for specific pixels, offering comprehensive eCommerce event tracking capabilities.
 
+== 💡The key benefit of Pixel Tag Manager for WooCommerce is its lightweight code, ensuring no impact on your site speed. ==
 
 <strong>Pixel Tag Manager offers integration capabilities for WooCommerce stores.</strong>
 
@@ -43,8 +44,7 @@ For WooCommerce store owners, the experience of tracking eCommerce events is mad
 
 ###Pro Features
 
-To unlock complet eCommerce pixels tracking access and enhanced features [Upgrade to our Pro version.](https://growcommerce.io/pricings/)
-
+* To unlock complet eCommerce pixels tracking access and enhanced features [Upgrade to our Pro version.](https://growcommerce.io/pricings/)
 * Implement all tracking using Google Tag Manager [(PRO)](https://growcommerce.io/pricings/)
 * Google Analytics 4 (GA4) [(PRO)](https://growcommerce.io/pricings/)
 * Form Submission Tracking in GA4 [(PRO)](https://growcommerce.io/pricings/)
@@ -134,6 +134,9 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 6. Advanced Options settings
 
 == Changelog ==
+= 1.4.1 - 09/09/2023 =
+* User Interface (UI) Enhancement
+
 = 1.4.0 - 03/09/2023 =
 * Deprecated GA3 tracking in the plugin and Google Tag Manager (GTM) Tags.
 * Added an option to send SKU/Product ID for eCommerce product tracking data
