@@ -686,9 +686,11 @@ if(!class_exists('PMW_Pixels')){
             jQuery(".pmw_show").on("click", function () {
               jQuery("#show-all-features").toggleClass("active");
               if(jQuery("#show-all-features").hasClass('active')){
-                jQuery(".pmw_show").html("<< hide comparison");
+                jQuery(".pmw_show").addClass("active");
+                jQuery(".pmw_show").html("Hide the \"FREE VS PRO\" comparison.");
               }else{
-                jQuery(".pmw_show").html("show comparison >>");
+                jQuery(".pmw_show").removeClass("active");
+                jQuery(".pmw_show").html("Display the \"FREE VS PRO\" comparison.");
               }
             });
 

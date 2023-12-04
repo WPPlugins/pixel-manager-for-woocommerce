@@ -497,15 +497,15 @@ if(!class_exists('PMW_AdminHelper')):
               <?php } ?>
             </ul>
           </div>
+          
+          <div class="sidebar-img">
+            <a target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Sidebar+Offer+Img&m_campaign=Upsell+at+PixelTagManager+Plugin" class=""><img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/close-offer-soon.png"); ?>" alt="rate-us" /></a>
+          </div>
           <div class="pmw-sec-2">
             <ul>
               <li><a target="_blank" href="https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf" class="pmw_link-list-link"><?php echo esc_attr__('Installation Manual', 'pixel-manager-for-woocommerce'); ?></a></li>
               <li><?php echo esc_attr__('( Nedd Help?, mail to support@growcommerce.io )', 'pixel-manager-for-woocommerce'); ?></li>
             </ul>
-          </div>
-          <?php  ?>
-          <div class="sidebar-img">
-            <a target="_blank" href="<?php echo esc_url_raw("https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/"); ?>" class=""><img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/review.jpg"); ?>" alt="rate-us" /></a>
           </div>
         </div>
       </div>

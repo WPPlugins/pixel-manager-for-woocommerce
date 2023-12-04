@@ -46,7 +46,7 @@ img {
 
 .pmw_page p,.pmw_page h1,.pmw_page h2,.pmw_page h3,.pmw_page h4,.pmw_page h5,.pmw_page h6 {margin-top: 0;}
 .align-items-center {align-items: center}
-.hero-section {display: flex; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); padding-top: 15px;overflow: hidden; background: linear-gradient(90deg, #FF1616 -12.5%, #1c2647 103.95%); margin-top: 23px; border-radius: 7px;}
+.hero-section-banner {width: calc(100% - 75px); display: inline-flex; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); padding-top: 15px;overflow: hidden; background: linear-gradient(90deg, #FF1616 -12.5%, #1c2647 103.95%); margin-top: 11px; margin-left: 20px;margin-bottom: 8px; border-radius: 7px;}
 .hero-caption h1 {
     color: #fff;
     font-size: 15px;
@@ -54,6 +54,8 @@ img {
     margin-bottom: 14px;
     font-weight: normal;
 }
+.pmw-account .hero-section-banner{ width:100%; margin-left: 0; }
+.pmw-account .pmw-top-pro-btn{text-align: center;}
 h4.pmw-sub-section img.pmw-setting-icon{margin-left: 2px; margin-top: 4px;}
 h4.pmw-sub-section span{vertical-align: text-top;}
 h4.pmw-sub-section {color: #202020; margin-left: 15px;}
@@ -882,9 +884,11 @@ form#pmw-pixels{width: 80%;}
     margin-top: 20px;
 }
 .pmw_right_sidebar .pmw-pro-plan-sell-box{
- border-radius: 10px;
-    border: 2px solid #3c434a;
-     padding: 20px;
+ border-radius: 5px;
+    background: #f4fcff;
+    box-shadow: 0 0.2rem 0.2rem rgba(0,0,0,.15);
+    padding: 20px;
+    border: 1px solid #f1f1f1;
     margin-left: 10px;
 }
 #pmw_right_sidebar a.pmw-plan_link-btn, .frrtopro a.pmw-plan_link-btn{display: block;
@@ -1021,7 +1025,7 @@ form#pmw-pixels{width: 80%;}
 /*.toplevel_page_pixel-manager #wpbody-content{padding-bottom: 40px}*/
 .pmw_page textarea {min-height: 100px;}
 .pmw-rate-us img { width: 90px; vertical-align: sub; margin: 0 0 0px 10px;}
-.pmw_rate_us_header{text-align: end; margin-top: 10px; font-size: 11px; margin-bottom: 3px;}
+.pmw_rate_us_header{text-align: end;  font-size: 11px; margin-bottom: 3px;}
 .notice, .notice-error{display: none;}
 /*freevspro*/
 .pmw_page .rounded-lg {
@@ -1225,7 +1229,25 @@ form#pmw-pixels{width: 80%;}
   color: inherit;
   padding: 0;
 }
-.pmw_show {cursor: pointer; color: #ff1616; font-weight: 500;}
+.pmw_show {cursor: pointer; font-weight: 500; display: block;
+    width: 100%; padding: 5px 10px;
+    background: #f4fcff;
+    border: 1px solid #f1f1f1;
+    border-radius: 5px;
+    box-shadow: 0 0.1rem 0.1rem rgba(0,0,0,.15);}
+.plan-list .pmw_show::after{ content: "";
+    background-image: url("../images/footerlistarrow.png");
+  background-size: 20px 21px;
+  transform: rotate(90deg);
+  width: 20px;
+  height: 21px;
+  margin: 0 auto;
+  top: 5px;
+    right: 10px;
+    position: absolute;
+    display: inline-block;
+}
+.plan-list .pmw_show.active::after{transform: rotate(-90deg);}
 .plan-list #show-all-features{visibility: hidden; height: 0; transition: transform .4s ease-out; transform: translateY(90px);}
 .plan-list #show-all-features.active{visibility:visible; height: auto; transition: transform .4s ease-in; transform: translateY(10px);}
 .plan-list .pmw_price-table-wrapper table th,
@@ -1470,7 +1492,12 @@ form#pmw-pixels{width: 80%;}
 .pmw_site-color-bg h4 {
     font-size: 1.5rem;
 }
-.sidebar-img{ padding-top: 30px; margin-left: 10px;}
+.sidebar-img{ display: block; margin-left: 10px; background: #f4fcff;
+    border: 1px solid #f1f1f1;
+    margin-top: 15px;
+    border-radius: 5px;
+    box-shadow: 0 0.2rem 0.2rem rgba(0,0,0,.15);}
+.sidebar-img a{display: block;}
 .pmw_form-wrapper hr{width: 100%}
 #pmw-pixels-licensekey, .plan_details{min-width: 600px; margin-top: 20px;}
 .frrtopro{    padding: 20px;
@@ -1481,3 +1508,15 @@ form#pmw-pixels{width: 80%;}
 .frrtopro ul li{margin-bottom:10px; }
 .frrtopro ul strong{font-size: 16px; display: block;}
 .frrtopro ul li a{color: #8373d7;}
+.hero-section{display: flex;
+    padding-top: 15px;}
+.pmw_container-header{padding: 0px 0 0px 25px;
+    background: #f4fcff;
+    margin: 0px 0px 25px -19px;
+    padding-right: 32px;
+    overflow: hidden;
+    display: block;
+    clear: both;}
+.hero-section-logo{display: inline-flex;}
+.hero-section-logo img{max-width: 59px;
+    padding-top: 5px;}

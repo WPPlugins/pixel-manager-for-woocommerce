@@ -7,10 +7,10 @@ Author URI: https://growcommerce.io/
 Donate link:
 Tags: google analytics 4, google ads conversion, facebook pixel, dynamic retargeting, facebook conversion API, google analytics 4 for woocommerce, google ads enhanced conversion tracking, google ads dynamic remarketing tags, ga4, ecommerce events, facebook, meta pixel, snapchat pixel, pinterest pixel, events tracking, ads, woocommerce facebook, pixel, facebook conversion, conversion tracking, remarketing, bing ads, microsoft ads, twitter pixel, twitter, tiktok, tiktok pixel, google tag manager, woocommerce, gtm for woocommerce
 Requires at least: 3.5.0
-Tested up to: 6.3.1
+Tested up to: 6.4.1
 Requires PHP: 5.2.4
-Stable tag: 1.4.1
-Version: 1.4.1
+Stable tag: 1.4.2
+Version: 1.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,9 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 6. Advanced Options settings
 
 == Changelog ==
+= 1.4.2 - 25/11/2023 =
+* User Interface (UI) Enhancement
+
 = 1.4.1 - 09/09/2023 =
 * User Interface (UI) Enhancement
 

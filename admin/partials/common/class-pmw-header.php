@@ -49,17 +49,22 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 		public function page_header(){
 			?>
       <main>
-      	<div class="pmw_container">
+      	<div class="pmw_container-header">
       		<?php if(!$this->is_pro_version){?>
-	      	<section class="hero-section">			  					    
-						<div class="hero-caption">
-						  <h1><?php echo esc_attr__('Integrate GA4, Google Ads, Facebook, TikTok, and other pixels, including Facebook Conversion API through the utilization of Google Tag Manager.', 'pixel-manager-for-woocommerce'); ?></h1>						  
-						</div>
-					    
-				    <div class="pmw-top-pro-btn">
-				    	<a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
-				    </div>					  				
-					</section>
+      			<section class="hero-section">
+      				<section class="hero-section-logo">
+      					<a target="_blank" href="<?php echo esc_url_raw($this->get_pmw_website_link());?>product/pixel-tag-manager-for-woocommerce/?utm_source=Plugin+WordPress+Screen&utm_medium=Top+Logo+Img&m_campaign=Upsell+at+PixelTagManager+Plugin" class=""><img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/pixel-icon.png"); ?>" alt="rate-us" /></a>
+      				</section>
+			      	<section class="hero-section-banner">			  					    
+								<div class="hero-caption">
+								  <h1><?php echo esc_attr__('Integrate GA4, Google Ads, Facebook, TikTok, and other pixels, including Facebook Conversion API through the utilization of Google Tag Manager.', 'pixel-manager-for-woocommerce'); ?></h1>						  
+								</div>
+							    
+						    <div class="pmw-top-pro-btn">
+						    	<a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
+						    </div>					  				
+							</section>
+						</section>
 				<?php } ?>
 				<?php if($this->is_pro_version){?>
 		      	<section class="hero-section">			  					    

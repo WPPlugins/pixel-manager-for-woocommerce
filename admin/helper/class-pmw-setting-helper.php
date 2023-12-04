@@ -118,7 +118,7 @@ if(!class_exists('PMW_SettingHelper')):
       ?>
       <div class="pmw_row-title pmw_row-title-absolute ml-2"></div>
       <div class="plan-list">
-        <span class="pmw_show"><?php esc_attr_e('show comparison >>','pixel-manager-for-woocommerce'); ?></span>
+        <span class="pmw_show"><?php esc_attr_e('Display the "FREE VS PRO" comparison.','pixel-manager-for-woocommerce'); ?></span>
         <div id="show-all-features" class="pmw_price-table-wrapper">
           <table>
             <thead>

@@ -102,6 +102,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     public function inject_option_data_layer(){
       unset($this->options["privecy_policy"]);
       unset($this->options["user"]);
+      $set_options = $this->options;
+      unset($set_options["fb_conversion_api"]);
       $EventOptions = array(
         "time" => strtotime("now")
       );
@@ -109,7 +111,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
       var pmw_f_ajax_url = '<?php echo esc_url_raw(admin_url( 'admin-ajax.php' )); ?>';
       window.PixelManagerOptions = window.PixelManagerOptions || [];
-      window.PixelManagerOptions = <?php echo json_encode($this->options); ?>;
+      window.PixelManagerOptions = <?php echo json_encode($set_options); ?>;
       window.PixelManagerEventOptions = <?php echo json_encode($EventOptions); ?>;
     </script>
       <?php

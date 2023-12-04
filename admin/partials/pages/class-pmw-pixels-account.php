@@ -47,7 +47,7 @@ if(!class_exists('PMW_PixelsAccount')){
     protected function page_html(){
       //echo $this->get_store_id();
       ?>
-      <div class="pmw_form-wrapper active pmw_form-row rm-b" id="sec-pmw-pixels">
+      <div class="pmw_form-wrapper active pmw_form-row rm-b pmw-account" id="sec-pmw-pixels">
         <?php
         if($this->is_pro_version){
           ?>        
@@ -67,7 +67,7 @@ if(!class_exists('PMW_PixelsAccount')){
           ?>       
           <div class="pmw_form-group">
             <h3><?php esc_attr_e('Super savings!!','pixel-manager-for-woocommerce'); ?></h3> 
-            <section class="hero-section">                      
+            <section class="hero-section-banner">                      
               <div class="hero-caption">
                 <h1><?php echo esc_attr__('Enjoy up to a 45% discount on monthly plans!, Now, Use on 1 site JUST $5 NOT $9', 'pixel-manager-for-woocommerce'); ?></h1>             
               </div>
