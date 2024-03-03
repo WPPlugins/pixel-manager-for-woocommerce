@@ -15,7 +15,7 @@
  * Plugin Name:       Pixel Tag Manager for WooCommerce (PTM) - All-in-One Tracking Solution for Google Analytics 4 and More
  * Plugin URI:        https://wordpress.org/plugins/pixel-manager-for-woocommerce/
  * Description:       Pixel Tag Manager for WooCommerce (PTM) is a powerful tool designed to monitor crucial eCommerce events. It seamlessly integrates with various tracking platforms such as Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel. This integration enables efficient data collection, providing valuable insights into customer behavior. These insights can be leveraged to create targeted audiences for your advertising campaigns, ensuring the success of your ad campaigns.
- * Version:           1.4.2
+ * Version:           1.4.3
  * Author:            GrowCommerce
  * Author URI:        https://growcommerce.io/
  * License:           GPL-2.0+
@@ -40,11 +40,20 @@ if ( ! defined( 'WPINC' ) ) {
  * First check the PRO plugin and need to remove it
  **/
 if( ! defined( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION' ) ){
-	define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.4.2' );
+	define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.4.3' );
 }
 if( ! defined( 'PMW_API_URL' ) ){
   define( 'PMW_API_URL', 'https://growcommerceapi.com/api/' );
 }
+/**
+ * For HPOS - WooCommerce 
+ **/
+add_action('before_woocommerce_init', function(){
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+    }
+});
+
 function PMW_Check_Pro() {
   if( ! defined( 'PRO_PIXEL_MANAGER_FOR_WOOCOMMERCE' )  && !class_exists( 'PRO_Pixel_Manager_For_Woocommerce' ) ){
 		define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_PREFIX', 'pixel-manager-for-woocommerce' );
