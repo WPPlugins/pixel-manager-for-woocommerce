@@ -132,7 +132,7 @@ if(!class_exists('PMW_SettingHelper')):
                 </th>
               </tr>
               <tr>
-                <td><?php esc_attr_e('All Pixes','pixel-manager-for-woocommerce'); ?></td>
+                <td><?php esc_attr_e('All Pixels','pixel-manager-for-woocommerce'); ?></td>
                 <td><span class="free plan-yes"></span></td>
                 <td><span class="paid1-plan-yes"></span></td>
               </tr>

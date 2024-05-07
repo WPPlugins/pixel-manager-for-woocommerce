@@ -98,7 +98,7 @@ if(!class_exists('PMW_Pixels')){
         "user" => [    
           [
             "type" => "text",
-            "label" => __("Email Id", "pixel-manager-for-woocommerce"),
+            "label" => __("Email ID", "pixel-manager-for-woocommerce"),
             "name" => "email_id",
             "id" => "email_id",
             "value" => $email_id,
@@ -288,13 +288,13 @@ if(!class_exists('PMW_Pixels')){
             "is_pro_featured" => true,
             "is_pro_text" => "Upgrade to Pro",
             "pro_utm_text"=> "PRO+Facebook+Pixel+Settings",
-            "label" => __("Facebook pixel ID", "pixel-manager-for-woocommerce"),
+            "label" => __("Facebook pixel ID(s)", "pixel-manager-for-woocommerce"),
             //"label_img" => "facebook_pixel.png",
-            "note"  => __("Ex. Facebook pixel ID: 590022289301578", "pixel-manager-for-woocommerce"),
+            "note"  => __("Ex. Facebook pixel ID(s): 590022289301578,558158472945205", "pixel-manager-for-woocommerce"),
             "name" => "facebook_pixel_id",
             "id" => "facebook_pixel_id",
             "value" => $facebook_pixel_id,
-            "placeholder" => __("Facebook Pixel ID", "pixel-manager-for-woocommerce"),
+            "placeholder" => __("Facebook Pixel ID(s)", "pixel-manager-for-woocommerce"),
             "class" => "facebook_pixel_id"
           ],[
             "type" => "switch_with_text",

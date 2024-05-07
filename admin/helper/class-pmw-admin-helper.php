@@ -282,7 +282,6 @@ if(!class_exists('PMW_AdminHelper')):
     }
     public function validate_pixels_plan($pixels_option){
       $active_pixels = 0;
-      //print_r($pixels_option);
       if(!empty($pixels_option)){
         unset($pixels_option["user"]);
         unset($pixels_option["privecy_policy"]);
@@ -322,7 +321,6 @@ if(!class_exists('PMW_AdminHelper')):
       $max_limite = 1; //max limite to display
       $notices = $this->get_pmw_admin_notices();
       $last_hide_notice_date = isset($notices["last_hide_notice_date"])?$notices["last_hide_notice_date"]:"";
-      //print_r($notices);
       if(!empty($notices)){
         $i = 1;
          foreach($notices as $key => $notice){
@@ -387,21 +385,18 @@ if(!class_exists('PMW_AdminHelper')):
         .pmw-admin-notice{
           border-left: 4px solid #0073aa; 
         }
-
         .pmw-admin-notice img {
             max-width: 120px; /* Adjust the image width as needed */
             margin-right: 20px; /* Add spacing between image and text */
         }
-
         .pmw-admin-notice h3 {
             font-size: 20px;
             margin: 0;
             font-weight: bold;
         }
-
         .pmw-admin-notice span.text {
             line-height: 1.4;
-            display: inline-flex;
+            display: block;
             font-size: 16px;
             margin-top: 8px;
         }
@@ -427,7 +422,7 @@ if(!class_exists('PMW_AdminHelper')):
       //****Offer 1 ****
       $notice_id = "offer_freevspro";
       if( !isset($notices[$notice_id]) && !pmw_is_pro_version ){        
-        $html = '<img src="'.esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/pro.jpg").'" alt="Offer Image"><div><h3>Pixel Tag Manager - FREE VS PRO</h3><span class="text">The FREE Plan includes basic tracking. Upgrade to the PRO Plan to unlock comprehensive eCommerce event tracking.</span><span class="text">Get started with just $5 and enjoy a 45% discount on monthly plans!</span><a class="offer-btn" target="_blank" href="'.esc_url_raw($this->get_price_plan_link()).'&utm_source=Plugin+WordPress+Notice&utm_medium=Notice+Explore+Offers+Button&m_campaign=Upsell+at+PixelTagManager+Plugin">FREE VS PRO Version</a></div>';
+        $html = '<img src="'.esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/pro.jpg").'" alt="Offer Image"><div><h3>Pixel Tag Manager - FREE VS PRO</h3><span class="text">The FREE Plan includes basic tracking. Upgrade to the PRO Plan to unlock comprehensive eCommerce event tracking.</span><span class="text">Get started with just $9.</span><a class="offer-btn" target="_blank" href="'.esc_url_raw($this->get_price_plan_link()).'&utm_source=Plugin+WordPress+Notice&utm_medium=Notice+Explore+Offers+Button&m_campaign=Upsell+at+PixelTagManager+Plugin">FREE VS PRO Version</a></div>';
         $notices[$notice_id] = array(
           "is_active" => true,
           "created_at" => "2023-09-03",
@@ -437,7 +432,7 @@ if(!class_exists('PMW_AdminHelper')):
       //****Offer****
       $notice_id = "offer_092023";
       if( !isset($notices[$notice_id]) && !pmw_is_pro_version){        
-        $html = '<img src="'.esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/45offer.jpg").'" alt="Offer Image"><div><h3>Big Deal at GrowCommerce</h3><span class="text">Get up to 45% off on monthly plans! Now, use it on one site for just $5 instead of $9. </span><span class="small-text">Get offer and unlock complet eCommerce pixels tracking access and enhanced features with using Google Tag Manager.</span><a class="offer-btn" target="_blank" href="'.esc_url_raw($this->get_price_plan_link()).'&utm_source=Plugin+WordPress+Notice&utm_medium=Notice+Explore+Offers+Button&m_campaign=Upsell+at+PixelTagManager+Plugin">Explore Offers</a></div>';
+        $html = '<img src="'.esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/45offer.jpg").'" alt="Offer Image"><div><h3>Boost your eCommerce presence with GrowCommerce.</h3><span class="text">Unlock significant savings with our annual plan! Get up to a 50% discount on yearly plans!</span><span class="small-text">Get offer and unlock complet eCommerce pixels tracking access and enhanced features with using Google Tag Manager.</span><a class="offer-btn" target="_blank" href="'.esc_url_raw($this->get_price_plan_link()).'&utm_source=Plugin+WordPress+Notice&utm_medium=Notice+Explore+Offers+Button&m_campaign=Upsell+at+PixelTagManager+Plugin">Explore Offers</a></div>';
         $notices[$notice_id] = array(
           "is_active" => true,
           "created_at" => "2023-09-03",
@@ -458,10 +453,20 @@ if(!class_exists('PMW_AdminHelper')):
           "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
         );
       }
+      //****Review ****
+      $notice_id = "wp_ptm_review";
+      if( !isset($notices[$notice_id]) ){        
+        $html = '<div><br><h3>Is the Pixel Tag Manager working as you desire?</h3><span class="text">If so, kindly share your review, and together we can take the Pixel Tag Manager to new heights.</span><a class="offer-btn" target="_blank" href="'.esc_url_raw("https://wordpress.org/support/plugin/pixel-manager-for-woocommerce/reviews/").'">Share Your Experience</a></div>';
+        $notices[$notice_id] = array(
+          "is_active" => true,
+          "created_at" => "2023-09-03",
+          "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
+        );
+      }
       /* GA4*/
       $notice_id = "welcome_ga";
       if( !isset($notices[$notice_id]) && !$this->pmw_is_enable_ga3_or_ga4($pixels_option) ){
-        $html = 'Start ecommerce tracking with Google Analytics 4 (GA4), Google Ads Conversion, Enhanced Conversions, Dynamic Remarketing and more!! <a href="admin.php?page=pixel-manager"><b><u>Enable</u></b></a>';
+        $html = 'Start eCommerce tracking with Google Analytics 4 (GA4), Google Ads Conversion, Enhanced Conversions, Dynamic Remarketing and more!! <a href="admin.php?page=pixel-manager"><b><u>Enable</u></b></a>';
         $notices[$notice_id] = array(
           "is_active" => true,
           "created_at" => "2023-02-11",
@@ -481,20 +486,18 @@ if(!class_exists('PMW_AdminHelper')):
       ?>
       <div class="pmw_right_sidebar <?php echo (!$is_pro_version)?"pmw_right_sidebar-bg":""; ?>" id="pmw_right_sidebar">
         <div>
-          <div class="pmw-sec-1 pmw-pro-plan-sell-box">
+          <div class="pmw-sec-1 pmw-pro-plan-sell-box mb-3">
             <ul>
-              <?php
-              if($is_pro_version){
-                ?>
-                <li><?php esc_attr_e("You're current paln ",'pixel-manager-for-woocommerce'); ?><a class="pmw-pro-bg" href="<?php echo esc_url_raw("admin.php?page=pixel-manager-account"); ?>"><?php echo esc_attr($plan_name); ?></a></li>
-                <?php
-              }else{ ?>
-                <li><?php esc_attr_e("You're using the FREE plan, no license is needed if use only free features. Enjoy! :)","pixel-manager-for-woocommerce"); ?></li>
-                <li><strong><?php esc_attr_e('To unlock complet eCommerce pixels tracking access and enhanced features with using Google Tag Manager','pixel-manager-for-woocommerce'); ?></strong>
-                  <a class="pmw-plan_link-btn" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Sidebar+Upgrade+to+Pro&m_campaign=Upsell+at+PixelTagManager+Plugin" target="_blank"><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></a>
-                  <a class="pmw-trywithfree" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Sidebar+Enjoy+up+to+45&m_campaign=Upsell+at+PixelTagManager+Plugin" target="_blank"><?php esc_attr_e('Enjoy up to a 45% discount on monthly plans!','pixel-manager-for-woocommerce'); ?></a>
-                </li>
-              <?php } ?>
+              <li><?php esc_attr_e("Your plan ",'pixel-manager-for-woocommerce'); ?><a class="pmw-pro-bg" href="<?php echo esc_url_raw("admin.php?page=pixel-manager-account"); ?>"><?php echo esc_attr($plan_name); ?></a></li>
+            </ul>
+          </div>
+          <div class="pmw-sec-1 pmw-pro-plan-sell-box">
+            <ul>              
+              <li><?php esc_attr_e("You're using the FREE plan, no license is needed if use only free features. Enjoy! :)","pixel-manager-for-woocommerce"); ?></li>
+              <li><strong><?php esc_attr_e('To unlock complet eCommerce pixels tracking access and enhanced features with using Google Tag Manager','pixel-manager-for-woocommerce'); ?></strong>
+                <a class="pmw-plan_link-btn" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Sidebar+Upgrade+to+Pro&m_campaign=Upsell+at+PixelTagManager+Plugin" target="_blank"><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></a>
+                <a class="pmw-trywithfree" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Sidebar+Enjoy+up+to+45&m_campaign=Upsell+at+PixelTagManager+Plugin" target="_blank"><?php esc_attr_e('See are plans!','pixel-manager-for-woocommerce'); ?></a>
+              </li>              
             </ul>
           </div>
           
@@ -504,13 +507,43 @@ if(!class_exists('PMW_AdminHelper')):
           <div class="pmw-sec-2">
             <ul>
               <li><a target="_blank" href="https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf" class="pmw_link-list-link"><?php echo esc_attr__('Installation Manual', 'pixel-manager-for-woocommerce'); ?></a></li>
-              <li><?php echo esc_attr__('( Nedd Help?, mail to support@growcommerce.io )', 'pixel-manager-for-woocommerce'); ?></li>
+              <li><?php echo esc_attr__('( Need help? Email support@growcommerce.io )', 'pixel-manager-for-woocommerce'); ?></li>
             </ul>
           </div>
         </div>
       </div>
       <?php
       return ob_get_clean();
+    }
+
+    public function pmw_pixels_license_key_check($license_key){
+      $PMW_API = new PMW_AdminAPIHelper();
+      $license_key = sanitize_text_field($license_key);
+      $status = "0";
+      if($license_key != ""){
+        $fields = array(
+          "license_key" => $license_key
+        );
+        $store_id = $this->get_store_id();
+        if($store_id != ""){          
+          $data = array(
+            "store_id" => sanitize_text_field($store_id),
+            "website" => esc_url_raw(get_site_url()),
+            "license_key" => $fields["license_key"],
+            "status" => $status
+          );
+          $args = array(
+            'timeout' => 10000,
+            'headers' => array(
+              'Authorization' => "Bearer PMDZCXJL==",
+              'Content-Type' => 'application/json'
+            ),
+          'body' => wp_json_encode($data)
+          );
+          $PMW_API->pmw_api_call("license/update", $args);
+          $PMW_API->update_store_api_data();          
+        }
+      }
     }
     
   }

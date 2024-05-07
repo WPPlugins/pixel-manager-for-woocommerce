@@ -923,12 +923,12 @@ form#pmw-pixels{width: 80%;}
 .pmw_order-info li label{width: 180px; font-weight: 600; }
 .pmw_order-info li span{margin-bottom: 16px; display: inline-block; vertical-align: middle;}
 .rm-b {margin-bottom: 0;}
-.pmw_rate_us_footer{box-shadow: 0 .2rem 0.2rem rgba(0,0,0,.15); text-align: center;
+.pmw_rate_us_footer{box-shadow: 0 .5rem .3rem rgba(0,0,0,.15); text-align: center;
     margin: 10px 0px 10px 370px;
     display: block;
     padding: 10px 20px;
-    background-color: #ff6366; border-radius:30px 9px 50px 9px; }
-.pmw_rate_us_footer a {color: #f1f1f1; font-size: 15px; }
+    background-color: #f4fcff; border-radius:30px 9px 50px 9px; }
+.pmw_rate_us_footer a {color: #3c434a; font-size: 15px; font-style: oblique;}
 .pmw_new_features {
     background-color: #f71a1a;
     padding: 0 2px;
@@ -1520,3 +1520,4 @@ form#pmw-pixels{width: 80%;}
 .hero-section-logo{display: inline-flex;}
 .hero-section-logo img{max-width: 59px;
     padding-top: 5px;}
+.pmw_page label.lbl-facebook_pixel_id{text-transform: none; !important}
