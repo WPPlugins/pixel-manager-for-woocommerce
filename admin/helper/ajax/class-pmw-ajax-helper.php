@@ -113,6 +113,14 @@ if(!class_exists('PMW_AjaxHelper')):
         "google_ads_dynamic_remarketing" => array(
           "is_enable" => isset($_POST["google_ads_dynamic_remarketing_is_enable"])?sanitize_text_field($_POST["google_ads_dynamic_remarketing_is_enable"]):false
         ),
+        "axeptio" => array(
+          "project_id" => isset($_POST["axeptio_project_id"])?sanitize_text_field($_POST["axeptio_project_id"]):"",
+          "is_enable" => isset($_POST["axeptio_is_enable"])?sanitize_text_field($_POST["axeptio_is_enable"]):false,
+          "cookies_version" => isset($_POST["axeptio_cookies_version"])?sanitize_text_field($_POST["axeptio_cookies_version"]):"",
+          "cookies_consent_us" => isset($_POST["axeptio_cookies_consent_us"])?sanitize_text_field($_POST["axeptio_cookies_consent_us"]):"",
+          "cookies_consent_uk" => isset($_POST["axeptio_cookies_consent_uk"])?sanitize_text_field($_POST["axeptio_cookies_consent_uk"]):"",
+          "cookies_consent_cn" => isset($_POST["axeptio_cookies_consent_cn"])?sanitize_text_field($_POST["axeptio_cookies_consent_cn"]):""
+        ),
         "privecy_policy" => array(
           "is_theme_plugin_list" => isset($_POST["is_theme_plugin_list"])?sanitize_text_field($_POST["is_theme_plugin_list"]):0,
           "privecy_policy" => 1
@@ -316,6 +324,13 @@ if(!class_exists('PMW_AjaxHelper')):
       }
       if(!isset($pixels_option["fb_conversion_api"]["is_enable"]) || $pixels_option["fb_conversion_api"]["is_enable"] ==""){
         $pixels_option["fb_conversion_api"]["is_enable"] = false;
+      }
+      //axeptio
+      if(!isset($pixels_option["axeptio"]["project_id"]) || $pixels_option["axeptio"]["project_id"] ==""){
+        $pixels_option["axeptio"]["is_enable"] = false;
+      }
+      if(!isset($pixels_option["axeptio"]["is_enable"]) || $pixels_option["axeptio"]["is_enable"] ==""){
+        $pixels_option["axeptio"]["is_enable"] = false;
       }
       return $pixels_option;
     }

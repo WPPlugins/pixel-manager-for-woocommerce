@@ -39,9 +39,9 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
       <div class="pmw_form-wrapper pmw_form-wrapper_freevsprow pmw_form-row">
         <div class="pmw_form-group pmw_freevsprow">
           <div class="pmw-pricing-plan mb-3">
-            <h1><?php esc_attr_e("Embark on your eCommerce journey with our Pro Plan, Priced at just $9.","pixel-manager-for-woocommerce"); ?></h1>
+            <h1><?php esc_attr_e("Boost your tracking capabilities by upgrading to our Pro Plan, starting at just $9.","pixel-manager-for-woocommerce"); ?></h1>
             <div class="frrtopro">
-              <h3><?php esc_attr_e('Unlock significant savings with our annual plan! Get up to a 50% discount on yearly plans!','pixel-manager-for-woocommerce'); ?></h3>
+              <h3><?php esc_attr_e('Unlock our best savings offer with our annual plan! Get up to a 50% discount on yearly plans!','pixel-manager-for-woocommerce'); ?></h3>
             </div>
             <br>
             <div class="switch-wrapper">
@@ -67,9 +67,10 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <span class="h5 per-site"><?php esc_attr_e('$4.1/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
                   <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=172&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+BUSINESS+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
-                  <ul>                    
+                  <ul>     
                     <li><?php esc_attr_e('Use on 1 Site','pixel-manager-for-woocommerce'); ?></li>
-                    <li><?php esc_attr_e('Google Analytics 4 Tracking','pixel-manager-for-woocommerce'); ?></li>
+                   <li><?php esc_attr_e('Google Consent Mode v2 with Axeptio Integration','pixel-manager-for-woocommerce'); ?></li>
+                   <li><?php esc_attr_e('Google Analytics 4 Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Form Submission Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Ads Conversion Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Ads Enhanced Conversion Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -98,9 +99,10 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <span class="h5 per-site"><?php esc_attr_e('$2.5/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
                   <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=174&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISE+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
-                  <ul>                    
+                  <ul>
                     <li><?php esc_attr_e('Use on 5 Sites','pixel-manager-for-woocommerce'); ?></li>
-                   <li><?php esc_attr_e('Google Analytics 4 Tracking','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Google Consent Mode v2 with Axeptio Integration','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Google Analytics 4 Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Form Submission Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Ads Conversion Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Ads Enhanced Conversion Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -129,8 +131,9 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <span class="h5 per-site"><?php esc_attr_e('$1.0/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
                   <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=183&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISEPLUS+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
-                  <ul>                    
+                  <ul>
                     <li><?php esc_attr_e('Use on 20 Sites','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Google Consent Mode v2 with Axeptio Integration','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Analytics 4 Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Form Submission Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Ads Conversion Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -161,8 +164,9 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <span class="h5 per-site"><?php esc_attr_e('$9/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
                   <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=95&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+BUSINESS+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
-                  <ul>                    
+                  <ul>
                     <li><?php esc_attr_e('Use on 1 Site','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Google Consent Mode v2 with Axeptio Integration','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Analytics 4 Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Form Submission Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Ads Conversion Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -191,8 +195,9 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <span class="h5 per-site"><?php esc_attr_e('$5/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
                   <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=96&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISE+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
-                  <ul>                    
+                  <ul>
                     <li><?php esc_attr_e('Use on 5 Sites','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Google Consent Mode v2 with Axeptio Integration','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Analytics 4 Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Form Submission Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Ads Conversion Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -221,8 +226,9 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                   <span class="h5 per-site"><?php esc_attr_e('$2/month per website','pixel-manager-for-woocommerce'); ?></span>
                   <div class="custom-separator my-3 mx-auto bg-primary"></div>
                   <a target="_blank" href="<?php echo esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=185&utm_source=Plugin+WordPress+Screen&utm_medium=FreeVsPro+ENTERPRISEPLUS+Monthly&m_campaign=Upsell+at+PixelTagManager+Plugin"); ?>" class="pmw_btn pmw_btn-fill pay-subscription"><?php esc_attr_e('Get Started','pixel-manager-for-woocommerce'); ?></a>
-                  <ul>                    
+                  <ul>
                     <li><?php esc_attr_e('Use on 20 Sites','pixel-manager-for-woocommerce'); ?></li>
+                    <li><?php esc_attr_e('Google Consent Mode v2 with Axeptio Integration','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Analytics 4 Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Form Submission Tracking','pixel-manager-for-woocommerce'); ?></li>
                     <li><?php esc_attr_e('Google Ads Conversion Tracking','pixel-manager-for-woocommerce'); ?></li>
@@ -348,6 +354,13 @@ if(!class_exists('PMW_PixelsFreeVsPro')){
                 <tr>
                   <td><?php esc_attr_e('Complet eCommerce tracking','pixel-manager-for-woocommerce'); ?></td>
                   <td><span class="free plan-no"></span></td>
+                  <td><span class="paid1-plan-yes"></span></td>
+                  <td><span class="paid2-plan-yes"></span></td>
+                  <td><span class="paid3-plan-yes"></span></td>
+                </tr>
+                <tr>
+                  <td><?php esc_attr_e('Google Consent Mode v2 with Axeptio Integration','pixel-manager-for-woocommerce'); ?></td>
+                  <td><span class="free plan-yes"></span>(Limited)</td>
                   <td><span class="paid1-plan-yes"></span></td>
                   <td><span class="paid2-plan-yes"></span></td>
                   <td><span class="paid3-plan-yes"></span></td>

@@ -57,12 +57,11 @@ if ( ! class_exists( 'PMW_Header' ) ) {
       				</section>
 			      	<section class="hero-section-banner">			  					    
 								<div class="hero-caption">
-								  <h1><?php echo esc_attr__('Integrate GA4, Google Ads, Facebook, TikTok, and other pixels, including Facebook Conversion API through the utilization of Google Tag Manager.', 'pixel-manager-for-woocommerce'); ?></h1>						  
+								  <h1><?php echo esc_attr__('Integrate GA4, Google Ads, Facebook, TikTok, and other pixels, including Facebook Conversion API through the utilization of Google Tag Manager.', 'pixel-manager-for-woocommerce'); ?></h1>
 								</div>
-							    
 						    <div class="pmw-top-pro-btn">
 						    	<a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_price_plan_link());?>"><?php echo esc_attr__('Upgrade to Pro', 'pixel-manager-for-woocommerce'); ?></a>
-						    </div>					  				
+						    </div>
 							</section>
 						</section>
 				<?php } ?>
@@ -71,14 +70,14 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 		      		<section class="hero-section-logo">
       					<a target="_blank" href="<?php echo esc_url_raw($this->get_pmw_website_link());?>product/pixel-tag-manager-for-woocommerce/?utm_source=Plugin+WordPress+Screen&utm_medium=Top+Logo+Img&m_campaign=Upsell+at+PixelTagManager+Plugin" class=""><img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/pixel-icon.png"); ?>" alt="rate-us" /></a>
       				</section>
-      				<section class="hero-section-banner">			  					    
+      				<section class="hero-section-banner">
 								<div class="hero-caption">
-								  <h1><?php echo esc_attr__('Action Required - The free plugin version does not include the pro-featured code. Please install the PRO plugin version for access to enhanced features.', 'pixel-manager-for-woocommerce'); ?></h1>						  
-								</div>						    
+								  <h1><?php echo esc_attr__('Action Required - The free plugin version does not include the pro-featured code. Please install the PRO plugin version for access to enhanced features.', 'pixel-manager-for-woocommerce'); ?></h1>
+								</div>
 						    <div class="pmw-top-pro-btn">
 						    	<a class="pmw_btn pmw_btn-light-default-pro" href="<?php echo esc_url_raw("https://growcommerce.io/docs/wp-pro-plugins/pixel-tag-manager-for-woocommerce/trunk/pro-pixel-manager-for-woocommerce.zip"); ?>" download><?php echo esc_attr__('Download PRO', 'pixel-manager-for-woocommerce'); ?></a>
 						    </div>
-						  </section>				  				
+						  </section>
 						</section>
 					<?php } ?>
 					<div class="pmw_rate_us_header">
@@ -87,7 +86,6 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 				</div>
 				<section class="pmw_section-tabbing">
         	<div class="pmw_container">
-
 			<?php			
 		}
 
@@ -114,6 +112,11 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 	  		),'pixel-manager-account'=>array(
 	  			'title'=>__('Account', 'pixel-manager-for-woocommerce'),
 	  			'css-icon'=>'pmw_icon-account',
+	  			'icon'=>'',
+	  			'acitve_icon'=>''
+	  		),'pixel-manager-documentation'=>array(
+	  			'title'=>__('Documentation', 'pixel-manager-for-woocommerce'),
+	  			'css-icon'=>'pmw_icon-documentation',
 	  			'icon'=>'',
 	  			'acitve_icon'=>''
 	  		),'pixel-manager-support'=>array(
@@ -212,9 +215,8 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 				</div>
 				<div class="pmw_section-tab-box">
 				<?php
-			}			
+			}
 		}
-
 	}
 }
 new PMW_Header();

@@ -375,7 +375,7 @@ if(!class_exists('PMW_AdminHelper')):
     public function pmw_add_admin_notices(){
       $notice_css = '
         /* Custom CSS for WordPress Admin Notice */
-        .offer_092023, .offer_freevspro {
+        .offer_092023, .offer_freevspro, .axeptio_052024 {
             border-left: 4px solid #0073aa;
             padding: 20px;
             background-color: #ffffff;
@@ -419,6 +419,16 @@ if(!class_exists('PMW_AdminHelper')):
       wp_add_inline_style('wp-admin', $notice_css);
       $notices = $this->get_pmw_admin_notices();
       $pixels_option = $this->get_pmw_pixels_option();
+      /**** axeptio ****/
+      $notice_id = "axeptio_052024";
+      if( !isset($notices[$notice_id]) && !pmw_is_pro_version){        
+        $html = '<img src="'.esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/axeptio.png").'" alt="Axeptio Image"><div><h3>Google started requiring Consent Mode v2 from March 2024.</h3><span class="text">Enable Google Consent Mode V2 seamlessly through Axeptio Integration. Customize default consent settings for three regions: US, UK, and China</span><a href="admin.php?page=pixel-manager#axeptio_project_id"><b><u>Enable Google Consent Mode v2</u></b></a></div>';
+        $notices[$notice_id] = array(
+          "is_active" => true,
+          "created_at" => "2024-05-07",
+          "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
+        );
+      }
       //****Offer 1 ****
       $notice_id = "offer_freevspro";
       if( !isset($notices[$notice_id]) && !pmw_is_pro_version ){        
@@ -492,12 +502,12 @@ if(!class_exists('PMW_AdminHelper')):
             </ul>
           </div>
           <div class="pmw-sec-1 pmw-pro-plan-sell-box">
-            <ul>              
+            <ul>
               <li><?php esc_attr_e("You're using the FREE plan, no license is needed if use only free features. Enjoy! :)","pixel-manager-for-woocommerce"); ?></li>
               <li><strong><?php esc_attr_e('To unlock complet eCommerce pixels tracking access and enhanced features with using Google Tag Manager','pixel-manager-for-woocommerce'); ?></strong>
                 <a class="pmw-plan_link-btn" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Sidebar+Upgrade+to+Pro&m_campaign=Upsell+at+PixelTagManager+Plugin" target="_blank"><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></a>
                 <a class="pmw-trywithfree" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Sidebar+Enjoy+up+to+45&m_campaign=Upsell+at+PixelTagManager+Plugin" target="_blank"><?php esc_attr_e('See are plans!','pixel-manager-for-woocommerce'); ?></a>
-              </li>              
+              </li>
             </ul>
           </div>
           

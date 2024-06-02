@@ -85,6 +85,11 @@ if(!class_exists('PMW_Pixels')){
       $tiktok_pixel_id = isset($pixels_option['tiktok_pixel']['pixel_id'])?$pixels_option['tiktok_pixel']['pixel_id']:"";
       $tiktok_pixel_is_enable = isset($pixels_option['tiktok_pixel']['is_enable'])?$pixels_option['tiktok_pixel']['is_enable']:"";
 
+      //axeptio
+      $axeptio_project_id = isset($pixels_option['axeptio']['project_id'])?$pixels_option['axeptio']['project_id']:"";
+      $axeptio_is_enable = isset($pixels_option['axeptio']['is_enable'])?$pixels_option['axeptio']['is_enable']:"";
+      $axeptio_cookies_version = isset($pixels_option['axeptio']['cookies_version'])?$pixels_option['axeptio']['cookies_version']:"";
+
       $privecy_policy = isset($pixels_option['privecy_policy']['privecy_policy'])?$pixels_option['privecy_policy']['privecy_policy']:"";
       $is_theme_plugin_list = isset($pixels_option['privecy_policy']['is_theme_plugin_list'])?$pixels_option['privecy_policy']['is_theme_plugin_list']:"0";
       $fields = [
@@ -479,6 +484,74 @@ if(!class_exists('PMW_Pixels')){
             ]
           ]
         ],
+        "section_axeptio" => [    
+          [
+            "type" => "section",
+            "label" => __("Cookies Consents Settings", "pixel-manager-for-woocommerce"),
+            "class" => "consents_section_setting",
+          ]
+        ],
+        "sub_section_axeptio" => [    
+          [
+            "type" => "sub_section",
+            "label" => __("Axeptio (Beta)", "pixel-manager-for-woocommerce"),
+            "label_img" => "axeptio.png",
+            "class" => "axeptio_sub_section_setting",
+          ]
+        ],
+        "axeptio" => [    
+          [
+            "type" => "text_with_switch",
+            "is_pro_featured" => true,
+            "is_pro_text" => "Upgrade to Pro",
+            "pro_utm_text"=> "PRO+Axeptio+Cookies+Pixel+Settings",
+            "label" => __("Project ID", "pixel-manager-for-woocommerce"),
+            //"label_img" => "facebook_pixel.png",
+            "note"  => __("Enable Google Consent Mode v2 and provide Project ID (Ex.: 65ebb7949d4cb03e6e037a17).", "pixel-manager-for-woocommerce"),
+            "name" => "axeptio_project_id",
+            "id" => "axeptio_project_id",
+            "value" => $axeptio_project_id,
+            "placeholder" => __("Project ID", "pixel-manager-for-woocommerce"),
+            "class" => "axeptio_project_id"
+          ],[
+            "type" => "switch_with_text",
+            "name" => "axeptio_is_enable",
+            "id" => "axeptio_is_enable",
+            "value" => $axeptio_is_enable,
+            "class" => "axeptio_is_enable",
+            "tooltip" =>[
+              "title" => __("How do I create a Axeptio Project ID?", "pixel-manager-for-woocommerce"),
+              "link_title" => __("Installation Manual", "pixel-manager-for-woocommerce"),
+              "link" => "https://admin.axeptio.eu/projects"
+            ]
+          ]
+        ],
+        "axeptio_cookies_version" => [    
+          [
+            "type" => "text",
+            "label" => __("Cookies Version(optional)", "pixel-manager-for-woocommerce"),
+            "note"  => __("Cookies Version", "pixel-manager-for-woocommerce"),
+            "name" => "axeptio_cookies_version",
+            "id" => "axeptio_cookies_version",
+            "value" => $axeptio_cookies_version,
+            "is_pro_featured" => true,
+            "is_pro_text" => "Upgrade to Pro",
+            "pro_utm_text"=> "PRO+Axeptio+Cookies+Version+Pixel+Settings",
+            "placeholder" => __(".", "pixel-manager-for-woocommerce"),
+            "class" => "axeptio_cookies_version",
+            "tooltip" =>[
+              "title" => __("String identifier of the version of Cookie configuration that should be loaded. If this parameter is omitted, then it's the \"pages\" property in the configuration that gets parsed in case of multiple cookies configurations.", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ],
+        "axeptio_setting" => [    
+          [
+            "type" => "axeptio_setting",
+            "label" => __("Axeptio setting", "pixel-manager-for-woocommerce"),
+            "class" => "axeptio_setting",
+            "value" => isset($pixels_option["axeptio"])?$pixels_option["axeptio"]:[]
+          ]
+        ],
         "hidden" => [
           [
             "type" => "hidden",
@@ -506,10 +579,6 @@ if(!class_exists('PMW_Pixels')){
           ]
         ]
       ];
-      if($this->is_pro_version){
-        unset($fields["section_freevspro"]);
-        unset($fields["section_freevspro_features"]);
-      }
       $form = array("name" => "pmw-pixels", "id" => "pmw-pixels", "method" => "post", "class" => "pmw-pixels-from");
       $this->add_form_fields($fields, $form);
       /**
@@ -684,16 +753,16 @@ if(!class_exists('PMW_Pixels')){
               }, 1000);
             }
             jQuery(".pmw_show").on("click", function () {
-              jQuery("#show-all-features").toggleClass("active");
-              if(jQuery("#show-all-features").hasClass('active')){
-                jQuery(".pmw_show").addClass("active");
-                jQuery(".pmw_show").html("Hide the \"FREE VS PRO\" comparison.");
+              jQuery(this).next("#show-all-features").toggleClass("active");
+              let line_title = jQuery(this).attr("data-title");
+              if(jQuery(this).next("#show-all-features").hasClass('active')){
+                jQuery(this).addClass("active");
+                jQuery(this).html("Hide "+line_title);
               }else{
-                jQuery(".pmw_show").removeClass("active");
-                jQuery(".pmw_show").html("Display the \"FREE VS PRO\" comparison.");
+                jQuery(this).removeClass("active");
+                jQuery(this).html(line_title);
               }
             });
-
             jQuery(".pmw_side_menu_list li").on("click", function () {
               var id = jQuery(this).attr("data-id");
               jQuery(".pmw_side_menu_list li").removeClass("active");
@@ -725,13 +794,13 @@ if(!class_exists('PMW_Pixels')){
                 jQuery("#fb_conversion_api_is_enable").prop('checked', false);                 
               }else if(jQuery(this).val() == ""){
                 jQuery(this).parent().parent().parent().removeClass("active");
-                var id = jQuery(this).attr("id").replace("id","is_enable");
+                var id = jQuery(this).attr("id").replace("project_id","is_enable").replace("id","is_enable");
                 jQuery("#"+id).prop('checked', false);
               }else if(jQuery(this).val() != "" && ( jQuery(this).attr("id") == "fb_conversion_api_token")){
                 //var id = jQuery(this).attr("id").replace("id","is_enable");
                 jQuery("#fb_conversion_api_is_enable").prop('checked', true);                 
               }else if(jQuery(this).val() != ""){
-                var id = jQuery(this).attr("id").replace("id","is_enable");
+                var id = jQuery(this).attr("id").replace("project_id","is_enable").replace("id","is_enable");
                 jQuery("#"+id).prop('checked', true);                 
               }
             });

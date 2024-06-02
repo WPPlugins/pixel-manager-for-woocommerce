@@ -271,7 +271,7 @@ class PMW_PixelManagerJS {
     return decodeURIComponent(results[2].replace(/\+/g, ' '));
   }
   isFacebookConversionAPIEnable(){
-    if(this.PixelManagerOptions.hasOwnProperty("fb_conversion_api") && this.PixelManagerOptions.fb_conversion_api.is_enable && this.PixelManagerOptions.fb_conversion_api.api_token != ""){
+    if(this.PixelManagerOptions.hasOwnProperty("fb_conversion_api") && this.PixelManagerOptions.fb_conversion_api.is_enable){
       return true;
     }else{
       return false;

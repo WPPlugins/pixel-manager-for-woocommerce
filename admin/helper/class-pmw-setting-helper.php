@@ -63,6 +63,8 @@ if(!class_exists('PMW_SettingHelper')):
                   $this->add_hidden_fiels($value);
                 }else if($value['type'] == "freevspro_features") {
                   $this->add_freevspro_features($value);
+                }else if($value['type'] == "axeptio_setting") {
+                  $this->add_axeptio_setting($value);
                 }/*else if($value['type'] == "line_item") {
                   $this->add_line_item($value);
                 }*/
@@ -118,8 +120,8 @@ if(!class_exists('PMW_SettingHelper')):
       ?>
       <div class="pmw_row-title pmw_row-title-absolute ml-2"></div>
       <div class="plan-list">
-        <span class="pmw_show"><?php esc_attr_e('Display the "FREE VS PRO" comparison.','pixel-manager-for-woocommerce'); ?></span>
-        <div id="show-all-features" class="pmw_price-table-wrapper">
+        <span class="pmw_show" data-title='FREE VS PRO comparison'><?php esc_attr_e('FREE VS PRO comparison','pixel-manager-for-woocommerce'); ?></span>
+        <div id="show-all-features" class="show-all-features pmw_price-table-wrapper">
           <table>
             <thead>
               <tr>
@@ -229,6 +231,73 @@ if(!class_exists('PMW_SettingHelper')):
         <?php
       }
     }*/
+    public function add_axeptio_setting(array $args){      
+      $label = $this->get_array_val($args, "label");
+      $class = $this->get_array_val($args, "class");
+      $axeptio_option = $this->get_array_val($args, "value");
+      $region_consent_mode = [
+        "us" => "United States",
+        "uk" => "United Kingdom",
+        "cn" => "China"
+      ];
+      foreach ($region_consent_mode as $key => $value) {
+        $consent_val = isset($axeptio_option["cookies_consent_$key"])?$axeptio_option["cookies_consent_$key"]:"";
+        $fields["axeptio_cookies_consent_.$key"] = [    
+          [
+            "type" => "text",
+            "label" => __("Granted Consent for Region $value", "pixel-manager-for-woocommerce"),
+            "note"  => __("Granted Consent - Ex. analytics_storage, ad_storage, ad_user_data, ad_personalization", "pixel-manager-for-woocommerce"),
+            "name" => "axeptio_cookies_consent_$key",
+            "id" => "axeptio_cookies_consent_$key",
+            "value" => $consent_val,
+            "is_pro_featured" => true,
+            "is_pro_only" => true,
+            "is_pro_text" => "Upgrade to Pro",
+            "pro_utm_text"=> "PRO+Enable+Form+Submission+Tracking+Pixel+Settings",
+            "placeholder" => __("analytics_storage, ad_storage, ad_user_data, ad_personalization", "pixel-manager-for-woocommerce"),
+            "class" => "axeptio_cookies_consent_$key",
+            "tooltip" =>[
+              "title" => __("Granted Consent Types (comma separated)", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ];
+      }
+      ?>
+      <div class="pmw_row-title pmw_row-title-absolute ml-2"></div>
+      <div class="plan-list">
+        <span class="pmw_show" data-title="Axeptio more setting"><?php esc_attr_e('Axeptio more setting','pixel-manager-for-woocommerce'); ?></span>
+        <div id="show-all-features" class="show-all-features pmw-sub-table-wrapper">
+          <h3 class="pmw-title ml-2 mt-2"><?php esc_attr_e('Google Consent Mode V2 - Default Granted Consent Settings','pixel-manager-for-woocommerce'); ?></h3>
+          <?php
+          foreach($fields as $key => $pixel_fields){
+            if(empty($pixel_fields)){
+              continue;
+            }
+            ?>
+            <div class="pmw_form-row">
+              <div class="pmw_form-group ">
+              <?php
+              foreach($pixel_fields as $key => $value){
+                if(isset($value['type'])){
+                  if($value['type'] == "section") {
+                    $this->add_section($value);
+                  }else if($value['type'] == "sub_section") {
+                    $this->add_sub_section($value);
+                  }else if($value['type'] == "text") {
+                    $this->add_text_fiels($value);
+                  }
+                }
+              }
+              ?>
+              </div>
+            </div>
+            <?php
+          }
+          ?>
+        </div>                
+      </div>         
+      <?php      
+    }
     public function add_text_fiels(array $args){
       $name = $this->get_array_val($args, "name");
       if($name != ""){

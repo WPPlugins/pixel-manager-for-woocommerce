@@ -271,7 +271,7 @@ if(!class_exists('PMW_PixelHelper')):
 	  public function pmw_call_fb_conversions_api_events($args, $options){
 	    try {
 	      if(!empty($args) && isset($options['fb_conversion_api']['is_enable']) && $options['fb_conversion_api']['is_enable'] ){
-	      	$fb_api_version = "v15.0";
+	      	$fb_api_version = "v16.0";
 			
 				$fb_pixel_id = (isset($options['facebook_pixel']['pixel_id']))?$options['facebook_pixel']['pixel_id']:"";
 				$fb_conversion_api_token = (isset($options['fb_conversion_api']['api_token']))?$options['fb_conversion_api']['api_token']:"";
@@ -292,7 +292,7 @@ if(!class_exists('PMW_PixelHelper')):
 	          'headers' =>$header,
 	          'method' => 'POST',
 	          'body' => $args_req
-	        );    
+	        );
 	        wp_remote_post($url, $args_api);
 	        // Retrieve information
 	        //$request =

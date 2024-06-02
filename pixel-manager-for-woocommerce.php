@@ -12,10 +12,10 @@
  * @package           Pixel_Manager_For_Woocommerce
  *
  * @wordpress-plugin
- * Plugin Name:       Pixel Tag Manager for WooCommerce (PTM) - All-in-One Tracking Solution for Google Analytics 4 and More
+ * Plugin Name:       Pixel Tag Manager for WooCommerce - All-in-One Tracking Solution for Google Analytics 4 and More
  * Plugin URI:        https://wordpress.org/plugins/pixel-manager-for-woocommerce/
- * Description:       Pixel Tag Manager for WooCommerce (PTM) is a powerful tool designed to monitor crucial eCommerce events. It seamlessly integrates with various tracking platforms such as Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel. This integration enables efficient data collection, providing valuable insights into customer behavior. These insights can be leveraged to create targeted audiences for your advertising campaigns, ensuring the success of your ad campaigns.
- * Version:           1.4.4
+ * Description:       Pixel Tag Manager for WooCommerce is a powerful tool designed to monitor essential eCommerce events seamlessly. The Pixel Tag Manager integrates smoothly with various tracking platforms, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel. This integration facilitates efficient data collection, offering valuable insights into customer behavior. By leveraging these insights, you can create targeted audiences for advertising campaigns, ensuring their success.
+ * Version:           1.5.0
  * Author:            GrowCommerce
  * Author URI:        https://growcommerce.io/
  * License:           GPL-2.0+
@@ -40,7 +40,7 @@ if ( ! defined( 'WPINC' ) ) {
  * First check the PRO plugin and need to remove it
  **/
 if( ! defined( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION' ) ){
-	define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.4.4' );
+	define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.5.0' );
 }
 if( ! defined( 'PMW_API_URL' ) ){
   define( 'PMW_API_URL', 'https://growcommerceapi.com/api/' );

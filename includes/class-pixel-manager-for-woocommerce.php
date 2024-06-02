@@ -66,7 +66,6 @@ class Pixel_Manager_For_Woocommerce {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-pixel-manager-for-woocommerce-admin.php';
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/pixels/class-pixel.php';
 		$this->loader = new Pixel_Manager_For_Woocommerce_Loader();
-
 	}
 
 	/**

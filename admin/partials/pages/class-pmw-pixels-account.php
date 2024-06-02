@@ -27,6 +27,7 @@ if(!class_exists('PMW_PixelsAccount')){
       $this->license_key = $this->get_license_key($this->api_store);
       $this->plan_name = $this->get_plan_name($this->api_store);
       if($this->license_key != ""){
+        /* deactivet the plan to allow user to use free plugin */
         $this->pmw_pixels_license_key_check($this->license_key);
         $this->api_store = (object)$this->get_pmw_api_store();
         $this->is_pro_version = $this->pmw_is_pro_version($this->api_store);
@@ -58,15 +59,15 @@ if(!class_exists('PMW_PixelsAccount')){
           <h3><?php esc_attr_e('Super savings!!','pixel-manager-for-woocommerce'); ?></h3> 
           <section class="hero-section-banner">                      
             <div class="hero-caption">
-              <h1><?php echo esc_attr__('Embark on your eCommerce journey with our Pro Plan, priced at just $9.', 'pixel-manager-for-woocommerce'); ?></h1>             
+              <h1><?php echo esc_attr__('Boost your tracking capabilities by upgrading to our Pro Plan, starting at just $9.', 'pixel-manager-for-woocommerce'); ?></h1>             
             </div>                
             <div class="pmw-top-pro-btn">
               <a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_pmw_website_link().'checkout/?product=pixel-tag-manager-for-woocommerce&plan=95&utm_source=Plugin+WordPress+Screen&utm_medium=Account+Page+Buy+Now&m_campaign=Upsell+at+PixelTagManager+Plugin');?>"><?php echo esc_attr__('Buy Now', 'pixel-manager-for-woocommerce'); ?></a>
             </div>                    
           </section> 
           <div class="frrtopro">
-            <h3><?php esc_attr_e('Pro plugin:','pixel-manager-for-woocommerce'); ?></h3>              
-            <p><?php esc_attr_e("Your current plan is the FREE version. To unlock full eCommerce tracking and access enhanced features, consider upgrading to the PRO plan, which one integrated using Google Tag Manager.","pixel-manager-for-woocommerce"); ?></p>
+            <h3><?php esc_attr_e('Upgrade to Pro:','pixel-manager-for-woocommerce'); ?></h3>              
+            <p><?php esc_attr_e("Unlock Enhanced eCommerce tracking and access advanced features by upgrading from the FREE version to the PRO plan, seamlessly integrated using Google Tag Manager.","pixel-manager-for-woocommerce"); ?></p>
             <a class="pmw-plan_link-btn" href="<?php echo esc_url_raw($this->get_price_plan_link());?>&utm_source=Plugin+WordPress+Screen&utm_medium=Account+Page+Upgrade+to+Pro&m_campaign=Upsell+at+PixelTagManager+Plugin" target="_blank"><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></a>
           </div>
         </div>
@@ -97,7 +98,7 @@ if(!class_exists('PMW_PixelsAccount')){
           <div class="pmw_form-group pmw-active-key-steps pmw-hide">
             <div class="frrtopro">
               <h3><?php esc_attr_e('To activate the License key:','pixel-manager-for-woocommerce'); ?></h3>
-              <p><?php esc_attr_e("Acquire our Pro Plan, and on the same page, you'll have the option to input the license key.","pixel-manager-for-woocommerce"); ?><p>
+              <p><?php esc_attr_e("Acquire our Pro Plan, download the pro plugin, and on the same page, you'll have the option to add the license key.","pixel-manager-for-woocommerce"); ?><p>
             </div>
           </div>
         </div>
@@ -136,7 +137,6 @@ if(!class_exists('PMW_PixelsAccount')){
       ?>
       <script type="text/javascript">
         jQuery("#pmw_active_key_steps_btn").on("click", function (event) {
-          console.log("call");
           event.preventDefault();
           jQuery(".pmw-active-key-steps").toggleClass("pmw-hide");
         });

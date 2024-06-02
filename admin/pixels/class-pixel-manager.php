@@ -74,18 +74,22 @@ if(!class_exists('PMW_PixelManager')):
     }
 
     public function inject_gtm_data_layer(){
+      $gtm_container_id = "GTM-MCCBWXSG";
+      if(isset($this->options["axeptio"]["project_id"]) && isset($this->options["axeptio"]["is_enable"]) && $this->options["axeptio"]["project_id"] != "" && $this->options["axeptio"]["is_enable"]){
+        $gtm_container_id = "GTM-5VKL3CXJ";
+      }
       ?><!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>let ptm_gtm_container_id = '<?php echo $gtm_container_id; ?>'; (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MCCBWXSG');
+})(window,document,'script','dataLayer',ptm_gtm_container_id);
   document.addEventListener('DOMContentLoaded', function () {
     // Create a new noscript element
     var noscriptElement = document.createElement('noscript');
     // Create a new iframe element for the GTM noscript tag
     var iframeElement = document.createElement('iframe');
-    iframeElement.src = 'https://www.googletagmanager.com/ns.html?id=GTM-MCCBWXSG';
+    iframeElement.src = 'https://www.googletagmanager.com/ns.html?id='+ptm_gtm_container_id;
     iframeElement.height = '0';
     iframeElement.width = '0';
     iframeElement.style.display = 'none';
@@ -103,7 +107,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       unset($this->options["privecy_policy"]);
       unset($this->options["user"]);
       $set_options = $this->options;
-      unset($set_options["fb_conversion_api"]);
+      if(isset($set_options["fb_conversion_api"]["api_token"])){
+        unset($set_options["fb_conversion_api"]["api_token"]);
+      }
       $EventOptions = array(
         "time" => strtotime("now")
       );

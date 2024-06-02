@@ -7,10 +7,10 @@ Author URI: https://growcommerce.io/
 Donate link:
 Tags: google analytics 4, google ads conversion, facebook pixel, dynamic retargeting, facebook conversion API
 Requires at least: 3.5.0
-Tested up to: 6.4.1
+Tested up to: 6.5.2
 Requires PHP: 5.2.4
-Stable tag: 1.4.4
-Version: 1.4.4
+Stable tag: 1.5.0
+Version: 1.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,9 +22,11 @@ The Pixel Tag Manager for WooCommerce plugin offers automated eCommerce event tr
 
 This plugin empowers eCommerce businesses to monitor crucial user events, providing valuable insights into customer behavior. By harnessing this data, you can effectively create targeted audiences for your advertising campaigns, enhancing the overall success of your ad campaigns.
 
+Google Consent Mode V2 support
+
 By enabling the Facebook Conversion API, you can significantly lower your cost per action due to improved event matching, enhanced measurement of ad performance, and better attribution throughout your customer's entire journey.
 
-For WooCommerce store owners, the experience of tracking eCommerce events is made seamless by the Pixel Tag Manager plugin. This tool effectively tracks all events through the utilization of Google Tag Manager. The Pixel Tag Manager plugin is proficient in monitoring a wide range of eCommerce events, including Page Views, Item Views, Item List Views, Add to Cart (both on product listings and individual product pages), Remove from Cart, Checkout Initiation, Checkout Steps, Order Conversions (such as Purchases and Thank You page visits), Customer Searches, and other customizable events. This ensures support for specific pixels, offering comprehensive eCommerce event tracking capabilities.
+For WooCommerce store owners, tracking eCommerce events becomes seamless with the Pixel Tag Manager plugin. This tool effectively tracks all events through the utilization of Google Tag Manager. The Pixel Tag Manager plugin is proficient in monitoring a wide range of eCommerce events, including Page Views, Item Views, Item List Views, Add to Cart (both on product listings and individual product pages), Remove from Cart, Checkout Initiation, Checkout Steps, Order Conversions (such as Purchases and Thank You page visits), Customer Searches, and other customizable events. This ensures support for specific pixels, offering comprehensive eCommerce event tracking capabilities.
 
 == 💡The key benefit of Pixel Tag Manager for WooCommerce is its lightweight code, ensuring no impact on your site speed. ==
 
@@ -61,6 +63,7 @@ For WooCommerce store owners, the experience of tracking eCommerce events is mad
 * Twitter Ads Pixel tracking
 * TikTok Ads Pixel tracking
 * ROAS Ad spend supported for TikTok Ads pixel tracking
+* Integrate Axeptio seamlessly with Google Consent Mode v2 for easy to manage cookie consent banners with no coding required.
 
 ###Free Features
 
@@ -75,6 +78,7 @@ For WooCommerce store owners, the experience of tracking eCommerce events is mad
 * Snapchat Pixel Ads tracking
 * Twitter Ads Pixel tracking
 * TikTok Ads Pixel tracking
+* Integrate Axeptio seamlessly with Google Consent Mode v2 for easy to manage cookie consent banners with no coding required.
 
 ###Installation
 
@@ -83,7 +87,9 @@ The Pixel Tag Manager plugin offers seamless integration with various tracking p
 For additional assistance, refer to our plugin documentation or contact our support team.
 
 ###Documentation 
-Documentation of the plugin, [Open the documentation](https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf)
+Documentation of the plugin, [Open the Documentation](https://growcommerce.io/doc/pixel-tag-manager/)
+
+PDF Documentation of the plugin, [Open the documentation](https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf)
 
 ###Privacy & Terms
 When the user is onboard the first time via adding his email or changing the email on the pixels setting page before saving any data user needs to allow Privacy & Terms. Please check our plugins and website Privacy & Terms via the link below.
@@ -107,23 +113,23 @@ Check our plugin [documentation](https://growcommerce.io/docs/pixel-manager-for-
 = What is Bing Ads? =
 Bing Ads also known as Microsoft Advertising (formerly Bing Ads, Microsoft adCenter and MSN adCenter) is a service that provides pay per click advertising on the Bing, Yahoo!, and DuckDuckGo search engines.
 
-= How to create a Facebook pixel id? =
-For create Facebook pixel id, see the article- https://www.facebook.com/business/help/952192354843755?id=1205376682832142
+= How to create a Facebook pixel ID? =
+For create Facebook pixel ID, see the article- https://www.facebook.com/business/help/952192354843755?id=1205376682832142
 
-= How to create a Pinterest pixel id? =
-To create Pinterest pixel id, see the article - https://developers.pinterest.com/docs/tag/conversion/#basecode
+= How to create a Pinterest pixel ID? =
+To create Pinterest pixel ID, see the article - https://developers.pinterest.com/docs/tag/conversion/#basecode
 
-= How to create a Snapchat pixel id? =
-To create Snapchat pixel id, see the article - https://businesshelp.snapchat.com/s/article/pixel-website-install?language=en_US
+= How to create a Snapchat pixel ID? =
+To create Snapchat pixel ID, see the article - https://businesshelp.snapchat.com/s/article/pixel-website-install?language=en_US
 
-= How to create a Bing Ads pixel id (UET tag id)? =
-To create Bing Ads pixel id (UET tag id), see article - https://help.ads.microsoft.com/#apex/ads/en/56682/-1
+= How to create a Bing Ads pixel ID (UET tag id)? =
+To create Bing Ads pixel ID (UET tag id), see article - https://help.ads.microsoft.com/#apex/ads/en/56682/-1
 
-= How to create a Twitter pixel id? =
-To create Twitter pixel id, see the article - https://business.twitter.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites.html
+= How to create a Twitter pixel ID? =
+To create Twitter pixel ID, see the article - https://business.twitter.com/en/help/campaign-measurement-and-analytics/conversion-tracking-for-websites.html
 
-= How to create a TikTok pixel id? =
-To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article?aid=10021
+= How to create a TikTok pixel ID? =
+To create TikTok pixel ID, see the article - https://ads.tiktok.com/help/article?aid=10021
 
 == Screenshots ==
 1. Google Analytics 4 (GA4) and Google Ads Settings
@@ -132,8 +138,15 @@ To create TikTok pixel id, see the article - https://ads.tiktok.com/help/article
 4. Other Pixels
 5. User onboard and pixel settings screen.
 6. Advanced Options settings
+7. Google Consent Mode V2 with Axeptio (Cookies Consents Banner)
 
 == Changelog ==
+
+= 1.5.0 - 07/05/2024 =
+* Enabled seamless integration of Axeptio cookie banner with the Google Tag Manager, easy to integration, not required any code.
+* Google Consent Mode V2 support with the Axeptio
+* Introduced inbuilt documentation accessible through an embedded iframe on the GrowCommerce platform, facilitating easy management and continuous improvement of documentation resources.
+
 = 1.4.4 - 03/03/2024 =
 * Added compatibility to facilitate the tracking of multiple Facebook pixel IDs.
 
