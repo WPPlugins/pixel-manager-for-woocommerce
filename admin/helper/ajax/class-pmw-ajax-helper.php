@@ -71,10 +71,10 @@ if(!class_exists('PMW_AjaxHelper')):
           if (isset($api_rs->error) && $api_rs->error == '' ) {
             if(isset($api_rs->data->license_key) && $api_rs->data->license_key != '' ){
               if(isset($api_rs->data->status) && $api_rs->data->status == 1){
-                echo wp_send_json( array("error" => false, 'message'=> "Your license key is activated.") );
+                echo wp_send_json( array("error" => false, 'message'=> __("Your license key is activated.", "pixel-manager-for-woocommerce")) );
               }else{
                 //$this->update_plan_paid_to_free();
-                echo wp_send_json( array("error" => false, 'message'=> "Your license key is dseactivated.") );
+                echo wp_send_json( array("error" => false, 'message'=> __("Your license key is dseactivated.", "pixel-manager-for-woocommerce")) );
               }
             }else{
               echo wp_send_json( array("error" => false, 'message'=> $api_rs->mesg) );

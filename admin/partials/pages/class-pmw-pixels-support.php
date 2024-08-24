@@ -16,12 +16,6 @@ if(!defined('ABSPATH')){
 if(!class_exists('PMW_PixelsSupport')){
   class PMW_PixelsSupport extends PMW_AdminHelper{
     public function __construct( ) {
-      $this->req_int();
-      $this->load_html();
-    }
-    public function req_int(){
-    }
-    protected function load_html(){
       $this->page_html();
     }
     /**
@@ -40,6 +34,5 @@ if(!class_exists('PMW_PixelsSupport')){
       <?php
       exit;
     }
-
   }
 }

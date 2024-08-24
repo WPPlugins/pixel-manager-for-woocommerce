@@ -22,7 +22,7 @@ if(!class_exists('PMW_Pixels')){
       $this->api_store = (object)$this->get_pmw_api_store();
       $this->is_pro_version = $this->pmw_is_pro_version($this->api_store);
       $this->plan_name = $this->get_plan_name($this->api_store);
-      $this->req_int();
+      //$this->req_int();
       $this->load_html();
     }
     public function req_int(){
@@ -494,7 +494,7 @@ if(!class_exists('PMW_Pixels')){
         "sub_section_axeptio" => [    
           [
             "type" => "sub_section",
-            "label" => __("Axeptio (Beta)", "pixel-manager-for-woocommerce"),
+            "label" => __("Axeptio", "pixel-manager-for-woocommerce"),
             "label_img" => "axeptio.png",
             "class" => "axeptio_sub_section_setting",
           ]

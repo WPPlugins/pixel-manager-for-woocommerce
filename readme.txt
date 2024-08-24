@@ -1,16 +1,18 @@
-=== Pixel Tag Manager for WooCommerce - All-in-One Tracking Solution for Google Analytics 4, Google Ads, Facebook and More ===
+=== Pixel Tag Manager for WooCommerce - Google Analytics 4, Google Ads, and More Pixels ===
 Contributors: growcommerce
-Plugin Name: Pixel Tag Manager for WooCommerce - All-in-One Tracking Solution for Google Analytics 4, Google Ads, Facebook, and More
+Plugin Name: Pixel Tag Manager for WooCommerce - Google Analytics 4, Google Ads, and More Pixels
 Plugin URI: 
 Author: GrowCommerce
 Author URI: https://growcommerce.io/
 Donate link:
 Tags: google analytics 4, google ads conversion, facebook pixel, dynamic retargeting, facebook conversion API
 Requires at least: 3.5.0
-Tested up to: 6.5.2
+Tested up to: 6.5.3
+WC requires at least: 4.0
+WC tested up to: 8.9.1
 Requires PHP: 5.2.4
-Stable tag: 1.5.0
-Version: 1.5.0
+Stable tag: 1.5.1
+Version: 1.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +143,9 @@ To create TikTok pixel ID, see the article - https://ads.tiktok.com/help/article
 7. Google Consent Mode V2 with Axeptio (Cookies Consents Banner)
 
 == Changelog ==
+= 1.5.1 - 02/06/2024 =
+* Rename the plugin name
+* User Interface (UI) and code Enhancement 
 
 = 1.5.0 - 07/05/2024 =
 * Enabled seamless integration of Axeptio cookie banner with the Google Tag Manager, easy to integration, not required any code.

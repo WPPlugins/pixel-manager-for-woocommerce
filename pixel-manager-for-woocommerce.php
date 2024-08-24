@@ -12,10 +12,10 @@
  * @package           Pixel_Manager_For_Woocommerce
  *
  * @wordpress-plugin
- * Plugin Name:       Pixel Tag Manager for WooCommerce - All-in-One Tracking Solution for Google Analytics 4 and More
+ * Plugin Name:       Pixel Tag Manager for WooCommerce - Google Analytics 4, Google Ads, and More Pixels
  * Plugin URI:        https://wordpress.org/plugins/pixel-manager-for-woocommerce/
  * Description:       Pixel Tag Manager for WooCommerce is a powerful tool designed to monitor essential eCommerce events seamlessly. The Pixel Tag Manager integrates smoothly with various tracking platforms, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads, Facebook Pixel, Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel. This integration facilitates efficient data collection, offering valuable insights into customer behavior. By leveraging these insights, you can create targeted audiences for advertising campaigns, ensuring their success.
- * Version:           1.5.0
+ * Version:           1.5.1
  * Author:            GrowCommerce
  * Author URI:        https://growcommerce.io/
  * License:           GPL-2.0+
@@ -23,7 +23,7 @@
  * Text Domain:       pixel-manager-for-woocommerce
  * Domain Path:       /languages
  * WC requires at least: 3.7.0
- * WC tested up to: 8.3.1
+ * WC tested up to: 8.9.1
  */
 
 // If this file is called directly, abort.
@@ -40,7 +40,7 @@ if ( ! defined( 'WPINC' ) ) {
  * First check the PRO plugin and need to remove it
  **/
 if( ! defined( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION' ) ){
-	define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.5.0' );
+	define( 'PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION', '1.5.1' );
 }
 if( ! defined( 'PMW_API_URL' ) ){
   define( 'PMW_API_URL', 'https://growcommerceapi.com/api/' );

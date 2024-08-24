@@ -3,17 +3,6 @@
  * Name: Cookie Consent Management
  * Version:  1.0
  */
-//  implement CCM /uk-cookie-consent/ (200k) -> doesn't allow cookies to be disabled
-//  implement CCM /auto-terms-of-service-and-privacy-policy/ (100k)
-//  implement CCM /complianz-gdpr/ (100k)
-//  implement CCM /eu-cookie-law/ (100k) -> doesn't set a non tracking cookie. bad programming overall
-//  /gdpr-cookie-compliance/ (100k)
-//  /cookiebot/ (60k) -> no cookie or filter based third party tracking opt out
-//  /gdpr/ (30k) -> not possible to implement since users can choose their own cookie names
-//  /gdpr-framework/ (30k)
-//  /wf-cookie-consent/ (20k)
-//  /responsive-cookie-consent/ (3k)
-//  /surbma-gdpr-proof-google-analytics/ (1k)
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly
 }
@@ -22,8 +11,6 @@ class PMW_CookieConsentManagement {
   // check if third party cookie prevention is active
   public function is_cookie_prevention_active(){
     $cookie_prevention = false;
-    // use filter to set default to activate prevention
-    // add_filter( 'wgact_cookie_prevention', '__return_true' );
     // later, turn it off in order to allow cookies in case they have been actively approved
     $cookie_prevention = apply_filters_deprecated('wgact_cookie_prevention', [$cookie_prevention], '1.10.4', 'pmw_cookie_prevention');
     $cookie_prevention = apply_filters('pmw_cookie_prevention', $cookie_prevention);

@@ -134,12 +134,6 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 	  			'acitve_icon'=>''
 	  		);
 	  	}
-	  	/*'pixel-manager-rate-us'=>array(
-	  			'title'=>__('Rate Us', 'pixel-manager-for-woocommerce'),
-	  			'css-icon'=>'pmw_icon-rateus',
-	  			'icon'=>'',
-	  			'acitve_icon'=>''
-	  		)*/
 	  	return apply_filters('wc_order_menu_list', $menu_list, $menu_list);
 	  }
 		/**

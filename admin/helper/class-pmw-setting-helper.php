@@ -542,7 +542,7 @@ if(!class_exists('PMW_SettingHelper')):
             </div>          
           <?php }?>
           </div>
-          <div class="custom-control custom-switch <?php echo $disable; echo esc_attr($class); ?>">
+          <div class="custom-control custom-switch <?php echo esc_attr($disable); echo esc_attr($class); ?>">
             <input type="checkbox"  <?php echo esc_attr($disable); echo esc_attr($checked); ?> name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" value="1" class="pmw_custom-control-input pmw_switch">
             <label class="pmw_custom-control-label" for="<?php echo esc_attr($id); ?>"></label>            
           </div>

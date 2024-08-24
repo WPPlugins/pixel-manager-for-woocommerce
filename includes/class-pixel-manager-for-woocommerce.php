@@ -138,7 +138,7 @@ class Pixel_Manager_For_Woocommerce {
 	public function pmw_plugin_action_links($links) {
 		$deactivate_link = $links['deactivate'];
     unset($links['deactivate']);
-    $links[] = '<a href="' . get_admin_url(null, 'admin.php?page=pixel-manager') . '">Settings</a>';
+    $links[] = '<a href="' . get_admin_url(null, 'admin.php?page=pixel-manager') . '">'.__("Settings", "pixel-manager-for-woocommerce").'</a>';
     $links['deactivate'] = $deactivate_link;
     return $links;
 	}

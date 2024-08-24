@@ -186,22 +186,5 @@ if(!class_exists('PMW_PixelItemFunction')):
       }
     }
 
-    /*protected function has_order_bought( $order, $value = 0 ){
-      global  $wpdb ;
-      // Based on user ID (registered users)      
-      if ( is_numeric( $value ) ) {
-          $meta_key = '_customer_user';
-          $meta_value = ( $value == 0 ? (int) get_current_user_id() : (int) $value );
-      } else {
-          $meta_key = '_billing_email';
-          $meta_value = sanitize_email( $value );
-      }
-      
-      $paid_order_statuses = array_map( 'esc_sql', wc_get_is_paid_statuses() );
-      $count = $wpdb->get_var( $wpdb->prepare( "\n SELECT COUNT(p.ID) FROM {$wpdb->prefix}posts AS p\n        INNER JOIN {$wpdb->prefix}postmeta AS pm ON p.ID = pm.post_id\n        WHERE p.post_status IN ( 'wc-" . implode( "','wc-", $paid_order_statuses ) . "' )\n        AND p.post_type LIKE 'shop_order'\n        AND p.ID <> {$order->get_id()}\n        AND pm.meta_key = '%s'\n        AND pm.meta_value = %s\n        LIMIT 1\n    ", $meta_key, $meta_value ) );
-      // Return a boolean value based on orders count
-      return ( $count > 0 ? true : false );
-    }*/
-
 	}
 endif;

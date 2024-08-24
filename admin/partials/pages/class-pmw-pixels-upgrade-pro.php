@@ -15,38 +15,23 @@ if(!defined('ABSPATH')){
 }
 if(!class_exists('PMW_PixelsUpgradePro')){
 	class PMW_PixelsUpgradePro extends PMW_AdminHelper{
-    protected $price_plan_link;
     public function __construct( ) {
-      $this->price_plan_link = $this->get_price_plan_link();
-      $this->req_int();
-      $this->load_html();
-    }
-    public function req_int(){
-    }
-    protected function load_html(){
       $this->page_html();
-      //$this->page_js();
     }
     /**
      * Page HTML
      **/
     protected function page_html(){
-      //wp_redirect($this->price_plan_link);
       ?>
       <script type="text/javascript">          
        var a = document.createElement("a");
-        a.href = "<?php echo $this->price_plan_link; ?>";
+        a.href = "<?php echo esc_url_raw($this->get_price_plan_link()); ?>";
         document.body.appendChild(a);
         a.click();
         a.remove();        
       </script>
       <?php
       exit;
-    }
-    /**
-     * Page JS
-     **/
-    protected function page_js(){
     }
 	}
 }

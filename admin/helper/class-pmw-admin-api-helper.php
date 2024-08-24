@@ -74,7 +74,7 @@ if(!class_exists('PMW_AdminAPIHelper')):
       if($country_data){
         $country_data_array = explode(":", $country_data);
       }
-      $store_data = $store_data = array(
+      $store_data = array(
         'store_info' => array(
           'country_code' => (isset($country_data_array[0]))?$country_data_array[0]:$country_data,
           'state_code' => (isset($country_data_array[1]))?$country_data_array[1]:"",
