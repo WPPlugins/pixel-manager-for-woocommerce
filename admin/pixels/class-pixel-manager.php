@@ -18,6 +18,7 @@ if(!class_exists('PMW_PixelManager')):
     protected $options;
     protected $PixelItemFunction;
     public $PixelManagerDataLayer = array();
+    public $PTMEnhanceConversionData;
     protected $version;
     protected $PMW_AdminHelper;
     protected $api_store;
@@ -157,6 +158,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
         window.PixelManagerDataLayer = window.PixelManagerDataLayer || [];
         window.PixelManagerDataLayer.push({data:<?php echo json_encode($this->PixelManagerDataLayer); ?>});
+        window.PTMEnhanceConversionData = <?php echo json_encode($this->PTMEnhanceConversionData); ?>;
+        /**
+         * start GTM for Google Analytics with GTM
+         **/
         window.addEventListener('load', call_ga4_data_layer,true);
         function call_ga4_data_layer(){ 
           var PMW_JS = new PMW_PixelManagerJS();
@@ -169,11 +174,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         if( $this->PixelItemFunction->get_order_from_order_received_page() ) {
           $order = $this->PixelItemFunction->get_order_from_order_received_page();        
           $order_items = $order->get_items();
-          if( is_user_logged_in() ) {
+          /*if( is_user_logged_in() ) {
             $user = get_current_user_id();
           }else{
             $user = $order->get_billing_email();
-          }
+          }*/
           if(!empty($order_items)){
             foreach((array)$order_items as $order_item){
               $product_id = $this->PixelItemFunction->get_variation_id_or_product_id($order_item->get_data(), true);
@@ -197,10 +202,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "currency"        => $order->get_currency(),
             "payment_method"  => $order->get_payment_method()
           );
-          $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $order_data );
-          
-          $this->PixelManagerDataLayer['checkout']['enhance_conversion_user_data'] = $this->get_user_data();
-          
+          $this->PixelManagerDataLayer['checkout'] = array_merge( $this->PixelManagerDataLayer['checkout'], $order_data );          
+          $this->PTMEnhanceConversionData = $this->get_user_data();          
           ?>
           <script type="text/javascript" data-pagespeed-no-defer data-cfasync="false">
             window.addEventListener('load', call_purchase,true);

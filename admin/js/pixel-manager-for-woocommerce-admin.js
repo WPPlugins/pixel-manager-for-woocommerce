@@ -63,9 +63,6 @@ var pmw_helper = {
 			      document.getElementById("pixels_save_action").value = "pmw_check_privecy_policy";
 					/*end */
       	}
-      	if( f_data.action == "pmw_pixels_integration_save"){
-      		document.getElementById("pixels_save_integration").disabled = false;
-      	}
       	if (response.error === false && response.hasOwnProperty('message') && response.message != "" ) {         
 	        this_var.add_message("success", "Success",  response.message);
 	        //refresh page after license keu update
@@ -116,7 +113,7 @@ var pmw_helper = {
       var data = jQuery("#pmw-pixels").serializeArray();
       pmw_helper.pmw_ajax_call(data);
 		});
-		jQuery("#pmw_accept_privecy_policy").on("click", function () {
+		jQuery("#pmw_accept_privecy_policy").on("click", function (event) {
       event.preventDefault();
       pmw_helper.close_privacy_popup();
       if(document.getElementById("ch_is_theme_plugin_list").checked){
@@ -140,19 +137,7 @@ var pmw_helper = {
       jQuery(this).toggleClass("active");
       jQuery(this).next('.pmw_slide-down-area').slideToggle();
     });
-    /* pixels page => pmw_pixels_integration_save */
-		jQuery("#pmw-pixels-integration").on("submit", function( event ){
-			event.preventDefault();
-			document.getElementById("pixels_save_integration").disabled = true;
-      var data = jQuery("#pmw-pixels-integration").serializeArray();
-      pmw_helper.pmw_ajax_call(data);
-		});
-    /* support page */
-		/*jQuery("#pmw-pixels-support").on("submit", function( event ){
-			event.preventDefault();
-			var data = jQuery("#pmw-pixels-support").serializeArray();
-      pmw_helper.pmw_ajax_call(data);
-		});*/
+    
 		/* Activate License Key- Account Page */
 		jQuery("#pmw-pixels-licensekey").on("submit", function( event ){
 			event.preventDefault();

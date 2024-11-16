@@ -21,13 +21,23 @@ if(!class_exists('PMW_SettingHelper')):
         $method = $this->get_array_val($form, "method");
         $class = $this->get_array_val($form, "class");
         ?>
-        <div class="pmw_form-wrapper" id="sec-<?php echo esc_attr($id); ?>">
+        
         <form name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" method="<?php echo esc_attr($method); ?>" class="<?php echo esc_attr($class); ?>">
         <?php
         foreach($fields as $key => $pixel_fields){
           if(empty($pixel_fields)){
             continue;
           }
+
+          /**
+           * Manage tab HTML
+           */
+          if(isset($pixel_fields['type']) && $pixel_fields['type'] == "tab") {
+            $this->add_tab($pixel_fields);
+          }else if(isset($pixel_fields['type']) && $pixel_fields['type'] == "tab_end") {
+            echo "</div>";
+          }
+
           if(isset($pixel_fields[0]["type"]) && $pixel_fields[0]["type"] != "hidden") {
             $active_class ="";
           ?>
@@ -80,7 +90,6 @@ if(!class_exists('PMW_SettingHelper')):
         ?>
         <input type="hidden" name="pmw_ajax_nonce" id="pmw_ajax_nonce" value="<?php echo wp_create_nonce( 'pmw_ajax_nonce' ); ?>">
         </form>
-        </div>
         <?php
       }
     }
@@ -90,6 +99,12 @@ if(!class_exists('PMW_SettingHelper')):
       }else if ($default != "") {
         return $default;
       }
+    }
+    public function add_tab(array $args){
+      $name = $this->get_array_val($args, "name");
+      ?>
+      <div class="pmw_form-wrapper" id="sec-<?php echo esc_attr($name); ?>">
+      <?php
     }
     public function add_section(array $args){
       $class = $this->get_array_val($args, "class");
@@ -688,7 +703,7 @@ if(!class_exists('PMW_SettingHelper')):
         $label = $this->get_array_val($args, "label", "Save");
         ?>
         <div class="action_button">
-          <button name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" class="pmw_btn pmw_btn-fill <?php echo esc_attr($class); ?>"><?php echo esc_attr($label); ?></button>
+          <button name="<?php echo esc_attr($name); ?>" id="<?php echo esc_attr($id); ?>" class="pmw_btn pmw_btn-fill <?php echo esc_attr($class); ?>"><div id="pmw_loader"></div><?php echo esc_attr($label); ?></button>
         </div>
         <?php
       }

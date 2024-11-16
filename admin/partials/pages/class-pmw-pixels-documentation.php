@@ -28,7 +28,7 @@ if(!class_exists('PMW_PixelsDocumentation')){
       //echo $this->get_store_id();
       ?>
        <div class="grow-doc-iframe"> 
-        <iframe src="<?php echo esc_url_raw("https://growcommerce.io/doc/pixel-manager/");?>" style="height: 850px;" width="100%" frameborder="0"></iframe>
+        <iframe src="<?php echo esc_url_raw("https://growcommerce.io/doc/pixel-manager/");?>" width="100%" frameborder="0"></iframe>
       </div>
       <?php
     }

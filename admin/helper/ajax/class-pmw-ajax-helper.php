@@ -18,7 +18,6 @@ if(!class_exists('PMW_AjaxHelper')):
       $this->includes();
       $this->PMW_API = new PMW_AdminAPIHelper();
       add_action('wp_ajax_pmw_pixels_save', array($this,'pmw_pixels_save') );
-      add_action('wp_ajax_pmw_pixels_integration_save', array($this,'pmw_pixels_integration_save') );
       add_action('wp_ajax_pmw_check_privecy_policy', array($this,'pmw_check_privecy_policy') );
       add_action('wp_ajax_pmw_pixels_license_key_save', array($this,'pmw_pixels_license_key_save') );
       add_action('wp_ajax_pmw_notice_dismiss', array($this,'pmw_notice_dismiss') );
@@ -113,6 +112,11 @@ if(!class_exists('PMW_AjaxHelper')):
         "google_ads_dynamic_remarketing" => array(
           "is_enable" => isset($_POST["google_ads_dynamic_remarketing_is_enable"])?sanitize_text_field($_POST["google_ads_dynamic_remarketing_is_enable"]):false
         ),
+        "integration" => array(           
+          "exclude_tax_ordertotal" => isset($_POST["exclude_tax_ordertotal"])?sanitize_text_field($_POST["exclude_tax_ordertotal"]):false,
+          "exclude_shipping_ordertotal" => isset($_POST["exclude_shipping_ordertotal"])?sanitize_text_field($_POST["exclude_shipping_ordertotal"]):false,
+          "send_product_sku" => isset($_POST["send_product_sku"])?sanitize_text_field($_POST["send_product_sku"]):false
+        ),
         "axeptio" => array(
           "project_id" => isset($_POST["axeptio_project_id"])?sanitize_text_field($_POST["axeptio_project_id"]):"",
           "is_enable" => isset($_POST["axeptio_is_enable"])?sanitize_text_field($_POST["axeptio_is_enable"]):false,
@@ -156,13 +160,6 @@ if(!class_exists('PMW_AjaxHelper')):
           $store_data = array();
           $pixels_option = $this->filter_pixels_option($pixels_option);       
           $pixels_option = apply_filters("pmw_pixels_option_before_save", $pixels_option);
-          $old_pixels_option = $this->get_pmw_pixels_option();
-          
-          /* save old advance setting*/
-          $integration = isset($old_pixels_option['integration'])?$old_pixels_option['integration']:"";
-          if(!empty($integration)){
-            $pixels_option["integration"] = $integration;
-          }
           $this->save_pmw_pixels_option($pixels_option);
           $api_rs = $this->PMW_API->save_product_store($pixels_option, 1);
           if (!empty($api_rs) && isset($api_rs->error) && $api_rs->error == '' && isset($api_rs->data) ) {
@@ -202,36 +199,7 @@ if(!class_exists('PMW_AjaxHelper')):
         exit;
       }
     }
-    /**
-     * Save Pixel integration data sanitize
-     **/
-    public function get_post_pmw_pixels_integration_option_sanitize(){
-      return array(           
-        "exclude_tax_ordertotal" => isset($_POST["exclude_tax_ordertotal"])?sanitize_text_field($_POST["exclude_tax_ordertotal"]):false,
-        "exclude_shipping_ordertotal" => isset($_POST["exclude_shipping_ordertotal"])?sanitize_text_field($_POST["exclude_shipping_ordertotal"]):false,
-        "send_product_sku" => isset($_POST["send_product_sku"])?sanitize_text_field($_POST["send_product_sku"]):false
-      );
-    }
-    /**
-     * Save Pixel integration data
-     **/
-    public function pmw_pixels_integration_save(){
-      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field($_POST["pmw_ajax_nonce"]):"";
-      if($this->admin_safe_ajax_call($ajax_nonce, 'pmw_ajax_nonce')){
-        $integration_option = $this->get_post_pmw_pixels_integration_option_sanitize();
-        $pixels_option = $this->get_pmw_pixels_option();
-        if(!is_array($pixels_option)){
-          $pixels_option = array();
-        }
-        $pixels_option["integration"] = $integration_option;
-        $this->save_pmw_pixels_option($pixels_option);
-        echo wp_send_json( array("error" => false, 'message' => __("Your settings are saved.", "pixel-manager-for-woocommerce")) );
-        exit;        
-      }else{
-        echo wp_send_json( array("error" => true, 'message' => __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
-        exit;
-      }
-    }
+
     /**
      * Check AJAX nonce
      **/

@@ -89,7 +89,7 @@ if(!class_exists('PMW_AdminHelper')):
       if( empty($string) ){
         return true;
       }
-      $re = '/^\d{14,16}$/m';
+      $re = '/^\d{14,16}(?:,\d{14,16})*$/m';
       return $this->validate_with_regex( $re, $string );
     }
 

@@ -43,6 +43,7 @@ if(!class_exists('PMW_Pixels')){
         <ul class="pmw_side_menu_list">
           <li class="active" data-id="sec-pmw-pixels"><i class="pmw_icon pmw_icon-setting"></i></li>
           <li data-id="sec-pmw-pixels-integration"><img src="<?php echo esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/integration.png"); ?>" alt="integration"></li>
+          <li data-id="sec-pmw-pixels-cookies"><i class="pmw_icon pmw_icon-cookies"></i></li>
         </ul>
       </div>
       <?php
@@ -84,7 +85,10 @@ if(!class_exists('PMW_Pixels')){
 
       $tiktok_pixel_id = isset($pixels_option['tiktok_pixel']['pixel_id'])?$pixels_option['tiktok_pixel']['pixel_id']:"";
       $tiktok_pixel_is_enable = isset($pixels_option['tiktok_pixel']['is_enable'])?$pixels_option['tiktok_pixel']['is_enable']:"";
-
+      
+      /**
+       * Cookies settings
+       **/
       //axeptio
       $axeptio_project_id = isset($pixels_option['axeptio']['project_id'])?$pixels_option['axeptio']['project_id']:"";
       $axeptio_is_enable = isset($pixels_option['axeptio']['is_enable'])?$pixels_option['axeptio']['is_enable']:"";
@@ -92,7 +96,19 @@ if(!class_exists('PMW_Pixels')){
 
       $privecy_policy = isset($pixels_option['privecy_policy']['privecy_policy'])?$pixels_option['privecy_policy']['privecy_policy']:"";
       $is_theme_plugin_list = isset($pixels_option['privecy_policy']['is_theme_plugin_list'])?$pixels_option['privecy_policy']['is_theme_plugin_list']:"0";
+      
+      /**
+       * Advance settings
+       **/
+      $exclude_tax_ordertotal = isset($pixels_option['integration']['exclude_tax_ordertotal'])?$pixels_option['integration']['exclude_tax_ordertotal']:"";
+      $exclude_shipping_ordertotal = isset($pixels_option['integration']['exclude_shipping_ordertotal'])?$pixels_option['integration']['exclude_shipping_ordertotal']:"";
+      $send_product_sku = isset($pixels_option['integration']['send_product_sku'])?$pixels_option['integration']['send_product_sku']:"";
+
       $fields = [
+        "tab_pixels" =>[
+          "type" => "tab",
+          "name" => "pmw-pixels"
+        ],
         "section_account" => [    
           [
             "type" => "section",
@@ -484,6 +500,84 @@ if(!class_exists('PMW_Pixels')){
             ]
           ]
         ],
+        "hidden" => [
+          [
+            "type" => "hidden",
+            "name" => "privecy_policy",
+            "id" => "privecy_policy",
+            "value" => $privecy_policy
+          ],[
+            "type" => "hidden",
+            "name" => "is_theme_plugin_list",
+            "id" => "is_theme_plugin_list",
+            "value" => $is_theme_plugin_list
+          ],[
+            "type" => "hidden",
+            "id" => "pixels_save_action",
+            "name" => "action",
+            "value" => "pmw_check_privecy_policy"
+          ]
+        ],
+        "tab_end_pixels" => [ 
+          "type" => "tab_end"          
+        ],
+        "tab_integration" => [
+          "type" => "tab",
+          "name" => "pmw-pixels-integration"
+        ],
+        "section_pixels_integration" => [    
+          [
+            "type" => "section",
+            "label" => __("Advanced Options", "pixel-manager-for-woocommerce"),
+            "class" => "pixel_section_setting",
+          ]
+        ],
+        "send_product_sku" => [    
+          [
+            "type" => "switch",
+            "label" => __("Send Product SKU instead of ID", "pixel-manager-for-woocommerce"),
+            "name" => "send_product_sku",
+            "id" => "send_product_sku",
+            "value" => $send_product_sku,
+            "class" => "send_product_sku",
+            "tooltip" =>[
+              "title" => __("Activate this feature to send product SKU information for remarketing and eCommerce tracking.", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ],
+        "exclude_tax_ordertotal" => [    
+          [
+            "type" => "switch",
+            "label" => __("Exclude tax from order revenue", "pixel-manager-for-woocommerce"),
+            "name" => "exclude_tax_ordertotal",
+            "id" => "exclude_tax_ordertotal",
+            "value" => $exclude_tax_ordertotal,
+            "class" => "exclude_tax_ordertotal",
+            "tooltip" =>[
+              "title" => __("Activate this feature to exclude tax from the order total variable.", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ],
+        "exclude_shipping_ordertotal" => [    
+          [
+            "type" => "switch",
+            "label" => __("Exclude shipping from order revenue", "pixel-manager-for-woocommerce"),
+            "name" => "exclude_shipping_ordertotal",
+            "id" => "exclude_shipping_ordertotal",
+            "value" => $exclude_shipping_ordertotal,
+            "class" => "exclude_shipping_ordertotal",
+            "tooltip" =>[
+              "title" => __("Activate this feature to exclude shipping from the order total variable.", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ],
+        "tab_end_integration" => [
+          "type" => "tab_end"
+        ],
+        "tab_cookies" => [
+          "type" => "tab",
+          "name" => "pmw-pixels-cookies"
+        ],
         "section_axeptio" => [    
           [
             "type" => "section",
@@ -552,23 +646,8 @@ if(!class_exists('PMW_Pixels')){
             "value" => isset($pixels_option["axeptio"])?$pixels_option["axeptio"]:[]
           ]
         ],
-        "hidden" => [
-          [
-            "type" => "hidden",
-            "name" => "privecy_policy",
-            "id" => "privecy_policy",
-            "value" => $privecy_policy
-          ],[
-            "type" => "hidden",
-            "name" => "is_theme_plugin_list",
-            "id" => "is_theme_plugin_list",
-            "value" => $is_theme_plugin_list
-          ],[
-            "type" => "hidden",
-            "id" => "pixels_save_action",
-            "name" => "action",
-            "value" => "pmw_check_privecy_policy"
-          ]
+        "tab_end_cookies" => [
+          "type" => "tab_end"
         ],
         "button" => [
           [
@@ -579,82 +658,18 @@ if(!class_exists('PMW_Pixels')){
           ]
         ]
       ];
-      $form = array("name" => "pmw-pixels", "id" => "pmw-pixels", "method" => "post", "class" => "pmw-pixels-from");
-      $this->add_form_fields($fields, $form);
-      /**
-       * Advance settings
-       **/
-      $exclude_tax_ordertotal = isset($pixels_option['integration']['exclude_tax_ordertotal'])?$pixels_option['integration']['exclude_tax_ordertotal']:"";
-      $exclude_shipping_ordertotal = isset($pixels_option['integration']['exclude_shipping_ordertotal'])?$pixels_option['integration']['exclude_shipping_ordertotal']:"";
-      $send_product_sku = isset($pixels_option['integration']['send_product_sku'])?$pixels_option['integration']['send_product_sku']:"";
-      $fields = [
-        "section_pixels" => [    
-          [
-            "type" => "section",
-            "label" => __("Advanced Options", "pixel-manager-for-woocommerce"),
-            "class" => "pixel_section_setting",
-          ]
-        ],
-        "send_product_sku" => [    
-          [
-            "type" => "switch",
-            "label" => __("Send Product SKU instead of ID", "pixel-manager-for-woocommerce"),
-            "name" => "send_product_sku",
-            "id" => "send_product_sku",
-            "value" => $send_product_sku,
-            "class" => "send_product_sku",
-            "tooltip" =>[
-              "title" => __("Activate this feature to send product SKU information for remarketing and eCommerce tracking.", "pixel-manager-for-woocommerce")
-            ]
-          ]
-        ],
-        "exclude_tax_ordertotal" => [    
-          [
-            "type" => "switch",
-            "label" => __("Exclude tax from order revenue", "pixel-manager-for-woocommerce"),
-            "name" => "exclude_tax_ordertotal",
-            "id" => "exclude_tax_ordertotal",
-            "value" => $exclude_tax_ordertotal,
-            "class" => "exclude_tax_ordertotal",
-            "tooltip" =>[
-              "title" => __("Activate this feature to exclude tax from the order total variable.", "pixel-manager-for-woocommerce")
-            ]
-          ]
-        ],
-        "exclude_shipping_ordertotal" => [    
-          [
-            "type" => "switch",
-            "label" => __("Exclude shipping from order revenue", "pixel-manager-for-woocommerce"),
-            "name" => "exclude_shipping_ordertotal",
-            "id" => "exclude_shipping_ordertotal",
-            "value" => $exclude_shipping_ordertotal,
-            "class" => "exclude_shipping_ordertotal",
-            "tooltip" =>[
-              "title" => __("Activate this feature to exclude shipping from the order total variable.", "pixel-manager-for-woocommerce")
-            ]
-          ]
-        ],
-        "hidden" => [
-          [
-            "type" => "hidden",
-            "name" => "action",
-            "value" => "pmw_pixels_integration_save"
-          ]
-        ],
-        "button" => [
-          [
-            "type" => "button",
-            "name" => "pixels_save_integration",
-            "id" => "pixels_save_integration",
-            "class" => "pixels_save"
-          ]
-        ]
-      ];
-      $form = array("name" => "pmw-pixels-advance-setting", "id" => "pmw-pixels-integration", "method" => "post", "class" => "pmw-pixels-from");
-      $this->add_form_fields($fields, $form);
-      echo $this->get_sidebar_html($this->is_pro_version, $this->plan_name);
       ?>
-      
+      <div class="pmw-left-wrapper">
+        <?php
+        $form = array("name" => "pmw-pixels", "id" => "pmw-pixels", "method" => "post", "class" => "pmw-pixels-from");
+        $this->add_form_fields($fields, $form);
+        
+        /**
+         * Sidebar
+         */
+        echo $this->get_sidebar_html($this->is_pro_version, $this->plan_name);
+        ?>
+      </div>
       <div id="pmw_privacy_popup" class="modal fade">
         <div class="modal-dialog modal-dialog-centered">
           <!-- Modal content -->

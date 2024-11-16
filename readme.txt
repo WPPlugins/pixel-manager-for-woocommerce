@@ -7,12 +7,12 @@ Author URI: https://growcommerce.io/
 Donate link:
 Tags: google analytics 4, google ads conversion, facebook pixel, dynamic retargeting, facebook conversion API
 Requires at least: 3.5.0
-Tested up to: 6.5.3
+Tested up to: 6.6.1
 WC requires at least: 4.0
-WC tested up to: 8.9.1
+WC tested up to: 9.2.2
 Requires PHP: 5.2.4
-Stable tag: 1.5.1
-Version: 1.5.1
+Stable tag: 1.5.3
+Version: 1.5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Pixel Tag Manager for WooCommerce is a powerfully monitor eCommerce events with 
 
 == Description ==
 
-The Pixel Tag Manager for WooCommerce plugin offers automated eCommerce event tracking, No need to any coding. This user-friendly tool enables you to initiate pixel tracking within just 2 minutes. Pixel Tag Manager seamlessly tracks eCommerce events across various platforms, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads (Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel.
+The Pixel Tag Manager for WooCommerce plugin offers automated eCommerce event tracking, No need to any coding. This user-friendly tool enables you to initiate pixel tracking within just 2 minutes. Pixel Tag Manager seamlessly tracks eCommerce events across various platforms, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Enhanced Conversion Tracking and Dynamic Remarketing Tracking, Bing Ads (Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel.
 
 This plugin empowers eCommerce businesses to monitor crucial user events, providing valuable insights into customer behavior. By harnessing this data, you can effectively create targeted audiences for your advertising campaigns, enhancing the overall success of your ad campaigns.
 
@@ -84,7 +84,7 @@ For WooCommerce store owners, tracking eCommerce events becomes seamless with th
 
 ###Installation
 
-The Pixel Tag Manager plugin offers seamless integration with various tracking pixels, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Google Ads Enhanced Conversion Tracking, Google Ads Dynamic Remarketing Tracking, Bing Ads (Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel. Customers can easily set up tracking by adding their Pixel ID on the plugin's settings page. Additionally, helpful tooltips with exclamation marks provide guidance on finding and inputting the Pixel ID, and customers have the flexibility to enable or disable specific pixels as needed.
+The Pixel Tag Manager plugin offers seamless integration with various tracking pixels, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Enhanced Conversion Tracking and Dynamic Remarketing Tracking, Bing Ads (Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel. Customers can easily set up tracking by adding their Pixel ID on the plugin's settings page. Additionally, helpful tooltips with exclamation marks provide guidance on finding and inputting the Pixel ID, and customers have the flexibility to enable or disable specific pixels as needed.
 
 For additional assistance, refer to our plugin documentation or contact our support team.
 
@@ -143,6 +143,9 @@ To create TikTok pixel ID, see the article - https://ads.tiktok.com/help/article
 7. Google Consent Mode V2 with Axeptio (Cookies Consents Banner)
 
 == Changelog ==
+= 1.5.3 - 24/08/2024 =
+* Improved UI interface and enhanced conversions tracking for GA4.
+
 = 1.5.1 - 02/06/2024 =
 * Rename the plugin name
 * User Interface (UI) and code Enhancement 
