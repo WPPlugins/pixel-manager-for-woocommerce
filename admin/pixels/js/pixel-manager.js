@@ -27,10 +27,13 @@ class PMW_PixelManagerJS {
       };
       this.is_begin_checkout_fired = false;
       this.is_shipping_fired = false;
+      this.TrackGoogleAdsConversionFormSubmissionsBindings();
     }else{
       this.PixelManagerOptions = PixelManagerOptions;
       this.TrackFormSubmissionsBindings();
+      this.TrackGoogleAdsConversionFormSubmissionsBindings();
     }
+    
     /*var variations = jQuery('.variations_form').data( 'product_variations' );
     var variation = this.get_item_form_items_by_key_val(variations, 'variation_id', 132);*/
   }
@@ -49,6 +52,54 @@ class PMW_PixelManagerJS {
       }
     }
   }
+
+  TrackGoogleAdsConversionFormSubmissionsBindings() {
+    event.preventDefault();
+    const options = this.PixelManagerOptions;
+
+    // Validate required fields for Google Ads form conversion tracking
+    const isEnabled = options.google_ads_form_conversion?.is_enable;
+    const conversionId = options.google_ads_form_conversion?.id;
+    const conversionLabel = options.google_ads_form_conversion?.label;
+    const selector = options.google_ads_form_conversion?.selector;
+
+    console.log(isEnabled, conversionId, conversionLabel, selector);
+
+    // Only proceed if tracking is enabled and all required fields are present
+    if (isEnabled && conversionId && conversionLabel && selector) {
+      // Clean up selector string
+      let formSelectors = selector.replace(/,([^ ])/g, ', $1');
+      const elements = document.querySelectorAll(formSelectors);
+
+      if (elements.length > 0) {
+        elements.forEach(form => {
+          if (form) {
+            form.addEventListener("submit", (event) => this.TrackFormSubmissionsGoogleAds(event));
+          }
+        });
+      }
+    }
+  }
+  TrackFormSubmissionsGoogleAds(event){
+    event.preventDefault();
+    var this_var =  event.currentTarget;
+    var form_name = this_var.getAttribute('aria-label') || this_var.getAttribute('name') || this_var.getAttribute('id');
+    var form_id = this_var.getAttribute('id');
+    var action_url = this_var.getAttribute('action');
+    var page_url = window.location.href;
+    var page_title = document.title;
+    var PMWEvent = {
+        event: "form_conversion",
+        conversion_type: "lead_form_submission",
+        page_title : page_title,
+        form_id: (form_id)?form_id:"",
+        form_name: (form_name)?form_name:"",
+        action_url: (action_url)?action_url:"",
+        page_url: page_url
+      };
+      dataLayer.push(PMWEvent);
+  }
+
   TrackFormSubmissions(event){
     event.preventDefault();
     var this_var =  event.currentTarget;
