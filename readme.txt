@@ -6,12 +6,12 @@ Author: GrowCommerce
 Author URI: https://growcommerce.io/
 Tags: google analytics 4, google ads conversion, facebook pixel, dynamic retargeting, facebook conversion API
 Requires at least: 3.5.0
-Tested up to: 6.8.1
+Tested up to: 6.8.2
 WC requires at least: 4.0
-WC tested up to: 9.8.5
+WC tested up to: 10.1.2
 Requires PHP: 5.2.4
-Stable tag: 1.5.6
-Version: 1.5.6
+Stable tag: 2.0
+Version: 2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,17 +19,40 @@ Pixel Tag Manager for WooCommerce is a powerfully monitor eCommerce events with 
 
 == Description ==
 
-The Pixel Tag Manager for WooCommerce plugin offers automated eCommerce event tracking, No need to any coding. This user-friendly tool enables you to initiate pixel tracking within just 2 minutes. Pixel Tag Manager seamlessly tracks eCommerce events across various platforms, including Google Analytics 4 (GA4), Google Ads Conversion Tracking, Enhanced Conversion Tracking and Dynamic Remarketing Tracking, Bing Ads (Microsoft Advertising), Meta Pixel (Facebook Pixel), Snapchat Pixel, Pinterest Pixel, TikTok Pixel, and Twitter Pixel.
+The Pixel Tag Manager for WooCommerce plugin delivers automated eCommerce event tracking — with no coding required. Setup takes less than 2 minutes, making it easy to start tracking customer behavior and conversions across multiple platforms.
 
-This plugin empowers eCommerce businesses to monitor crucial user events, providing valuable insights into customer behavior. By harnessing this data, you can effectively create targeted audiences for your advertising campaigns, enhancing the overall success of your ad campaigns.
+Pixel Tag Manager seamlessly integrates with: Google Analytics 4 (GA4), Google Ads (Conversion Tracking, Enhanced Conversions, Dynamic Remarketing), Microsoft Advertising (Bing Ads), Meta Pixel (Facebook Pixel), Facebook Conversion API, Snapchat, Pinterest, TikTok, and Twitter.
 
-Google Consent Mode V2 support
+This powerful tool enables WooCommerce store owners to track essential user actions, gain actionable insights, and build highly targeted audiences for advertising campaigns, ultimately driving better ad performance and higher ROI.
 
-By enabling the Facebook Conversion API, you can significantly lower your cost per action due to improved event matching, enhanced measurement of ad performance, and better attribution throughout your customer's entire journey.
+The plugin also supports Google Consent Mode V2, ensuring compliance with privacy regulations. With Facebook Conversion API integration, you can improve event matching, enhance attribution, and reduce cost per action (CPA) throughout the customer journey.
 
-For WooCommerce store owners, tracking eCommerce events becomes seamless with the Pixel Tag Manager plugin. This tool effectively tracks all events through the utilization of Google Tag Manager. The Pixel Tag Manager plugin is proficient in monitoring a wide range of eCommerce events, including Page Views, Item Views, Item List Views, Add to Cart (both on product listings and individual product pages), Remove from Cart, Checkout Initiation, Checkout Steps, Order Conversions (such as Purchases and Thank You page visits), Customer Searches, and other customizable events. This ensures support for specific pixels, offering comprehensive eCommerce event tracking capabilities.
+Using Google Tag Manager, Pixel Tag Manager automatically captures a wide range of WooCommerce events, including:
 
-== 💡The key benefit of Pixel Tag Manager for WooCommerce is its lightweight code, ensuring no impact on your site speed. ==
+* Page Views
+* Product Views 
+* Product List Views
+* Add to Cart (from listings & product pages)
+* Remove from Cart
+* Checkout Initiation & Checkout Steps
+* Purchases / Order Conversions (including Thank You page visits)
+
+**Supported Platforms**
+- Google Analytics 4 (GA4)
+- Google Ads (Conversion, Enhanced Conversion, Dynamic Remarketing)
+- Microsoft Ads
+- Meta Pixel & Facebook Conversion API
+- TikTok, Pinterest, Snapchat, Twitter
+
+**Why It Matters**
+Understanding shopper behavior is at the heart of effective marketing. This plugin automates tracking of critical WooCommerce events (page views, add-to-cart, checkout, purchase, etc.), giving you the insights needed to optimize ad spend and boost ROAS.
+
+**Top Features**
+🚀 **Quick Setup:** Install and add your Pixel IDs in under 2 minutes.
+🛠 **No Coding Needed:** Enable tracking via simple settings with tooltips.
+📊 **Complete Event Coverage:** Automatically tracks add-to-cart, checkout steps, purchases, product views, and more.
+⚡ **Lightweight:** Optimized for speed, minimal impact on your store performance.
+🌍 **Multi-Platform:** Works with all major advertising and analytics platforms.
 
 <strong>Pixel Tag Manager offers integration capabilities for WooCommerce stores.</strong>
 
@@ -45,9 +68,23 @@ For WooCommerce store owners, tracking eCommerce events becomes seamless with th
 * <strong>Twitter Ads Pixel:</strong> Track valuable data for your Twitter advertising campaigns using the Twitter Ads Pixel.
 * <strong>TikTok Ads Pixel:</strong> Track all eCommerce events seamlessly with TikTok Ads.
 
+###GrowInsights360 GA4 Dashboard
+
+GrowInsights360 is a powerful analytics dashboard that helps you visualize and understand your Google Analytics 4 (GA4) data — all in one place. With secure Google OAuth integration, you can easily connect your GA4 account and start monitoring key website metrics. Gain insights across multiple dimensions such as traffic, conversions, user behavior, and performance.
+
+* <strong>Google Analytics Dashboard Overview:</strong> View GA4 insights across multiple timeframes, including Today, This Week, This Month, This Quarter, Last Quarter, This Year, and Last Year.
+* <strong>General Reports:</strong> Access Google Analytics insights across various timeframes to track performance trends over time.
+* <strong>Product Performance Reports:</strong> Get detailed insights with multi-dimensional analysis to understand how individual products are performing on your e-commerce site.
+* <strong>Purchase Journey Reports:</strong> Analyze user journeys across dimensions such as country, device category, language, city, and browser.
+* <strong>Comparison Options:</strong> Each metric includes built-in comparisons to previous periods. (e.g., This Week vs Last Week)
+* <strong>Time-Based Performance & Custom Date Range:</strong> Select from various preset dates or set a custom date range.
+* <strong>Download CSV & PDF:</strong> Export your table data in CSV or PDF format.
+* Clean, intuitive interface
+
 ###Pro Features
 
 * To unlock complete eCommerce pixels tracking access and enhanced features [Upgrade to our Pro version.](https://growcommerce.io/pricings/)
+* GrowInsights360 GA4 Dashboard (FREE Version)
 * Implement all tracking using Google Tag Manager [(PRO)](https://growcommerce.io/pricings/)
 * Google Analytics 4 (GA4) [(PRO)](https://growcommerce.io/pricings/)
 * Form Submission Tracking in GA4 [(PRO)](https://growcommerce.io/pricings/)
@@ -70,6 +107,7 @@ For WooCommerce store owners, tracking eCommerce events becomes seamless with th
 ###Free Features
 
 * Basic tracking available for the following pixels. (Page view and Purchase events tracking)
+* GrowInsights360 GA4 Dashboard (FREE Version)
 * Google Analytics 4 (GA4)
 * Google Ads Conversion
 * Google Ads form conversion tracking
@@ -110,6 +148,9 @@ The plugin tracks all important eCommerce events with respect to the Pixel. Even
 = What Pixels are supported in the FREE plan? =
 Basic tracking available for the all pixels. (Page view and Purchase events tracking)
 
+= What is GrowInsights360? =
+It’s our advanced reporting dashboard. It provides deeper GA4 insights, product performance tracking, and purchase journey reports.
+
 = How to create a Google Analytics 4 (GA4) Measurement ID? =
 Check our plugin [documentation](https://growcommerce.io/docs/pixel-manager-for-woocommerce.pdf) and follow the mentioned steps in the doc for to Google Analytics 4 (GA4) Measurement ID.
 
@@ -136,14 +177,21 @@ To create TikTok pixel ID, see the article - https://ads.tiktok.com/help/article
 
 == Screenshots ==
 1. Google Analytics 4 (GA4) and Google Ads Settings
-2. Facebook Conversion API and Facebook Pixel Settings
+2. Facebook Conversion API, Facebook and Other Pixel Settings
 3. Shows web events received through the Meta pixel and Conversions API on Business Facebook Account
-4. Other Pixels
-5. User onboard and pixel settings screen.
-6. Advanced Options settings
-7. Google Consent Mode V2 with Axeptio (Cookies Consents Banner)
+4. User onboard and pixel settings screen.
+5. Advanced Options settings
+6. Google Consent Mode V2 with Axeptio (Cookies Consents Banner)
+7. GrowInsights360 Dashboard view
+8. GrowInsights360 – Google Analytics Dashboard full page view
+9. General Reports – GrowInsights360
+10. Product Performance – GrowInsights360
+11. Purchase Journey – GrowInsights360
 
 == Changelog ==
+= 2.0 - 27/08/2025 =
+* In this update, we have added the GrowInsights360 Dashboard inside the Pixel Tag Manager to provide enhanced tracking and reporting capabilities. The update also introduces multi-dimensional GA4 reporting, including Product Performance and Purchase Journey insights, along with time-based performance analysis and custom date range selection. We’ve also added options to download reports in CSV and PDF formats, improved the overall user interface for a more intuitive experience
+
 = 1.5.6 - 01/06/2025 =
 * Added Google Ads form conversion tracking functionality.
 * User Interface (UI)
