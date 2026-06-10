@@ -8,7 +8,7 @@ Tags: google analytics 4, google ads conversion, facebook pixel, dynamic retarge
 Requires at least: 5.6
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -213,7 +213,7 @@ To create TikTok pixel ID, see the article - https://ads.tiktok.com/help/article
 
 == Changelog ==
 
-= 2.1.1 - 09 June 2026 =
+= 2.2 - 10 June 2026 =
 * Check the  compatibility with WordPress 7.0
 * improve pinterest tracking
 
