@@ -10,6 +10,10 @@
  * @subpackage Pixel_Manager_For_Woocommerce/admin
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
+
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -38,7 +42,7 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 			$this->includes();
 			$this->plugin_name = $plugin_name;
 			$this->version = $version;
-			$this->screen_id = isset($_GET['page'])?sanitize_text_field($_GET['page']):"";
+			$this->screen_id = isset($_GET['page'])?sanitize_text_field(wp_unslash($_GET['page'])):""; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin page routing.
 			add_action( 'admin_menu', array($this,'admin_menu'));
 			add_action( 'admin_enqueue_scripts', array( $this, 'pmw_page_scripts' ) );
 			if(strpos($this->screen_id, 'pixel-manager') !== true){
@@ -125,8 +129,8 @@ if ( ! class_exists( 'Pixel_Manager_For_Woocommerce_Admin' ) ) {
 		 */
 		public function show_page() {
 			$get_action = "";
-	   	if(isset($_GET['page'])) {
-	      $get_action = str_replace("-", "_", sanitize_text_field($_GET['page']) );
+	   	if(isset($_GET['page'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin page routing.
+	      $get_action = str_replace("-", "_", sanitize_text_field(wp_unslash($_GET['page'])) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin page routing.
 	    }
 	    do_action('pmw_header');
 	    if(method_exists($this, $get_action)){

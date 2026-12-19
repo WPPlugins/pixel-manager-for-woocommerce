@@ -61,7 +61,7 @@ if(!class_exists('PMW_PixelsAccount')){
               <h3><?php esc_attr_e('Super savings!!','pixel-manager-for-woocommerce'); ?></h3> 
               <section class="hero-section-banner">                      
                 <div class="hero-caption">
-                  <h1><?php echo esc_attr__('Boost your tracking capabilities by upgrading to our Pro Plan, starting at just $9.', 'pixel-manager-for-woocommerce'); ?></h1>             
+                  <h1><?php echo esc_attr__('Boost your tracking capabilities by upgrading to our Pro Plan, starting at just $5.', 'pixel-manager-for-woocommerce'); ?></h1>             
                 </div>                
                 <div class="pmw-top-pro-btn">
                   <a class="pmw_btn pmw_btn-light-default-pro" target="_blank" href="<?php echo esc_url_raw($this->get_pmw_website_link().'checkout/?product=pixel-tag-manager-for-woocommerce&plan=95&utm_source=Plugin+WordPress+Screen&utm_medium=Account+Page+Buy+Now&m_campaign=Upsell+at+PixelTagManager+Plugin');?>"><?php echo esc_attr__('Buy Now', 'pixel-manager-for-woocommerce'); ?></a>
@@ -122,7 +122,7 @@ if(!class_exists('PMW_PixelsAccount')){
                   <?php if($this->is_pro_version){?>
                     <li><label><?php esc_attr_e('License Key','pixel-manager-for-woocommerce'); ?></label><span><?php echo esc_attr($this->disp_license_key); ?></span></li>
                   <?php }else{?>
-                    <li><label><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></label><strong><a target="_blank" href="<?php echo esc_url_raw($this->get_pmw_website_link().'checkout/?product=pixel-tag-manager-for-woocommerce&plan=95&utm_source=Plugin+WordPress+Screen&utm_medium=Account+Page+Buy+Now&m_campaign=Upsell+at+PixelTagManager+Plugin');?>"><?php echo esc_attr__('(Just $9)', 'pixel-manager-for-woocommerce'); ?></a></strong></li>
+                    <li><label><?php esc_attr_e('Upgrade to Pro','pixel-manager-for-woocommerce'); ?></label><strong><a target="_blank" href="<?php echo esc_url_raw($this->get_pmw_website_link().'checkout/?product=pixel-tag-manager-for-woocommerce&plan=95&utm_source=Plugin+WordPress+Screen&utm_medium=Account+Page+Buy+Now&m_campaign=Upsell+at+PixelTagManager+Plugin');?>"><?php echo esc_attr__('(Starting at $5)', 'pixel-manager-for-woocommerce'); ?></a></strong></li>
                   <?php } ?>
                   </li>
                 </ul>
@@ -131,7 +131,7 @@ if(!class_exists('PMW_PixelsAccount')){
           </div>
         </div>
         <?php
-        echo $this->get_sidebar_html($this->is_pro_version, $this->plan_name);
+        echo wp_kses( $this->get_sidebar_html($this->is_pro_version, $this->plan_name), $this->get_pmw_allowed_html() );
         ?>
       </div>
         <?php

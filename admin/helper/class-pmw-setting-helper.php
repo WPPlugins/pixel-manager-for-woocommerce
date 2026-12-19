@@ -100,7 +100,7 @@ if(!class_exists('PMW_SettingHelper')):
           }
         }
         ?>
-        <input type="hidden" name="pmw_ajax_nonce" id="pmw_ajax_nonce" value="<?php echo wp_create_nonce( 'pmw_ajax_nonce' ); ?>">
+        <input type="hidden" name="pmw_ajax_nonce" id="pmw_ajax_nonce" value="<?php echo esc_attr( wp_create_nonce( 'pmw_ajax_nonce' ) ); ?>">
         </form>
         <?php
       }
@@ -321,7 +321,8 @@ if(!class_exists('PMW_SettingHelper')):
         $fields["axeptio_cookies_consent_.$key"] = [    
           [
             "type" => "text",
-            "label" => __("Granted Consent for Region $value", "pixel-manager-for-woocommerce"),
+            /* translators: %s: consent region name. */
+            "label" => sprintf( __("Granted Consent for Region %s", "pixel-manager-for-woocommerce"), $value ),
             "note"  => __("Granted Consent - Ex. analytics_storage, ad_storage, ad_user_data, ad_personalization", "pixel-manager-for-woocommerce"),
             "name" => "axeptio_cookies_consent_$key",
             "id" => "axeptio_cookies_consent_$key",
@@ -414,8 +415,7 @@ if(!class_exists('PMW_SettingHelper')):
               <?php
                 if(!empty($options) && is_array($options)){
                   foreach($options as $option_key => $option_label){
-                    $selected = selected($value, $option_key, false);
-                    echo '<option value="'.esc_attr($option_key).'" '.$selected.'>'.esc_html($option_label).'</option>';
+                    echo '<option value="'.esc_attr($option_key).'" '.selected($value, $option_key, false).'>'.esc_html($option_label).'</option>';
                   }
                 }
               ?>
@@ -784,7 +784,6 @@ if(!class_exists('PMW_SettingHelper')):
               <?php foreach ($options as $option) { 
                 $option_value = $this->get_array_val($option, "value");
                 $option_label = $this->get_array_val($option, "label");
-                $option_checked = $this->get_array_val($option, "checked") ? 'checked="checked"' : '';
                 $option_id = $id . '_' . sanitize_title($option_value);
               ?>
                 <div class="pmw-radio-option">
@@ -792,8 +791,8 @@ if(!class_exists('PMW_SettingHelper')):
                     id="<?php echo esc_attr($option_id); ?>" 
                     name="<?php echo esc_attr($name); ?>" 
                     value="<?php echo esc_attr($option_value); ?>" 
-                    <?php echo $option_checked; ?>
-                    <?php echo $disable; ?>>
+                    <?php checked( (bool) $this->get_array_val($option, "checked") ); ?>
+                    <?php echo $disable ? 'disabled data-action="pmw_upgrade_pro"' : ''; ?>>
                   <label for="<?php echo esc_attr($option_id); ?>"><?php echo esc_html($option_label); ?></label>
                 </div>
               <?php } ?>
@@ -969,7 +968,7 @@ if(!class_exists('PMW_SettingHelper')):
         $class = $this->get_array_val($args, "class");
         ?>
         <?php if(!empty($logs)) { ?>
-          <a href="#" class="button button-secondary clean_debug_logs" id="clean_debug_logs"><?php _e("Delete All Logs", "pixel-manager-for-woocommerce") ?></a>
+          <a href="#" class="button button-secondary clean_debug_logs" id="clean_debug_logs"><?php esc_html_e("Delete All Logs", "pixel-manager-for-woocommerce") ?></a>
         <?php } ?>
         <div class="pmw-logs-container">
           <h4><?php echo esc_attr($label); ?></h4>
@@ -988,7 +987,7 @@ if(!class_exists('PMW_SettingHelper')):
                 $status_text = $has_errors ? 'Error' : 'Success';
               ?>
               <div class="pmw-log-entry">
-                <div class="pmw-log-header pmw-log-header-toggle" data-target="log-details-<?php echo $index; ?>">
+                <div class="pmw-log-header pmw-log-header-toggle" data-target="log-details-<?php echo esc_attr($index); ?>">
                   <span class="pmw-log-time"><?php echo esc_html($log_time); ?></span>
                   <span class="pmw-log-event"><?php echo esc_html($event_name); ?></span>
                   <?php if ($order_id): ?>
@@ -997,7 +996,7 @@ if(!class_exists('PMW_SettingHelper')):
                   <span class="pmw-log-toggle">▼</span>
                 </div>
                 
-                <div id="log-details-<?php echo $index; ?>" class="pmw-log-details" style="display: none;">
+                <div id="log-details-<?php echo esc_attr($index); ?>" class="pmw-log-details" style="display: none;">
                   <?php if (!empty($processed)){ ?>
                     <div class="pmw-platforms-grid">
                       <?php foreach ($processed as $platform => $result){
@@ -1048,7 +1047,7 @@ if(!class_exists('PMW_SettingHelper')):
                                 <span class="pmw-detail-label">Payload:</span>
                                 <div class="pmw-json-viewer">
                                   <pre><code class="language-json"><?php 
-                                      echo htmlspecialchars(json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), ENT_QUOTES, 'UTF-8', false); 
+                                      echo esc_html(wp_json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)); 
                                   ?></code></pre>
                                 </div>
                               </div>
@@ -1076,7 +1075,7 @@ if(!class_exists('PMW_SettingHelper')):
               <?php 
                   } // end foreach
               } else {
-                  echo '<div class="pmw-no-logs">' . __('No logs available.', 'pixel-manager-for-woocommerce') . '</div>';
+                  echo '<div class="pmw-no-logs">' . esc_html__('No logs available.', 'pixel-manager-for-woocommerce') . '</div>';
               }
               ?>
           </div>

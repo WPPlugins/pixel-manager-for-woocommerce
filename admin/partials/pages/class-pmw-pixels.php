@@ -158,62 +158,6 @@ if(!class_exists('PMW_Pixels')){
           "type" => "tab",
           "name" => "pmw-pixels"
         ],
-        "section_account" => [    
-          [
-            "type" => "section",
-            "label" => __("Connect Account", "pixel-manager-for-woocommerce"),
-            "class" => "google_section_setting",
-          ]
-        ],
-        "user" => [    
-          [
-            "type" => "text",
-            "label" => __("Email ID", "pixel-manager-for-woocommerce"),
-            "name" => "email_id",
-            "id" => "email_id",
-            "value" => $email_id,
-            "placeholder" => __("Enter Your Email", "pixel-manager-for-woocommerce"),
-            "class" => "email_id",
-            "tooltip" =>[
-              "title" => __("Enter your email.", "pixel-manager-for-woocommerce")
-            ]
-          ]
-        ],
-        "allow_to_connect" => [
-          [
-            "type" => "html",
-            "class" => "allow_connect_head",
-            "value" => sprintf(
-              '<span class="pmw_ac_title">%1$s</span><p class="pmw_ac_desc">%2$s</p>',
-              esc_html__('Allow to connect', 'pixel-manager-for-woocommerce'),
-              esc_html__('Choose what this store shares with GrowCommerce. Nothing leaves your site unless you enable it here — otherwise everything is saved only in your WordPress database.', 'pixel-manager-for-woocommerce')
-            )
-          ],
-          [
-            "type" => "switch",
-            "label" => __("Allow email and domain", "pixel-manager-for-woocommerce"),
-            "note" => __("Share your account email and site domain so GrowCommerce can connect your store.", "pixel-manager-for-woocommerce"),
-            "name" => "allow_email_domain",
-            "id" => "allow_email_domain",
-            "value" => $allow_email_domain,
-            "class" => "allow_email_domain",
-            "tooltip" =>[
-              "title" => __("Required to connect. Sends your account email and site domain to GrowCommerce.", "pixel-manager-for-woocommerce")
-            ]
-          ],
-          [
-            "type" => "switch",
-            "label" => __("Allow PTM non sensitive settings and store information", "pixel-manager-for-woocommerce"),
-            "note" => __("Also share your non-sensitive plugin settings and store info. API tokens and pixel IDs are never sent.", "pixel-manager-for-woocommerce"),
-            "name" => "allow_ptm_settings",
-            "id" => "allow_ptm_settings",
-            "value" => $allow_ptm_settings,
-            "class" => "allow_ptm_settings",
-            "tooltip" =>[
-              "title" => __("Requires \"Allow email and domain\". Sends your non-sensitive plugin settings and store info for diagnostics and feature updates.", "pixel-manager-for-woocommerce")
-            ]
-          ]
-        ],
         "section_google" => [
           [
             "type" => "section",
@@ -1076,6 +1020,78 @@ if(!class_exists('PMW_Pixels')){
             "is_tongal" => true
           ]
         ],
+        "section_account" => [
+          [
+            "type" => "section",
+            "label" => __("Connect Account", "pixel-manager-for-woocommerce"),
+            "class" => "google_section_setting",
+          ]
+        ],
+        // Optional connection, so it sits below the pixel settings and starts collapsed.
+        "sub_section_account" => [
+          [
+            "type" => "sub_section",
+            "label" => __("GrowCommerce Connection", "pixel-manager-for-woocommerce"),
+            "is_tongal" => true,
+            "is_active" => !empty($allow_email_domain),
+            "class" => "account_sub_section_setting",
+          ]
+        ],
+        "user" => [
+          [
+            "type" => "text",
+            "label" => __("Email ID", "pixel-manager-for-woocommerce"),
+            "name" => "email_id",
+            "id" => "email_id",
+            "value" => $email_id,
+            "placeholder" => __("Enter Your Email", "pixel-manager-for-woocommerce"),
+            "class" => "email_id",
+            "tooltip" =>[
+              "title" => __("Only needed when \"Allow email and domain\" is enabled.", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ],
+        "allow_to_connect" => [
+          [
+            "type" => "html",
+            "class" => "allow_connect_head",
+            "value" => sprintf(
+              '<span class="pmw_ac_title">%1$s</span><p class="pmw_ac_desc">%2$s</p>',
+              esc_html__('Allow to connect', 'pixel-manager-for-woocommerce'),
+              esc_html__('Choose what this store shares with GrowCommerce. Nothing leaves your site unless you enable it here — otherwise everything is saved only in your WordPress database.', 'pixel-manager-for-woocommerce')
+            )
+          ],
+          [
+            "type" => "switch",
+            "label" => __("Allow email and domain", "pixel-manager-for-woocommerce"),
+            "note" => __("Share your account email and site domain so GrowCommerce can connect your store.", "pixel-manager-for-woocommerce"),
+            "name" => "allow_email_domain",
+            "id" => "allow_email_domain",
+            "value" => $allow_email_domain,
+            "class" => "allow_email_domain",
+            "tooltip" =>[
+              "title" => __("Required to connect. Sends your account email and site domain to GrowCommerce.", "pixel-manager-for-woocommerce")
+            ]
+          ],
+          [
+            "type" => "switch",
+            "label" => __("Allow PTM non sensitive settings and store information", "pixel-manager-for-woocommerce"),
+            "note" => __("Also share your non-sensitive plugin settings and store info. API tokens and pixel IDs are never sent.", "pixel-manager-for-woocommerce"),
+            "name" => "allow_ptm_settings",
+            "id" => "allow_ptm_settings",
+            "value" => $allow_ptm_settings,
+            "class" => "allow_ptm_settings",
+            "tooltip" =>[
+              "title" => __("Requires \"Allow email and domain\". Sends your non-sensitive plugin settings and store info for diagnostics and feature updates.", "pixel-manager-for-woocommerce")
+            ]
+          ]
+        ],
+        "sub_section_account_end" => [
+          [
+            "type" => "sub_section_end",
+            "is_tongal" => true
+          ]
+        ],
         "section_freevspro" => [
           [
             "type" => "section",
@@ -1087,19 +1103,6 @@ if(!class_exists('PMW_Pixels')){
           [
             "type" => "freevspro_features",
             "class" => "freevspro_features_setting",
-          ]
-        ],
-        "ptm_upgrade_banner" =>  [
-          [
-            "type"  => "html",
-            "class" => "pmw-pro-upgrade-notice facebook-upgrade-banner",
-            "value" => sprintf(
-              '<div class="pmw-upgrade-callout"><h4>%1$s</h4><p>%2$s</p><a class="button button-primary" target="_blank" href="%3$s">%4$s</a></div>',
-              esc_html__('Unlock the complete PRO experience', 'pixel-manager-for-woocommerce'),
-              esc_html__('Access every premium feature including support for all major eCommerce events, conversion api tracking and priority support.', 'pixel-manager-for-woocommerce'),
-              esc_url_raw($this->get_price_plan_link().'&utm_source=Plugin+WordPress+Screen&utm_medium=GA4+Section+Upgrade&m_campaign=Upsell+at+PixelTagManager+Plugin'),
-              esc_html__('Upgrade to Pro', 'pixel-manager-for-woocommerce')
-            )
           ]
         ],
         "hidden" => [
@@ -1454,7 +1457,7 @@ if(!class_exists('PMW_Pixels')){
         /**
          * Sidebar
          */
-        echo $this->get_sidebar_html($this->is_pro_version, $this->plan_name);
+        echo wp_kses( $this->get_sidebar_html($this->is_pro_version, $this->plan_name), $this->get_pmw_allowed_html() );
         ?>
       </div>
       <svg version="1.1" class="svg-filters" style="display:none;">

@@ -96,7 +96,7 @@ if(!class_exists('PMW_AdminAPIHelper')):
         "status" => $product_status,
         "version" => PIXEL_MANAGER_FOR_WOOCOMMERCE_VERSION,
         "domain" => esc_url_raw(get_site_url()),
-        "update_date" => date("Y-m-d")
+        "update_date" => gmdate("Y-m-d")
       );
     }
 

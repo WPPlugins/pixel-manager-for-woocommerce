@@ -3,6 +3,9 @@
  * @since      1.0.0
  * Description: Header
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 if ( ! class_exists( 'PMW_Header' ) ) {
 	class PMW_Header extends PMW_AdminHelper{
 		protected $is_pro_version;
@@ -13,7 +16,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
       $this->is_pro_version = $this->pmw_is_pro_version($this->api_store);
 			$this->site_url = "admin.php?page=";		
 			add_action('pmw_header',array($this, 'before_start_header'));
-			//add_action('pmw_header',array($this, 'header_notices'));
+			add_action('pmw_header',array($this, 'header_notices'));
 			add_action('pmw_header',array($this, 'page_header'));
 			//add_action('pmw_header',array($this, 'header_menu'));
 		}	
@@ -34,11 +37,18 @@ if ( ! class_exists( 'PMW_Header' ) ) {
      * @since    1.0.0
      */
 		public function header_notices(){
+			if($this->is_pro_version){
+				return;
+			}
 			?>
-			<div class="top_bar">
-        <div class="pmw_container">
-        </div>
-      </div>
+			<div class="pmw-offer-bar">
+				<span class="pmw-offer-bar__badge"><?php esc_attr_e('Limited Time', 'pixel-manager-for-woocommerce'); ?></span>
+				<span class="pmw-offer-bar__text">
+					<strong><?php esc_attr_e('Upgrade to PRO', 'pixel-manager-for-woocommerce'); ?></strong>
+					<span class="pmw-offer-bar__extra"><?php esc_attr_e('– full eCommerce tracking, Conversion APIs & GA4, now from just', 'pixel-manager-for-woocommerce'); ?> <span class="pmw-offer-bar__price"><?php esc_attr_e('$5/month', 'pixel-manager-for-woocommerce'); ?></span></span>
+				</span>
+				<a target="_blank" href="<?php echo esc_url_raw($this->get_pmw_website_link()); ?>checkout/?product=pixel-tag-manager-for-woocommerce&plan=business_monthly&utm_source=Plugin+Top+Bar&utm_medium=Get+5+Plan&m_campaign=Upsell+at+PixelTagManager+Plugin" class="pmw-offer-bar__btn"><?php esc_attr_e('Get the $5 Plan →', 'pixel-manager-for-woocommerce'); ?></a>
+			</div>
 			<?php
 		}
 		/**
@@ -67,7 +77,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 
 		/* add active tab class */
 	  protected function is_active_menu($page=""){
-      if($page!="" && isset($_GET['page']) && sanitize_text_field($_GET['page']) == $page){
+      if($page!="" && isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) == $page){ // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only active-tab check.
         return "active";
       }
       return;
@@ -153,7 +163,7 @@ if ( ! class_exists( 'PMW_Header' ) ) {
 		              	<?php }else if($icon!=""){?>
 		                	<span class="navinfoicon"><img src="<?php echo esc_url_raw($icon); ?>" /></span>
 		              	<?php } ?>
-		                <span class="navinfonavtext"><?php echo esc_attr($value['title']); ?></span><span class="pmw_new_features"><?php echo __('50% OFF', 'pixel-manager-for-woocommerce'); ?></span>
+		                <span class="navinfonavtext"><?php echo esc_attr($value['title']); ?></span><span class="pmw_new_features"><?php esc_html_e('From $5', 'pixel-manager-for-woocommerce'); ?></span>
 		              </a>
 			          </li>
 								<?php	

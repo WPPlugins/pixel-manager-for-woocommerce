@@ -29,92 +29,93 @@ if(!class_exists('PMW_AjaxHelper')):
     }
     
     public function get_post_pmw_pixels_option_sanitize(){
+      $post = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce + capability verified in pmw_pixels_save() before this is called.
       //$pixels = array("facebook_pixel", "pinterest_pixel", "snapchat_pixel");
       $return = array(
         "user" => array(
-          "email_id" => isset($_POST["email_id"])?sanitize_email($_POST["email_id"]):""
+          "email_id" => isset($post["email_id"])?sanitize_email($post["email_id"]):""
         ),
-        "generate_lead_from" => isset($_POST["generate_lead_from"])?sanitize_text_field($_POST["generate_lead_from"]):"",
+        "generate_lead_from" => isset($post["generate_lead_from"])?sanitize_text_field($post["generate_lead_from"]):"",
         "gtm_container" => array(
-          "load_mode" => isset($_POST["gtm_container_load_mode"]) ? sanitize_text_field($_POST["gtm_container_load_mode"]) : "default_ptm",
-          "custom_container_id" => isset($_POST["gtm_container_custom_id"]) ? sanitize_text_field($_POST["gtm_container_custom_id"]) : ""
+          "load_mode" => isset($post["gtm_container_load_mode"]) ? sanitize_text_field($post["gtm_container_load_mode"]) : "default_ptm",
+          "custom_container_id" => isset($post["gtm_container_custom_id"]) ? sanitize_text_field($post["gtm_container_custom_id"]) : ""
         ),
         "google_ads_conversion" => array(
-          "id" => isset($_POST["google_ads_conversion_id"])?sanitize_text_field($_POST["google_ads_conversion_id"]):"",
-          "label" => isset($_POST["google_ads_conversion_label"])?sanitize_text_field($_POST["google_ads_conversion_label"]):"",
-          "is_enable" => isset($_POST["google_ads_conversion_is_enable"])?sanitize_text_field($_POST["google_ads_conversion_is_enable"]):false
+          "id" => isset($post["google_ads_conversion_id"])?sanitize_text_field($post["google_ads_conversion_id"]):"",
+          "label" => isset($post["google_ads_conversion_label"])?sanitize_text_field($post["google_ads_conversion_label"]):"",
+          "is_enable" => isset($post["google_ads_conversion_is_enable"])?sanitize_text_field($post["google_ads_conversion_is_enable"]):false
         ),
         "google_tag" => array(
-          "for" => isset($_POST["google_tag_for"]) ? sanitize_text_field($_POST["google_tag_for"]) : "",
-          "id" => isset($_POST["google_tag_id"])?sanitize_text_field($_POST["google_tag_id"]):"",
-          "is_enable" => isset($_POST["google_tag_is_enable"])?sanitize_text_field($_POST["google_tag_is_enable"]):false
+          "for" => isset($post["google_tag_for"]) ? sanitize_text_field($post["google_tag_for"]) : "",
+          "id" => isset($post["google_tag_id"])?sanitize_text_field($post["google_tag_id"]):"",
+          "is_enable" => isset($post["google_tag_is_enable"])?sanitize_text_field($post["google_tag_is_enable"]):false
         ),
         "google_ads_form_conversion" => array(
-          "id" => isset($_POST["google_ads_form_conversion_id"])?sanitize_text_field($_POST["google_ads_form_conversion_id"]):"",
-          "label" => isset($_POST["google_ads_form_conversion_label"])?sanitize_text_field($_POST["google_ads_form_conversion_label"]):"",
-          "selector" => isset($_POST["google_ads_form_conversion_selector"])?sanitize_text_field($_POST["google_ads_form_conversion_selector"]):"",
-          "is_enable" => isset($_POST["google_ads_form_conversion_is_enable"])?sanitize_text_field($_POST["google_ads_form_conversion_is_enable"]):false
+          "id" => isset($post["google_ads_form_conversion_id"])?sanitize_text_field($post["google_ads_form_conversion_id"]):"",
+          "label" => isset($post["google_ads_form_conversion_label"])?sanitize_text_field($post["google_ads_form_conversion_label"]):"",
+          "selector" => isset($post["google_ads_form_conversion_selector"])?sanitize_text_field($post["google_ads_form_conversion_selector"]):"",
+          "is_enable" => isset($post["google_ads_form_conversion_is_enable"])?sanitize_text_field($post["google_ads_form_conversion_is_enable"]):false
         ),
         "fb_conversion_api" => array(
-          "api_token" => isset($_POST["fb_conversion_api_token"]) ? sanitize_text_field($_POST["fb_conversion_api_token"]) : "",
-          "is_enable" => isset($_POST["fb_conversion_api_is_enable"]) ? sanitize_text_field($_POST["fb_conversion_api_is_enable"]) : false,
-          "test_event_code" => isset($_POST["test_event_code"]) ? sanitize_text_field($_POST["test_event_code"]) : ""
+          "api_token" => isset($post["fb_conversion_api_token"]) ? sanitize_text_field($post["fb_conversion_api_token"]) : "",
+          "is_enable" => isset($post["fb_conversion_api_is_enable"]) ? sanitize_text_field($post["fb_conversion_api_is_enable"]) : false,
+          "test_event_code" => isset($post["test_event_code"]) ? sanitize_text_field($post["test_event_code"]) : ""
         ),
         "tiktok_conversion_api" => array(
-          "api_token" => isset($_POST["tiktok_conversion_api_token"]) ? sanitize_text_field($_POST["tiktok_conversion_api_token"]) : "",
-          "is_enable" => isset($_POST["tiktok_conversion_api_is_enable"]) ? sanitize_text_field($_POST["tiktok_conversion_api_is_enable"]) : false
+          "api_token" => isset($post["tiktok_conversion_api_token"]) ? sanitize_text_field($post["tiktok_conversion_api_token"]) : "",
+          "is_enable" => isset($post["tiktok_conversion_api_is_enable"]) ? sanitize_text_field($post["tiktok_conversion_api_is_enable"]) : false
         ),
         "pinterest_conversion_api" => array(
-          "ad_account_id" => isset($_POST["pinterest_conversion_api_ad_account_id"]) ? sanitize_text_field($_POST["pinterest_conversion_api_ad_account_id"]) : "",
-          "api_token" => isset($_POST["pinterest_conversion_api_token"]) ? sanitize_text_field($_POST["pinterest_conversion_api_token"]) : "",
-          "is_enable" => isset($_POST["pinterest_conversion_api_is_enable"]) ? sanitize_text_field($_POST["pinterest_conversion_api_is_enable"]) : false,
-          "test_events" => isset($_POST["pinterest_conversion_api_test_events"]) ? sanitize_text_field($_POST["pinterest_conversion_api_test_events"]) : ""
+          "ad_account_id" => isset($post["pinterest_conversion_api_ad_account_id"]) ? sanitize_text_field($post["pinterest_conversion_api_ad_account_id"]) : "",
+          "api_token" => isset($post["pinterest_conversion_api_token"]) ? sanitize_text_field($post["pinterest_conversion_api_token"]) : "",
+          "is_enable" => isset($post["pinterest_conversion_api_is_enable"]) ? sanitize_text_field($post["pinterest_conversion_api_is_enable"]) : false,
+          "test_events" => isset($post["pinterest_conversion_api_test_events"]) ? sanitize_text_field($post["pinterest_conversion_api_test_events"]) : ""
         ),
         /*"twitter_conversion_api" => array(
-          "api_token" => isset($_POST["twitter_conversion_api_token"]) ? sanitize_text_field($_POST["twitter_conversion_api_token"]) : "",
-          "is_enable" => isset($_POST["twitter_conversion_api_is_enable"]) ? sanitize_text_field($_POST["twitter_conversion_api_is_enable"]) : false
+          "api_token" => isset($post["twitter_conversion_api_token"]) ? sanitize_text_field($post["twitter_conversion_api_token"]) : "",
+          "is_enable" => isset($post["twitter_conversion_api_is_enable"]) ? sanitize_text_field($post["twitter_conversion_api_is_enable"]) : false
         ),
         "snapchat_conversion_api" => array(
-          "api_token" => isset($_POST["snapchat_conversion_api_token"]) ? sanitize_text_field($_POST["snapchat_conversion_api_token"]) : "",
-          "is_enable" => isset($_POST["snapchat_conversion_api_is_enable"]) ? sanitize_text_field($_POST["snapchat_conversion_api_is_enable"]) : false
+          "api_token" => isset($post["snapchat_conversion_api_token"]) ? sanitize_text_field($post["snapchat_conversion_api_token"]) : "",
+          "is_enable" => isset($post["snapchat_conversion_api_is_enable"]) ? sanitize_text_field($post["snapchat_conversion_api_is_enable"]) : false
         ),*/
         "google_ads_enhanced_conversion" => array(
-          "is_enable" => isset($_POST["google_ads_enhanced_conversion_is_enable"])?sanitize_text_field($_POST["google_ads_enhanced_conversion_is_enable"]):false
+          "is_enable" => isset($post["google_ads_enhanced_conversion_is_enable"])?sanitize_text_field($post["google_ads_enhanced_conversion_is_enable"]):false
         ),
         "google_ads_dynamic_remarketing" => array(
-          "is_enable" => isset($_POST["google_ads_dynamic_remarketing_is_enable"])?sanitize_text_field($_POST["google_ads_dynamic_remarketing_is_enable"]):false
+          "is_enable" => isset($post["google_ads_dynamic_remarketing_is_enable"])?sanitize_text_field($post["google_ads_dynamic_remarketing_is_enable"]):false
         ),
         "integration" => array(           
-          "exclude_tax_ordertotal" => isset($_POST["exclude_tax_ordertotal"])?sanitize_text_field($_POST["exclude_tax_ordertotal"]):false,
-          "exclude_shipping_ordertotal" => isset($_POST["exclude_shipping_ordertotal"])?sanitize_text_field($_POST["exclude_shipping_ordertotal"]):false,
-          "exclude_fee_ordertotal" => isset($_POST["exclude_fee_ordertotal"])?sanitize_text_field($_POST["exclude_fee_ordertotal"]):false,
-          "send_product_sku" => isset($_POST["send_product_sku"])?sanitize_text_field($_POST["send_product_sku"]):false,
-          "roles_exclude_tracking" => isset($_POST["roles_exclude_tracking"])?sanitize_text_field($_POST["roles_exclude_tracking"]):'',
-          "stop_send_user_data_ptm" => isset($_POST["stop_send_user_data_ptm"])?sanitize_text_field($_POST["stop_send_user_data_ptm"]):false,
-          "conversion_api_logs" => isset($_POST["conversion_api_logs"])?sanitize_text_field($_POST["conversion_api_logs"]):false,
-          "conversion_api_browser_debug" => isset($_POST["conversion_api_browser_debug"])?sanitize_text_field($_POST["conversion_api_browser_debug"]):false,
-          "conversion_api_logs_payload" => ( isset($_POST["conversion_api_logs"]) && isset($_POST["conversion_api_logs_payload"]) )?sanitize_text_field($_POST["conversion_api_logs_payload"]):false
+          "exclude_tax_ordertotal" => isset($post["exclude_tax_ordertotal"])?sanitize_text_field($post["exclude_tax_ordertotal"]):false,
+          "exclude_shipping_ordertotal" => isset($post["exclude_shipping_ordertotal"])?sanitize_text_field($post["exclude_shipping_ordertotal"]):false,
+          "exclude_fee_ordertotal" => isset($post["exclude_fee_ordertotal"])?sanitize_text_field($post["exclude_fee_ordertotal"]):false,
+          "send_product_sku" => isset($post["send_product_sku"])?sanitize_text_field($post["send_product_sku"]):false,
+          "roles_exclude_tracking" => isset($post["roles_exclude_tracking"])?sanitize_text_field($post["roles_exclude_tracking"]):'',
+          "stop_send_user_data_ptm" => isset($post["stop_send_user_data_ptm"])?sanitize_text_field($post["stop_send_user_data_ptm"]):false,
+          "conversion_api_logs" => isset($post["conversion_api_logs"])?sanitize_text_field($post["conversion_api_logs"]):false,
+          "conversion_api_browser_debug" => isset($post["conversion_api_browser_debug"])?sanitize_text_field($post["conversion_api_browser_debug"]):false,
+          "conversion_api_logs_payload" => ( isset($post["conversion_api_logs"]) && isset($post["conversion_api_logs_payload"]) )?sanitize_text_field($post["conversion_api_logs_payload"]):false
         ),
         "tracking" => array(
-          "purchase_event_trigger" => isset($_POST["purchase_event_trigger"])?sanitize_text_field($_POST["purchase_event_trigger"]):''
+          "purchase_event_trigger" => isset($post["purchase_event_trigger"])?sanitize_text_field($post["purchase_event_trigger"]):''
         ),
         "axeptio" => array(
-          "project_id" => isset($_POST["axeptio_project_id"])?sanitize_text_field($_POST["axeptio_project_id"]):"",
-          "is_enable" => isset($_POST["axeptio_is_enable"])?sanitize_text_field($_POST["axeptio_is_enable"]):false,
-          "cookies_version" => isset($_POST["axeptio_cookies_version"])?sanitize_text_field($_POST["axeptio_cookies_version"]):"",
-          "cookies_consent_us" => isset($_POST["axeptio_cookies_consent_us"])?sanitize_text_field($_POST["axeptio_cookies_consent_us"]):"",
-          "cookies_consent_uk" => isset($_POST["axeptio_cookies_consent_uk"])?sanitize_text_field($_POST["axeptio_cookies_consent_uk"]):"",
-          "cookies_consent_cn" => isset($_POST["axeptio_cookies_consent_cn"])?sanitize_text_field($_POST["axeptio_cookies_consent_cn"]):""
+          "project_id" => isset($post["axeptio_project_id"])?sanitize_text_field($post["axeptio_project_id"]):"",
+          "is_enable" => isset($post["axeptio_is_enable"])?sanitize_text_field($post["axeptio_is_enable"]):false,
+          "cookies_version" => isset($post["axeptio_cookies_version"])?sanitize_text_field($post["axeptio_cookies_version"]):"",
+          "cookies_consent_us" => isset($post["axeptio_cookies_consent_us"])?sanitize_text_field($post["axeptio_cookies_consent_us"]):"",
+          "cookies_consent_uk" => isset($post["axeptio_cookies_consent_uk"])?sanitize_text_field($post["axeptio_cookies_consent_uk"]):"",
+          "cookies_consent_cn" => isset($post["axeptio_cookies_consent_cn"])?sanitize_text_field($post["axeptio_cookies_consent_cn"]):""
         ),
-        "allow_email_domain" => isset($_POST["allow_email_domain"]) ? sanitize_text_field($_POST["allow_email_domain"]) : false,
-        "allow_ptm_settings" => isset($_POST["allow_ptm_settings"]) ? sanitize_text_field($_POST["allow_ptm_settings"]) : false
+        "allow_email_domain" => isset($post["allow_email_domain"]) ? sanitize_text_field($post["allow_email_domain"]) : false,
+        "allow_ptm_settings" => isset($post["allow_ptm_settings"]) ? sanitize_text_field($post["allow_ptm_settings"]) : false
       );
       $pixels = array("google_analytics_4_pixel","facebook_pixel","pinterest_pixel","snapchat_pixel","bing_pixel","twitter_pixel","tiktok_pixel");
       if(!empty($pixels)){
         foreach($pixels as $val){
           $return[$val] = array(
-            "pixel_id" => isset($_POST[$val."_id"]) ? sanitize_text_field($_POST[$val."_id"]) : "",
-            "is_enable" => isset($_POST[$val."_is_enable"]) ? sanitize_text_field($_POST[$val."_is_enable"]) : false
+            "pixel_id" => isset($post[$val."_id"]) ? sanitize_text_field($post[$val."_id"]) : "",
+            "is_enable" => isset($post[$val."_is_enable"]) ? sanitize_text_field($post[$val."_is_enable"]) : false
           );
         }
       }
@@ -124,16 +125,16 @@ if(!class_exists('PMW_AjaxHelper')):
      * Save Pixel data
      **/
     public function pmw_pixels_save(){
-      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field($_POST["pmw_ajax_nonce"]):"";
+      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field(wp_unslash($_POST["pmw_ajax_nonce"])):""; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- this is the nonce; verified by admin_safe_ajax_call() next.
       if($this->admin_safe_ajax_call($ajax_nonce, 'pmw_ajax_nonce')){
         $pixels_option = $this->get_post_pmw_pixels_option_sanitize();
         $validate = $this->validate_pixels($pixels_option);
         $validate_plan = $this->validate_pixels_plan($pixels_option);
         if(isset($validate["error"]) && $validate["error"] == true){
-          echo wp_send_json( $validate );
+          wp_send_json( $validate );
           exit;
         }else if(isset($validate_plan["error"]) && $validate_plan["error"] == true){
-          echo wp_send_json( $validate_plan );
+          wp_send_json( $validate_plan );
           exit;
         }else{
           $store_data = array();
@@ -163,11 +164,11 @@ if(!class_exists('PMW_AjaxHelper')):
             $disconnect_option['allow_ptm_settings'] = false;
             $this->PMW_API->save_product_store($disconnect_option, 0, true);
           }
-          echo wp_send_json( array("error" => false, 'message' => __("Your pixel settings saved.", "pixel-manager-for-woocommerce")) );
+          wp_send_json( array("error" => false, 'message' => __("Your pixel settings saved.", "pixel-manager-for-woocommerce")) );
           exit;
         }
       }else{
-        echo wp_send_json( array("error" => true, 'message' => __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
+        wp_send_json( array("error" => true, 'message' => __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
         exit;
       }
     }
@@ -203,8 +204,9 @@ if(!class_exists('PMW_AjaxHelper')):
      **/
     public function validate_pixels(array $pixels_option){
       $return = array();      
-      if(!isset($pixels_option["user"]["email_id"]) || $pixels_option["user"]["email_id"] == "" || !is_email($pixels_option["user"]["email_id"]) ){
-        $return = array("error" => true, "message" => __("Check your email ID.", "pixel-manager-for-woocommerce"));
+      // Email is only needed when the store connects to GrowCommerce ("Allow email and domain").
+      if( !empty($pixels_option["allow_email_domain"]) && ( empty($pixels_option["user"]["email_id"]) || !is_email($pixels_option["user"]["email_id"]) ) ){
+        $return = array("error" => true, "message" => __("Enter a valid email ID to connect your account, or turn off \"Allow email and domain\".", "pixel-manager-for-woocommerce"));
       }else if(isset($pixels_option["google_tag"]["is_enable"]) && $pixels_option["google_tag"]["is_enable"] && !$this->is_google_tag_id($pixels_option["google_tag"]["id"])){
         $return = array("error" => true, "message" => __("Check your Google Tag ID (GT-).", "pixel-manager-for-woocommerce"));
       }else if(isset($pixels_option["google_tag"]["is_enable"]) && $pixels_option["google_tag"]["is_enable"] && ( !isset($pixels_option["google_tag"]["for"]) || $pixels_option["google_tag"]["for"] == "" ) ){
@@ -324,19 +326,19 @@ if(!class_exists('PMW_AjaxHelper')):
      * Clean Debug Logs - Clear pmw_conversion_api_logs option
      **/
     public function pmw_clean_debug_logs(){
-      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field($_POST["pmw_ajax_nonce"]):"";
+      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field(wp_unslash($_POST["pmw_ajax_nonce"])):""; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- this is the nonce; verified by admin_safe_ajax_call() next.
       
       if($this->admin_safe_ajax_call($ajax_nonce, 'pmw_ajax_nonce')){
         // Clear the conversion API logs option
         $result = update_option('pmw_conversion_api_logs', array());
         
         if($result !== false) {
-          echo wp_send_json( array("error" => false, 'message' => __("All debug logs have been successfully deleted.", "pixel-manager-for-woocommerce")) );
+          wp_send_json( array("error" => false, 'message' => __("All debug logs have been successfully deleted.", "pixel-manager-for-woocommerce")) );
         } else {
-          echo wp_send_json( array("error" => true, 'message' => __("Failed to delete debug logs. Please try again.", "pixel-manager-for-woocommerce")) );
+          wp_send_json( array("error" => true, 'message' => __("Failed to delete debug logs. Please try again.", "pixel-manager-for-woocommerce")) );
         }
       } else {
-        echo wp_send_json( array("error" => true, 'message' => __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
+        wp_send_json( array("error" => true, 'message' => __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
       }
       exit;
     }

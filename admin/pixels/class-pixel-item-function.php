@@ -174,8 +174,8 @@ if(!class_exists('PMW_PixelItemFunction')):
     }
 
     protected function get_order_with_url_order_key(){
-      if (isset($_GET['key'])) {
-        $order_key = sanitize_text_field($_GET['key']);
+      if (isset($_GET['key'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only order key on the thank-you page.
+        $order_key = sanitize_text_field(wp_unslash($_GET['key'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only order key.
         return new WC_Order(wc_get_order_id_by_order_key($order_key));
       } else {
         /*wc_get_logger()->debug(

@@ -6,13 +6,13 @@ Author: GrowCommerce
 Author URI: https://growcommerce.io/
 Tags: google analytics 4, google ads conversion, facebook pixel, dynamic retargeting, facebook conversion API
 Requires at least: 5.6
-Tested up to: 7.0.4
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Pixel Tag Manager for WooCommerce is a powerful plugin to monitor eCommerce events with seamless integration. Track Google Analytics 4, Google Ads, Bing Ads, and more. Track valuable insights into customer behavior. Elevate your advertising campaigns success with targeted audiences.
+Track WooCommerce eCommerce events in GA4, Google Ads, Meta Pixel, TikTok, Pinterest, Snapchat and Bing Ads. No coding, setup in under 2 minutes.
 
 == Description ==
 
@@ -89,7 +89,7 @@ GrowInsights360 is a powerful analytics dashboard that helps you visualize and u
 
 ### 🚀 Pro Features
 
-[(Upgrade To PRO)](https://growcommerce.io/pricings/)
+[(Upgrade To PRO)](https://growcommerce.io/product/pixel-tag-manager-for-woocommerce/)
 
 #### 📊 Google Analytics & Tag Management
 * Google Analytics 4 (GA4) with Enhanced E-commerce Tracking
@@ -117,7 +117,7 @@ GrowInsights360 is a powerful analytics dashboard that helps you visualize and u
 * Complete eCommerce event tracking for all platforms
 * Priority Support and Regular Updates
 
-[(Upgrade To PRO Now)](https://growcommerce.io/pricings/)
+[(Upgrade To PRO Now)](https://growcommerce.io/product/pixel-tag-manager-for-woocommerce/)
 
 ### 🆓 Free Features
 
@@ -210,6 +210,10 @@ To create TikTok pixel ID, see the article - https://growcommerce.io/documentati
 10. Purchase Journey – GrowInsights360
 
 == Changelog ==
+= 2.2.4 - 20 December 2026 =
+* New: Limited-time PRO offer – plans now start at just $5/month. Redesigned offer banner in the plugin sidebar and on the Free vs Pro page.
+* Compatibility: Tested with WordPress 7.2.
+
 = 2.2.3 - 21 Oct 2026 =
 * Security: Added a capability check (manage_options) to the admin AJAX actions, in addition to the existing nonce, so only administrators can change tracking settings. The admin-notice nonce is no longer shown to lower-privilege roles. Thanks to Suhayb Ahmed (cyboltx), reported via WPScan.
 

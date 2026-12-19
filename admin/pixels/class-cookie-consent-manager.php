@@ -84,7 +84,7 @@ class PMW_CookieConsentManagement {
   // /gdpr-cookie-compliance/
   public function is_moove_cookie_prevention_active() {
     if (isset($_COOKIE['moove_gdpr_popup'])) {
-      $cookie_consent_management_cookie = sanitize_text_field($_COOKIE['moove_gdpr_popup']);
+      $cookie_consent_management_cookie = sanitize_text_field(wp_unslash($_COOKIE['moove_gdpr_popup']));
       $cookie_consent_management_cookie = json_decode(stripslashes($cookie_consent_management_cookie), true);
       if ( is_array($cookie_consent_management_cookie) && !empty($cookie_consent_management_cookie) && array_key_exists('thirdparty', $cookie_consent_management_cookie) && $cookie_consent_management_cookie['thirdparty'] == 0) {
           return true;

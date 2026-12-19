@@ -21,7 +21,7 @@ if(!class_exists('PMW_AdminHelper')):
       //$this->includes();
       add_action('init',array($this, 'init'));
       add_action('pmw_before_pixel_settings', array($this, 'pmw_before_pixel_settings'));
-      $this->screen_id = isset($_GET['page'])?sanitize_text_field($_GET['page']):"";
+      $this->screen_id = isset($_GET['page'])?sanitize_text_field(wp_unslash($_GET['page'])):""; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin page routing.
     }
     public function init(){
       add_filter('sanitize_option_pmw_pixels_option', array($this, 'sanitize_option_pmw_general'), 10, 2);
@@ -269,7 +269,7 @@ if(!class_exists('PMW_AdminHelper')):
       if(!pmw_is_pro_version){
         if($btn_text ==""){$btn_text = "PRO";}
         if($utm ==""){$utm = "Pro+Button+Link";}
-        echo "<a target='_blank' class='pmw_pro_paln_link' href='".esc_url_raw($this->get_price_plan_link()."&utm_source=Plugin+WordPress+Screen&utm_medium=".$utm."&m_campaign=Upsell+at+PixelTagManager+Plugin")."'>(".$btn_text.")</a>";
+        echo "<a target='_blank' class='pmw_pro_paln_link' href='".esc_url_raw($this->get_price_plan_link()."&utm_source=Plugin+WordPress+Screen&utm_medium=".$utm."&m_campaign=Upsell+at+PixelTagManager+Plugin")."'>(".esc_html($btn_text).")</a>";
       }
     }
     public function get_plan_name($api_store = array()){
@@ -352,7 +352,11 @@ if(!class_exists('PMW_AdminHelper')):
       if(!empty($notices)){
         $i = 1;
          foreach($notices as $key => $notice){
-            if(isset($notice["is_active"]) && isset($notice["html"]) && $notice["is_active"] && $notice["html"] && $i <= $max_limite && ($last_hide_notice_date == "" || $last_hide_notice_date < date("Ymd")) ){
+            // Upsell offers are cached at creation; skip them once the site is on PRO.
+            if(defined('pmw_is_pro_version') && pmw_is_pro_version && strpos($key, 'offer_') === 0){
+              continue;
+            }
+            if(isset($notice["is_active"]) && isset($notice["html"]) && $notice["is_active"] && $notice["html"] && $i <= $max_limite && ($last_hide_notice_date == "" || $last_hide_notice_date < gmdate("Ymd")) ){
               echo wp_kses_post($notice["html"]);
               $i++;
             }
@@ -371,7 +375,7 @@ if(!class_exists('PMW_AdminHelper')):
                   data:{
                     action: "pmw_notice_dismiss",
                     notice_id:notice_id, 
-                    pmw_ajax_nonce : "<?php echo wp_create_nonce('pmw_ajax_nonce'); ?>"
+                    pmw_ajax_nonce : "<?php echo esc_js( wp_create_nonce('pmw_ajax_nonce') ); ?>"
                   }
                 },function( response ){                            
                 });
@@ -383,19 +387,19 @@ if(!class_exists('PMW_AdminHelper')):
       }
     }
     public function pmw_notice_dismiss(){
-      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field($_POST["pmw_ajax_nonce"]):"";
+      $ajax_nonce = isset($_POST["pmw_ajax_nonce"])?sanitize_text_field(wp_unslash($_POST["pmw_ajax_nonce"])):""; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- this is the nonce; verified on the next line.
       if($this->admin_safe_ajax_call($ajax_nonce, 'pmw_ajax_nonce')){
-        $notice_id = isset($_POST["notice_id"])?sanitize_text_field($_POST["notice_id"]):"";
+        $notice_id = isset($_POST["notice_id"])?sanitize_text_field(wp_unslash($_POST["notice_id"])):""; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce + capability verified by admin_safe_ajax_call() above.
         $notices = $this->get_pmw_admin_notices();
         if(isset($notices[$notice_id])){
           $notices[$notice_id]["is_active"] = false;
-          $notices["last_hide_notice_date"] = date("Ymd");
+          $notices["last_hide_notice_date"] = gmdate("Ymd");
           $this->save_pmw_admin_notices($notices);
         }
-        echo wp_send_json( array("error" => false, 'message'=> "success") );
+        wp_send_json( array("error" => false, 'message'=> "success") );
         exit;
       }else{
-        echo wp_send_json( array("error"=>true, 'message'=> __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
+        wp_send_json( array("error"=>true, 'message'=> __("Your admin nonce is not valid.", "pixel-manager-for-woocommerce")) );
         exit;
       }
     }
@@ -455,6 +459,103 @@ if(!class_exists('PMW_AdminHelper')):
           font-size: 13px;
           font-weight: 600;
           color: #c2410c;
+        }
+        /* $5 PRO offer notice */
+        .pmw-admin-notice.offer_pro_5,
+        .pmw-admin-notice.offer_pro_yearly{
+          border-left-color: #764ba2;
+          background: linear-gradient(90deg, #f5f3ff 0%, #ffffff 65%);
+          padding: 14px 38px 14px 14px;
+        }
+        .pmw-admin-notice.offer_pro_5 > p:empty,
+        .pmw-admin-notice.offer_pro_yearly > p:empty{
+          display: none;
+        }
+        .pmw-offer-notice{
+          display: flex;
+          align-items: center;
+          gap: 18px;
+        }
+        .pmw-offer-notice__price{
+          flex-shrink: 0;
+          background: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #f59e0b 100%);
+          color: #1f2937;
+          font-size: 40px;
+          font-weight: 900;
+          line-height: 1;
+          letter-spacing: -0.03em;
+          padding: 12px 14px;
+          border-radius: 14px;
+          box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+        }
+        .pmw-offer-notice__price sup{
+          font-size: 18px;
+          vertical-align: top;
+          position: relative;
+          top: 4px;
+        }
+        .pmw-offer-notice__price span{
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 0;
+          margin-left: 2px;
+        }
+        .pmw-offer-notice__badge{
+          display: inline-block;
+          background: linear-gradient(90deg, #667eea, #764ba2);
+          color: #fff;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          padding: 3px 10px;
+          border-radius: 999px;
+          margin-bottom: 6px;
+        }
+        .pmw-offer-notice__badge--save{
+          background: linear-gradient(90deg, #16a34a, #22c55e);
+        }
+        .pmw-offer-notice h3{
+          line-height: 1.3;
+        }
+        .pmw-offer-notice h3 del{
+          color: #9ca3af;
+          font-weight: 500;
+          font-size: 0.8em;
+          margin-right: 2px;
+        }
+        .pmw-offer-notice__actions{
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 14px;
+          margin-top: 12px;
+        }
+        .pmw-admin-notice .pmw-offer-notice a.offer-btn{
+          display: inline-block;
+          max-width: none;
+          margin: 0;
+          padding: 8px 18px;
+          border-radius: 999px;
+          background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+          font-weight: 600;
+          box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+        }
+        .pmw-admin-notice .pmw-offer-notice a.offer-btn:hover{
+          color: #fff;
+          filter: brightness(1.08);
+        }
+        .pmw-offer-notice__link{
+          font-weight: 600;
+        }
+        @media (max-width: 600px){
+          .pmw-offer-notice{
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          .pmw-admin-notice .pmw-offer-notice h3{
+            font-size: 17px;
+          }
         }';
       wp_add_inline_style('wp-admin', $notice_css);
       $notices = $this->get_pmw_admin_notices();
@@ -462,81 +563,63 @@ if(!class_exists('PMW_AdminHelper')):
         $notices = array();
       }
       $pixels_option = $this->get_pmw_pixels_option();
+      
+      //****Offer: PRO from $5 ****
+      // Retire the old FREE VS PRO offer; its HTML is cached in the option on existing sites.
+      unset($notices["offer_freevspro"]);
+      $notice_id = "offer_pro_5";
+      if( !isset($notices[$notice_id]) && !pmw_is_pro_version ){
+        $html = '<div class="pmw-offer-notice">'
+          .'<div class="pmw-offer-notice__price"><sup>$</sup>5<span>/mo</span></div>'
+          .'<div class="pmw-offer-notice__body">'
+            .'<span class="pmw-offer-notice__badge">Limited Time Offer</span>'
+            .'<h3>Unlock PRO eCommerce Tracking — Now Just $5/month</h3>'
+            .'<span class="text">Go beyond basic tracking: full eCommerce events, Facebook, TikTok &amp; Pinterest Conversion APIs, GA4, Google Ads Enhanced Conversions and priority support.</span>'
+            .'<div class="pmw-offer-notice__actions">'
+              .'<a class="offer-btn" target="_blank" href="'.esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=business_monthly&utm_source=Plugin+WordPress+Notice&utm_medium=Notice+Get+5+Plan&m_campaign=Upsell+at+PixelTagManager+Plugin").'">Get PRO for $5 →</a>'
+              .'<a class="pmw-offer-notice__link" href="'.esc_url_raw(admin_url("admin.php?page=pixel-manager-freevspro")).'">Compare Free vs Pro</a>'
+            .'</div>'
+          .'</div>'
+        .'</div>';
+        // Prepend so the offer takes the single notice slot ahead of older notices.
+        $notices = array(
+          $notice_id => array(
+            "is_active" => true,
+            "created_at" => "2026-12-18",
+            "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
+          )
+        ) + $notices;
+      }
 
-      /*** Mega Release announcement ***/
-      $notice_id = "mega_release_2025";
-      if(!isset($notices[$notice_id])){
-        $feature_list = array(
-          esc_html__('Google Tag: Easily add and manage your Google Tag with choose options to use it for GA4, Google Ads, or both.', 'pixel-manager-for-woocommerce'),
-          esc_html__('Enhanced Facebook Conversion API tracking.', 'pixel-manager-for-woocommerce'),
-          esc_html__('Added TikTok Conversion API tracking.', 'pixel-manager-for-woocommerce'),
-          esc_html__('Added Pinterest Conversion API tracking.', 'pixel-manager-for-woocommerce'),
-          esc_html__('Advanced Matching data now sent to Facebook, TikTok, Twitter, Bing, and Pinterest.', 'pixel-manager-for-woocommerce'),
-          esc_html__('Enable and disable Advanced Matching data sent option.', 'pixel-manager-for-woocommerce'),
-          esc_html__('Added Control to manage the Thank You page purchase event triggers.', 'pixel-manager-for-woocommerce'),
-          esc_html__('View the latest 10 Conversion API logs directly inside the plugin.', 'pixel-manager-for-woocommerce'),
+      //****Offer: Yearly PRO plan (shown once the monthly offer is dismissed) ****
+      $notice_id = "offer_pro_yearly";
+      if( !isset($notices[$notice_id]) && !pmw_is_pro_version ){
+        $html = '<div class="pmw-offer-notice">'
+          .'<div class="pmw-offer-notice__price"><sup>$</sup>39<span>/yr</span></div>'
+          .'<div class="pmw-offer-notice__body">'
+            .'<span class="pmw-offer-notice__badge pmw-offer-notice__badge--save">Best Value · Save 35%</span>'
+            .'<h3>Save 35% with Yearly PRO — Just <del>$49</del> $39/year</h3>'
+            .'<span class="text">Get a full year of complete eCommerce tracking: Facebook, TikTok &amp; Pinterest Conversion APIs, GA4, Google Ads Enhanced Conversions and priority support. That’s just $3.25/month, billed annually.</span>'
+            .'<div class="pmw-offer-notice__actions">'
+              .'<a class="offer-btn" target="_blank" href="'.esc_url_raw("https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=business_yearly&utm_source=Plugin+WordPress+Notice&utm_medium=Notice+Get+Yearly+Plan&m_campaign=Upsell+at+PixelTagManager+Plugin").'">Get Yearly for $39 →</a>'
+              .'<a class="pmw-offer-notice__link" href="'.esc_url_raw(admin_url("admin.php?page=pixel-manager-freevspro")).'">Compare Free vs Pro</a>'
+            .'</div>'
+          .'</div>'
+        .'</div>';
+        $yearly_notice = array(
+          $notice_id => array(
+            "is_active" => true,
+            "created_at" => "2026-12-20",
+            "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
+          )
         );
-        $feature_html = '<ul class="pmw-release-features">';
-        foreach ($feature_list as $feature_text) {
-          $feature_html .= '<li>'.$feature_text.'</li>';
+        // Queue it right behind the monthly offer so it is the next notice shown once that one is dismissed.
+        $monthly_pos = array_search("offer_pro_5", array_keys($notices), true);
+        if($monthly_pos === false){
+          $notices = $yearly_notice + $notices;
+        }else{
+          $notices = array_slice($notices, 0, $monthly_pos + 1, true) + $yearly_notice + array_slice($notices, $monthly_pos + 1, null, true);
         }
-        $feature_html .= '</ul>';
-        $html = sprintf(
-          '<div style="color:#1d2327;">
-            <p style="margin:0; font-size:16px; font-weight:600;">%1$s</p>
-            <p style="margin:8px 0 10px; font-size:14px; line-height:1.5;">%2$s</p>
-            %3$s
-            <p class="pmw-release-note">%4$s</p>
-            <a class="button button-primary" style="text-decoration:none;" href="%5$s">%6$s</a>
-          </div>',
-          esc_html__('🎉 Mega Release: Pixel Tag Manager 2.1 Highlights', 'pixel-manager-for-woocommerce'),
-          esc_html__('Here’s what shipped in this release:', 'pixel-manager-for-woocommerce'),
-          $feature_html,
-          esc_html__('We enhanced GTM containers and in-plugin tracking—review the updates and verify your setup. Reach out if you need any help.', 'pixel-manager-for-woocommerce'),
-          esc_url(admin_url('admin.php?page=pixel-manager')),
-          esc_html__('Open Pixel Manager settings', 'pixel-manager-for-woocommerce')
-        );
-        $notices[$notice_id] = array(
-          "is_active" => true,
-          "created_at" => current_time('Y-m-d'),
-          "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
-        );
-      }
-           
-      /*** GrowInsights360 ***/
-      $notice_id = "growinsights360";
-      if(!is_array($notices)){
-        $notices = array();
-      }
-      if(!isset($notices[$notice_id])){
-        $html = '
-          <div>
-            <p style="margin:0; font-size:16px; font-weight:600; color:#1d2327;">
-              🚀 GrowInsights360 – All-in-one GA4 Analytics Dashboard
-            </p>
-            <p style="margin:8px 0 12px; font-size:14px; color:#1d2327; line-height:1.5;">
-              New feature in the Pixel Tag Manager plugin: Connect your Google Analytics 4 account securely with Google OAuth, monitor traffic, conversions, user behavior, and gain powerful insights reports to grow your business – all in one dashboard.
-            </p>
-            <a class="button button-primary" href="admin.php?page=pixel-manager-growinsights360" style="text-decoration:none;">
-              👉 Open GrowInsights360 Dashboard
-            </a>
-          </div>';
-        $notices[$notice_id] = array(
-          "is_active" => true,
-          "created_at" => "2025-08-20",
-          "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
-        );
-      }
-
-      //****Offer 1 ****
-      $notice_id = "offer_freevspro";
-      if( !isset($notices[$notice_id]) && !pmw_is_pro_version ){        
-        $html = '<img src="'.esc_url_raw(PIXEL_MANAGER_FOR_WOOCOMMERCE_URL."/admin/images/pro.jpg").'" alt="Offer Image"><div><h3>Pixel Tag Manager - FREE VS PRO</h3><span class="text">The FREE Plan includes basic tracking. Upgrade to the PRO Plan to unlock comprehensive eCommerce event tracking.</span><span class="text">Get started with just $9.</span><a class="offer-btn" target="_blank" href="'.esc_url_raw($this->get_price_plan_link()).'&utm_source=Plugin+WordPress+Notice&utm_medium=Notice+Explore+Offers+Button&m_campaign=Upsell+at+PixelTagManager+Plugin">FREE VS PRO Version</a></div>';
-        $notices[$notice_id] = array(
-          "is_active" => true,
-          "created_at" => "2023-09-03",
-          "html" => $this->pmw_add_admin_notice_html("notice-info", $html, $notice_id)
-        );
       }
 
       //****Review ****
@@ -603,6 +686,27 @@ if(!class_exists('PMW_AdminHelper')):
       <?php
       return ob_get_clean();
     }
+    /**
+     * Allowed HTML for the plugin's own prebuilt admin markup (sidebar, plan feature rows):
+     * the standard post tags plus the inline SVG icons used by the offer banner.
+     */
+    public function get_pmw_allowed_html(){
+      $allowed = wp_kses_allowed_html('post');
+      $svg_common = array(
+        'class' => true,
+        'aria-hidden' => true,
+        'fill' => true,
+        'stroke' => true,
+        'stroke-width' => true,
+        'stroke-linecap' => true,
+        'stroke-linejoin' => true
+      );
+      $allowed['svg'] = $svg_common + array('viewbox' => true, 'width' => true, 'height' => true, 'xmlns' => true, 'role' => true, 'focusable' => true);
+      $allowed['polyline'] = $svg_common + array('points' => true);
+      $allowed['circle'] = $svg_common + array('cx' => true, 'cy' => true, 'r' => true);
+      $allowed['path'] = $svg_common + array('d' => true);
+      return $allowed;
+    }
     public function get_sidebar_html($is_pro_version, $plan_name){
       ob_start();
       ?>
@@ -631,23 +735,22 @@ if(!class_exists('PMW_AdminHelper')):
                   <span class="badge-dot"></span>
                   <?php echo esc_attr__('Limited Time Offer', 'pixel-manager-for-woocommerce'); ?>
                 </div>
-                <!-- Discount pill -->
-                <div class="discount-pill">
-                  <sup>%</sup><?php echo esc_attr__('55 OFF', 'pixel-manager-for-woocommerce'); ?>
-                </div>
-                <!-- Free 1 month badge -->
-                <div class="free-month-badge">
-                  <span class="gift-icon">🎁</span>
-                  <span>+ <span class="highlight"><?php echo esc_attr__('1 Month FREE', 'pixel-manager-for-woocommerce'); ?></span> <?php echo esc_attr__('included, after', 'pixel-manager-for-woocommerce'); ?></span><span class="highlight"><?php echo esc_attr__('$49/y', 'pixel-manager-for-woocommerce'); ?></span>
+                <!-- Price highlight -->
+                <div class="banner-price">
+                  <div class="price-tile"><sup>$</sup>5</div>
+                  <div class="price-meta">
+                    <span class="price-label"><?php echo esc_attr__('Starting at just', 'pixel-manager-for-woocommerce'); ?></span>
+                    <span class="price-plans"><?php echo esc_attr__('Business & other eligible plans', 'pixel-manager-for-woocommerce'); ?></span>
+                  </div>
                 </div>
                 <!-- Headline -->
                 <h2 class="banner-headline">
-                  <?php echo esc_attr__('Supercharge Your', 'pixel-manager-for-woocommerce'); ?><br>
-                  <span class="gradient-text"><?php echo esc_attr__('E-Commerce Growth', 'pixel-manager-for-woocommerce'); ?></span>
+                  <?php echo esc_attr__('Power Up Your', 'pixel-manager-for-woocommerce'); ?><br>
+                  <span class="gradient-text"><?php echo esc_attr__('eCommerce Tracking', 'pixel-manager-for-woocommerce'); ?></span>
                 </h2>
                 <!-- Subtext -->
                 <p class="banner-subtext">
-                  <?php echo esc_attr__('Enjoy full access to the GrowCommerce suite with a 30-day free trial. Cancel anytime before the trial ends and pay nothing. No risk.', 'pixel-manager-for-woocommerce'); ?>
+                  <?php echo esc_attr__('Get complete access to powerful eCommerce tracking, conversion tracking, and marketing integrations at an affordable price.', 'pixel-manager-for-woocommerce'); ?>
                 </p>
                 <!-- Features -->
                 <ul class="banner-features">
@@ -699,14 +802,6 @@ if(!class_exists('PMW_AdminHelper')):
                     </span>
                     <?php echo esc_attr__('24/6 priority support', 'pixel-manager-for-woocommerce'); ?>
                   </li>
-                  <li>
-                    <span class="feature-check">
-                      <svg viewBox="0 0 12 12">
-                        <polyline points="2,6 5,9 10,3"/>
-                      </svg>
-                    </span>
-                    <?php echo esc_attr__('1 Month Free Trial, Start with $0', 'pixel-manager-for-woocommerce'); ?>
-                  </li>
                 </ul>
                 <!-- Countdown timer -->
                 <div class="banner-divider">
@@ -720,9 +815,13 @@ if(!class_exists('PMW_AdminHelper')):
                   </div>
                   <div class="divider-line"></div>
                 </div>
-                <!-- CTA button -->
-                <a target="_blank" href="<?php echo esc_url('https://growcommerce.io/checkout/?product=pixel-tag-manager-for-woocommerce&plan=business_yearly&utm_source=Plugin+sidebar+Banner+Screen&utm_medium=FreeVsPro+BUSINESS+Yearly&m_campaign=Upsell+at+PixelTagManager+Plugin'); ?>" class="banner-cta">
-                <?php echo esc_attr__('Claim 55% Off + 1 Month Free →', 'pixel-manager-for-woocommerce'); ?>
+                <!-- CTA button: Free Vs Pro pricing section (page is registered for free users only) -->
+                <?php if(!$is_pro_version){ ?>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=pixel-manager-freevspro#pmw-pricing-plans')); ?>" class="banner-cta">
+                <?php }else{ ?>
+                <a target="_blank" href="<?php echo esc_url('https://growcommerce.io/product/pixel-tag-manager-for-woocommerce/?utm_source=Plugin+sidebar+Banner+Screen&utm_medium=Explore+Plans&m_campaign=Upsell+at+PixelTagManager+Plugin'); ?>" class="banner-cta">
+                <?php } ?>
+                <?php echo esc_attr__('Explore Plans – Starting at $5 →', 'pixel-manager-for-woocommerce'); ?>
                 </a>
                 <!-- Secondary link -->
                 <a target="_blank" href="<?php echo esc_url('https://growcommerce.io/product/pixel-tag-manager-for-woocommerce/?utm_source=Plugin+sidebar+Banner+Screen&utm_medium=Pricing+page&m_campaign=Upsell+at+PixelTagManager+Plugin'); ?>" class="banner-secondary">
@@ -742,8 +841,8 @@ if(!class_exists('PMW_AdminHelper')):
                 </div>
                 <div class="stat-divider"></div>
                 <div class="stat-item">
-                  <div class="stat-value">30d</div>
-                  <div class="stat-label"><?php echo esc_attr__('Free Trial', 'pixel-manager-for-woocommerce'); ?></div>
+                  <div class="stat-value">15d</div>
+                  <div class="stat-label"><?php echo esc_attr__('Money-back', 'pixel-manager-for-woocommerce'); ?></div>
                 </div>
               </div>
             </div>

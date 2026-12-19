@@ -244,9 +244,9 @@ document.addEventListener('DOMContentLoaded', function () {
         ];
 
         foreach ($click_sources as $key => $source) {
-            if (!empty($_GET[$source['param']])) {
+            if (!empty($_GET[$source['param']])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only ad click ID from the landing URL.
                 $this->click_ids[$key] = [
-                    'id' => sanitize_text_field($_GET[$source['param']]),
+                    'id' => sanitize_text_field(wp_unslash($_GET[$source['param']])), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only ad click ID.
                     'type' => $source['type'],
                     'timestamp' => time()
                 ];
@@ -256,8 +256,8 @@ document.addEventListener('DOMContentLoaded', function () {
         // Check for UTM parameters
         $utm_sources = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
         foreach ($utm_sources as $utm) {
-            if (!empty($_GET[$utm])) {
-                $this->click_ids[$utm] = sanitize_text_field($_GET[$utm]);
+            if (!empty($_GET[$utm])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only UTM parameter.
+                $this->click_ids[$utm] = sanitize_text_field(wp_unslash($_GET[$utm])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only UTM parameter.
             }
         }
     }
@@ -462,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       $response = [
         'success' => true,
-        'log_time' => date('Y-m-d H:i:s'),
+        'log_time' => gmdate('Y-m-d H:i:s'),
         'order_id' => isset($_POST['order_id']) ? intval($_POST['order_id']) : '',
         'processed' => [],
         'errors' => []
@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Get and sanitize input. event_id is client-supplied on purpose
         // (used as the platform's dedup key); everything that affects the
         // reported conversion value is re-derived from the order below.
-        $event_id = isset($_POST['event_id']) ? sanitize_text_field($_POST['event_id']) : '';
+        $event_id = isset($_POST['event_id']) ? sanitize_text_field(wp_unslash($_POST['event_id'])) : '';
         $order_id = isset($_POST['order_id']) ? intval($_POST['order_id']) : 0;
         $event_source_url = isset($_POST['event_source_url']) ? esc_url_raw(wp_unslash($_POST['event_source_url'])) : '';
 
@@ -511,7 +511,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Handle platforms JSON
         $platforms = [];
         if (!empty($_POST['platforms'])) {
-          $platforms_json = wp_unslash($_POST['platforms']);
+          $platforms_json = wp_unslash($_POST['platforms']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON; decoded below and each platform checked against method_exists().
           $platforms = json_decode($platforms_json, true);
           if (json_last_error() !== JSON_ERROR_NONE) {
             throw new Exception('Invalid platforms data');
@@ -705,7 +705,7 @@ document.addEventListener('DOMContentLoaded', function () {
           $processed_data['client_user_agent'] = $user_data['client_user_agent'];
       }
       if(isset($_COOKIE['_ttp']) && !empty($_COOKIE['_ttp'])) {
-        $processed_data['ttp'] = sanitize_text_field($_COOKIE['_ttp']);
+        $processed_data['ttp'] = sanitize_text_field(wp_unslash($_COOKIE['_ttp']));
       }
       $event_source_url = isset($data['event_source_url']) ? sanitize_text_field($data['event_source_url']) : '';
       
@@ -1066,10 +1066,10 @@ document.addEventListener('DOMContentLoaded', function () {
     private function get_user_data($order_id = null) {
       $user_data = [
         //'client_ip_address' => isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '',
-        'client_ip_address' => $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'],
-        'client_user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '',
-        'fbc' => isset($_COOKIE['_fbc']) ? $_COOKIE['_fbc'] : '',
-        'fbp' => isset($_COOKIE['_fbp']) ? $_COOKIE['_fbp'] : ''
+        'client_ip_address' => sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '' ) ),
+        'client_user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '',
+        'fbc' => isset($_COOKIE['_fbc']) ? sanitize_text_field(wp_unslash($_COOKIE['_fbc'])) : '',
+        'fbp' => isset($_COOKIE['_fbp']) ? sanitize_text_field(wp_unslash($_COOKIE['_fbp'])) : ''
       ];
 
       // 1. First get logged-in user data
@@ -1182,11 +1182,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Add device information
       if (empty($user_data['client_ip_address'])) {
-        $user_data['client_ip_address'] = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+        $user_data['client_ip_address'] = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
       }
       
       if (empty($user_data['client_user_agent'])) {
-        $user_data['client_user_agent'] = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '';
+        $user_data['client_user_agent'] = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
       }
 
       // Remove any empty values
